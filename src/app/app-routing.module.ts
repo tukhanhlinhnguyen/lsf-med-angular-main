@@ -36,7 +36,7 @@ import { CartComponent } from './components/dashboard/cart/cart.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
 
 const routes: Routes = [
-    {path: '', component: HomeDemoOneComponent},
+    {path: '', component: HomeDemoThreeComponent},
     {path: 'index-2', component: HomeDemoTwoComponent},
     {path: 'index-3', component: HomeDemoThreeComponent},
     {path: 'about', component: AboutPageComponent},
