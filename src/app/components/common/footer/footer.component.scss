@@ -46,36 +46,50 @@
 
     .logo {
         margin-bottom: 20px;
+        width: 210px;
+        height: 228px;
     }
-    .social-links {
-        li {
-            margin-right: 10px;
-            
-            a {
-                width: 37px;
-                height: 37px;
-                font-size: 18px;
-                color: var(--primaryColor);
-                background: var(--whiteColor);
 
-                i {
-                    left: 0;
-                    right: 0;
-                    top: 50%;
-                    line-height: 1;
-                    position: absolute;
-                    transform: translateY(-50%);
-                }
-                &:hover {
-                    background-color: var(--primaryColor);
-                    color: var(--whiteColor);
-                }
-            }
-            &:last-child {
-                margin-right: 0;
-            }
+    .btn{
+        background-color: #343b3d;
+        color: #fff;
+        border-radius: 5px;
+        width: 70px;
+        height: 30px;
+        &:hover{
+            background-color: var(--primaryColor);
+            color: #fff;
         }
     }
+    // .social-links {
+    //     li {
+    //         margin-right: 10px;
+            
+    //         a {
+    //             width: 37px;
+    //             height: 37px;
+    //             font-size: 18px;
+    //             color: var(--primaryColor);
+    //             background: var(--whiteColor);
+
+    //             i {
+    //                 left: 0;
+    //                 right: 0;
+    //                 top: 50%;
+    //                 line-height: 1;
+    //                 position: absolute;
+    //                 transform: translateY(-50%);
+    //             }
+    //             &:hover {
+    //                 background-color: var(--primaryColor);
+    //                 color: var(--whiteColor);
+    //             }
+    //         }
+    //         &:last-child {
+    //             margin-right: 0;
+    //         }
+    //     }
+    // }
     h3 {
         font-size: 22px;
         margin-bottom: 25px;
@@ -213,15 +227,21 @@
         .logo {
             margin-bottom: 15px;
         }
-        .social-links {
-            li {
-                margin-right: 8px;
+        // .social-links {
+        //     li {
+        //         margin-right: 8px;
                 
-                a {
-                    width: 34px;
-                    height: 34px;
-                    font-size: 16px;
-                }
+        //         a {
+        //             width: 34px;
+        //             height: 34px;
+        //             font-size: 16px;
+        //         }
+        //     }
+        // }
+        .btn{
+            &:hover{
+                background-color: var(--primaryColor);
+                color: #fff;
             }
         }
         h3 {
