@@ -34,6 +34,7 @@ import { ReviewsComponent } from './components/dashboard/reviews/reviews.compone
 import { CompletedCoursesComponent } from './components/dashboard/completed-courses/completed-courses.component';
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
+import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
@@ -59,6 +60,7 @@ const routes: Routes = [
     {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
     {path: 'blog-details', component: BlogDetailsPageComponent},
     {path: 'contact', component: ContactPageComponent},
+    {path: 'accessbilite', component: AccessbilitePageComponent},
     {
         path: 'dashboard',
         component: DashboardComponent,
