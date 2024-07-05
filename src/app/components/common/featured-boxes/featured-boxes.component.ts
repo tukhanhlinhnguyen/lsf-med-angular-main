@@ -14,24 +14,20 @@ export class FeaturedBoxesComponent {
 
     featuredBox = [
         {
-            icon: `assets/images/featured/icon5.png`,
-            title: `Expert Teacher`,
-            paragraph: `It is a long establishereader will be distracted by threadab content.`
+            icon: `assets/images/featured/icon1.gif`,
+            title: `Démocratiser la Langue des Signes Française`
         },
         {
-            icon: `assets/images/featured/icon6.gif`,
-            title: `Self Development`,
-            paragraph: `It is a long establishereader will be distracted by threadab content.`
+            icon: `assets/images/featured/icon2.gif`,
+            title: `Lutter contre les discriminations`
         },
         {
-            icon: `assets/images/featured/icon7.gif`,
-            title: `Remote Learning`,
-            paragraph: `It is a long establishereader will be distracted by threadab content.`
+            icon: `assets/images/featured/icon3.gif`,
+            title: `Promouvoir largement la culture sourde`
         },
         {
-            icon: `assets/images/featured/icon8.gif`,
-            title: `Life Time Support`,
-            paragraph: `It is a long establishereader will be distracted by threadab content.`
+            icon: `assets/images/featured/icon4.gif`,
+            title: `Favoriser l'inclusion des sourds dans la société`
         }
     ]
 

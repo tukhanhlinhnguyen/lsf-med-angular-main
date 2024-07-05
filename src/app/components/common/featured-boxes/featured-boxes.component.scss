@@ -145,7 +145,8 @@
     // Style Two
     .featured-item {
         padding: 20px 15px;
-    
+        min-height: 150px;
+
         .icon {
             width: 80px;
             height: 80px;
@@ -191,7 +192,7 @@
     // Style Two
     .featured-item {
         padding: 25px 20px;
-    
+        
         .icon {
             width: 100px;
             height: 100px;
@@ -208,6 +209,14 @@
     }
 
 }
+
+/* Min width 767px */
+@media only screen and (min-width : 767px) {
+    .featured-item {
+        min-height: 280px;
+    }
+}
+
 
 /* Min width 992px to Max width 1199px */
 @media only screen and (min-width : 992px) and (max-width : 1199px) {}

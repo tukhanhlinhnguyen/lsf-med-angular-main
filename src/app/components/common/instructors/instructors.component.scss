@@ -5,6 +5,7 @@
     margin-bottom: 25px;
     background-color: var(--whiteColor);
     box-shadow: 0px 0px 30px rgba(254, 74, 85, 0.08);
+    min-height: 495px;
 
     img {
         border-radius: 5px;
@@ -88,6 +89,11 @@
             right: 25px;
             opacity: 1;
         }
+    }
+
+    .instructor-image{
+        height: 350px;
+        width: 350px !important;
     }
 }
 

@@ -3,12 +3,12 @@
         <div class="section-title text-center" *ngFor="let content of sectionTitle;">
             <span class="sub-title d-block fw-medium text-uppercase">{{content.subTitle}}</span>
             <h2 class="mb-0">{{content.title}}</h2>
-            <p>{{content.paragraph}}</p>
+            <span>{{content.paragraph}}</span>
         </div>
         <div class="row justify-content-center">
-            <div class="col-xl-3 col-lg-4 col-sm-6" *ngFor="let content of instructorBox;">
+            <div class="col-xl-4 col-lg-4 col-sm-6 d-flex justify-content-center" *ngFor="let content of instructorBox;">
                 <div class="single-instructor-box">
-                    <img [src]="content.image" alt="instructor-image">
+                    <img [src]="content.image" alt="instructor-image" class="instructor-image">
                     <div class="content">
                         <h3><a routerLink="{{content.link}}">
                             {{content.name}}
@@ -18,13 +18,14 @@
                             <i class='bx bxs-share-alt'></i>
                         </div>
                     </div>
-                    <ul class="social-links ps-0 mb-0 list-unstyled">
+                    <!-- TODO -->
+                    <!-- <ul class="social-links ps-0 mb-0 list-unstyled">
                         <li *ngFor="let item of content.socials;">
                             <a href="{{item.link}}" target="_blank" class="position-relative d-block rounded-circle text-center">
                                 <i class="{{item.icon}}"></i>
                             </a>
                         </li>
-                    </ul>
+                    </ul> -->
                 </div>
             </div>
         </div>

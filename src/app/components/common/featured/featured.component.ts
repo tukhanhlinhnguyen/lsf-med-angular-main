@@ -15,19 +15,19 @@ export class FeaturedComponent {
     featuredBox = [
         {
             icon: `assets/images/featured/icon1.gif`,
-            title: `Learn the Latest Top Skills`
+            title: `Favoriser la connaissance et l'utilisation de la LSF`
         },
         {
             icon: `assets/images/featured/icon2.gif`,
-            title: `Learn From Industry Experts`
+            title: `Promouvoir la culture sourde`
         },
         {
             icon: `assets/images/featured/icon3.gif`,
-            title: `Learn In Your Own Pace`
+            title: `Lutter contre les discriminations dont sont victimes les personnes sourdes et malentendantes`
         },
         {
             icon: `assets/images/featured/icon4.gif`,
-            title: `Enjoy Learning From Anywhere`
+            title: `Soutenir l'inclusion des personnes sourdes dans la société`
         }
     ]
 

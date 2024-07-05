@@ -9,16 +9,20 @@ export class InstructorsComponent {
 
     sectionTitle = [
         {
-            subTitle: `ADVISOR`,
+            subTitle: `Équipe`,
             title: `Course Instructors`,
-            paragraph: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`
+            paragraph: `Nous sommes heureux et fiers de vous annoncer que notre association est officiellement reconnue d’INTÉRÊT GÉNÉRAL ! 
+
+            Une belle reconnaissance des actions que nous menons depuis 40 ans en faveur de la diffusion de la LSF et de l’intégration des Sourds au sein de notre société ! 
+
+            Ce nouveaux statut implique également que les personnes qui souhaitent nous faire des dons peuvent bénéficier d’une réduction d’impôts !`
         }
     ]
     instructorBox = [
         {
-            image: `assets/images/instructors/instructor1.jpg`,
-            name: `Earle Goodman`,
-            designation: `UI Designer`,
+            image: `assets/images/instructors/Laure.jpeg`,
+            name: `Laure ARNAL`,
+            designation: `Directrice`,
             link: `/instructor-profile`,
             socials: [
                 {
@@ -40,9 +44,9 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/instructor2.jpg`,
-            name: `Sarah Taylor`,
-            designation: `Web Developer`,
+            image: `assets/images/instructors/Florence.jpeg`,
+            name: `Florence GUEGUEN`,
+            designation: `Formatrice LSF qualifiée Responsable pédagogique`,
             link: `/instructor-profile`,
             socials: [
                 {
@@ -64,9 +68,9 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/instructor3.jpg`,
-            name: `Mickey Hunter`,
-            designation: `Digital Marketer`,
+            image: `assets/images/instructors/Anthony.jpeg`,
+            name: `Anthony BERARD`,
+            designation: `Formateur LSF qualifié Référent handicap`,
             link: `/instructor-profile`,
             socials: [
                 {
@@ -88,9 +92,9 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/instructor4.jpg`,
-            name: `Norris Weeks`,
-            designation: `WordPress Expert`,
+            image: `assets/images/instructors/Anne-Marie.jpg`,
+            name: `Anne-Marie DEROZIER`,
+            designation: `Formatrice LSF qualifiée`,
             link: `/instructor-profile`,
             socials: [
                 {
@@ -110,7 +114,32 @@ export class InstructorsComponent {
                     link: `https://www.instagram.com/`
                 }
             ]
-        }
+        },
+        {
+            image: `assets/images/instructors/Amal.jpeg`,
+            name: `Amal MOHAMED`,
+            designation: `Secrétaire
+Organisation et communication`,
+            link: `/instructor-profile`,
+            socials: [
+                {
+                    icon: `bx bxl-facebook`,
+                    link: `https://www.facebook.com/`
+                },
+                {
+                    icon: `bx bxl-linkedin`,
+                    link: `https://linkedin.com/`
+                },
+                {
+                    icon: `bx bxl-twitter`,
+                    link: `https://twitter.com/`
+                },
+                {
+                    icon: `bx bxl-instagram`,
+                    link: `https://www.instagram.com/`
+                }
+            ]
+        },
     ]
 
 }
