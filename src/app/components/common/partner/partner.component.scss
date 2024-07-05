@@ -15,11 +15,11 @@
 
     img {
         transition: var(--transition);
-        opacity: .40;
+        opacity: 1;
     }
     &:hover {
         img {
-            opacity: 1;
+            opacity: .40;
         }
     }
 }
