@@ -151,12 +151,29 @@
                     </li>
 
                     <li class="nav-item">
-                        <a href="javascript:void(0)" class="nav-link">
-                            E-Learning
+                        <a routerLink="/event-details" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                            Offres d'emploi
                         </a>
+                        <ul class="dropdown-menu">
+                            <li class="nav-item">
+                                <a href="https://www.demarches-simplifiees.fr/commencer/acoumpagna-recrutement-aesh-13" class="nav-link" target="_blank">
+                                    Demarches Simplifiees 
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://www.urapeda-sud.org/" class="nav-link" target="_blank">
+                                    Urapeda Sud
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://www.irsam.fr/" class="nav-link" target="_blank">
+                                    Irsam
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a href="javascript:void(0)" class="dropdown-toggle nav-link">
                             Blog
                         </a>
@@ -177,7 +194,8 @@
                                 </a>
                             </li>
                         </ul>
-                    </li>
+                    </li> -->
+
                     <li class="nav-item">
                         <a routerLink="/contact" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                             À propos

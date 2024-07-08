@@ -35,6 +35,8 @@ import { CompletedCoursesComponent } from './components/dashboard/completed-cour
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
 import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
+import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
+import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
@@ -61,6 +63,10 @@ const routes: Routes = [
     {path: 'blog-details', component: BlogDetailsPageComponent},
     {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
+    {path: 'cgv', component: CgvPageComponent},
+    {path: 'inscription', component: InscriptionPageComponent},
+
+
     {
         path: 'dashboard',
         component: DashboardComponent,
