@@ -11,43 +11,43 @@
                     <span class="bottom-bar"></span>
                 </span>
             </button>
-            <div class="collapse navbar-collapse">
+            <div class="collapse navbar-collapse" [class.show]="!isNavbarCollapsed" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a routerLink="/index-3" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                        <a routerLink="/index-3" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                             Home
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="javascript:void(0)" class="dropdown-toggle nav-link">
+                        <a href="javascript:void(0)" (click)="collapseNavbar()" class="dropdown-toggle nav-link">
                             Cours LSF
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/courses-grid" class="dropdown-toggle nav-link" target="_blank" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/courses-grid" (click)="collapseNavbar()" class="dropdown-toggle nav-link" target="_blank" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     Documentation
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Programme-de-formation-3.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Programme-de-formation-3.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme de formation
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-version11.05.2023.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique LSF
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/course-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a routerLink="/course-details" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/courses-list" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     LSF Marseille
                                 </a>
                                 <ul class="dropdown-menu">
@@ -99,49 +99,49 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/events" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     Pi sourd - VIS
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-15.02.2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-version-15.02.2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS-version-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/event-details" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     LSF Étrangère
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Adulte-LSF-A1-version-12.01.2023.pdf" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Formation-Adulte-LSF-A1-version-12.01.2023.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-seconde-langue-version-01.09.2023.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Dossier-dinscription-LSF-langue-etrangere-A1-version-17.01.2023-.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Dossier-dinscription-LSF-langue-etrangere-A1-version-17.01.2023-.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
@@ -151,26 +151,32 @@
                     </li>
 
                     <li class="nav-item">
-                        <a routerLink="/event-details" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+<<<<<<< Updated upstream
+                        <a href="javascript:void(0)" class="nav-link">
+                            E-Learning
+                        </a>
+=======
+                        <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                             Offres d'emploi
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a href="https://www.demarches-simplifiees.fr/commencer/acoumpagna-recrutement-aesh-13" class="nav-link" target="_blank">
+                                <a href="https://www.demarches-simplifiees.fr/commencer/acoumpagna-recrutement-aesh-13" (click)="collapseNavbar()" class="nav-link" target="_blank">
                                     Demarches Simplifiees 
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="https://www.urapeda-sud.org/" class="nav-link" target="_blank">
+                                <a href="https://www.urapeda-sud.org/" (click)="collapseNavbar()" class="nav-link" target="_blank">
                                     Urapeda Sud
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="https://www.irsam.fr/" class="nav-link" target="_blank">
+                                <a href="https://www.irsam.fr/" (click)="collapseNavbar()" class="nav-link" target="_blank">
                                     Irsam
                                 </a>
                             </li>
                         </ul>
+>>>>>>> Stashed changes
                     </li>
 
                     <!-- <li class="nav-item">
@@ -197,27 +203,27 @@
                     </li> -->
 
                     <li class="nav-item">
-                        <a routerLink="/contact" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                        <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                             À propos
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/blog-grid" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/blog-grid" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     LSF Med
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-right-sidebar" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/blog-right-sidebar" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     Notre équipe
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/blog-details" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     Contact
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/accessbilite" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a routerLink="/accessbilite" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Accessbilité
                                 </a>
                             </li>
@@ -228,7 +234,7 @@
                 <!--Responsive version nav bar-->
                 <ul class="navbar-nav for-responsive">
                     <li class="nav-item">
-                        <a routerLink="/index-3" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                        <a routerLink="/index-3" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                             Home
                         </a>
                     </li>
@@ -239,66 +245,66 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/courses-grid" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a href="javascript:void(0)" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Documentation
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Programme-de-formation-3.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Programme-de-formation-3.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme de formation
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Fiche-technique-LSF-version11.05.2023.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique LSF
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/course-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a routerLink="/course-details" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()" (click)="toggleClass()">
                                             Inscription
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/courses-list" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a href="javascript:void(0)" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     LSF Marseille
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/planning-2023-2024-SESSION-COMBERRY.pdf (lsfmed.fr)" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/2324-SESSION-COMBERRY.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Session 1
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/planning-2023-2024-SESSION-JOUISON.pdf (lsfmed.fr)" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/SESSION-JOUISON-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Session 2
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-Marseille-2023-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/cours-soirs-Marseille-2023-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Cours du soir
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/course-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a href="javascript:void(0)" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Toulon, Nice, Cannes
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/reflets-nice-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/reflets-nice-2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Session 1
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-TOULON-2023.2024-1.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/cours-soirs-TOULON-2023.2024-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Cours du soir
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/FDA_LOT-60_LSF-MED_LSF-niv-A1-A2-nice-23-24.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/FDA_LOT-60_LSF-MED_LSF-niv-A1-A2-nice-23-24.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Certificat
                                         </a>
                                     </li>
@@ -312,49 +318,49 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/events" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a href="javascript:void(0)" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Pi sourd - VIS
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Fiche-technique-VIS-15.02.2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Dossier-dinscription-VIS-valoriser-mon-identite-sourde-version-15.02.2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/VIS-version-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Inscription
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/event-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a href="javascript:void(0)" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     LSF Étrangère
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Collective-Adulte-de-LSF-Langue-Premiere-Langue-des-Signes-Francaise-Langue-Etrangere-A1-version-12.01.2023-.pdf" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Formation-Collective-Adulte-de-LSF-Langue-Premiere-Langue-des-Signes-Francaise-Langue-Etrangere-A1-version-12.01.2023-.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Fiche-technique-LSF-seconde-langue-version-01.09.2023.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Fiche-technique-LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Dossier-dinscription-LSF-langue-etrangere-A1-version-17.01.2023-.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="assets/public/Dossier-dinscription-LSF-langue-etrangere-A1-version-17.01.2023-.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Inscription
                                         </a>
                                     </li>
@@ -364,54 +370,50 @@
                     </li>
 
                     <li class="nav-item">
-                        <a href="javascript:void(0)" class="nav-link">
-                            E-Learning
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="javascript:void(0)" class="dropdown-toggle nav-link">
-                            Blog
+                        <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                            Offres d'emploi
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/blog-grid" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                    Actualités
+                                <a href="https://www.demarches-simplifiees.fr/commencer/acoumpagna-recrutement-aesh-13" (click)="collapseNavbar()" class="nav-link" target="_blank" (click)="toggleClass()">
+                                    Demarches Simplifiees 
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-right-sidebar" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                    Événements
+                                <a href="https://www.urapeda-sud.org/" (click)="collapseNavbar()" class="nav-link" target="_blank" (click)="toggleClass()">
+                                    Urapeda Sud
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                    Vidéos
+                                <a href="https://www.irsam.fr/" (click)="collapseNavbar()" class="nav-link" target="_blank" (click)="toggleClass()">
+                                    Irsam
                                 </a>
                             </li>
                         </ul>
                     </li>
+
                     <li class="nav-item">
-                        <a routerLink="/contact" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                        <a href="javascript:void(0)" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                             À propos
                         </a>
                         <ul class="dropdown-menu">
                             <li class="nav-item">
-                                <a routerLink="/blog-grid" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a routerLink="/blog-grid" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     LSF Med
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-right-sidebar" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                    Notre équipe
+                                <a routerLink="/blog-right-sidebar" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                    Qui sommes-nous
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/blog-details" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a routerLink="/blog-details" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Contact
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/accessbilite" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                <a routerLink="/accessbilite" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                     Accessbilité
                                 </a>
                             </li>

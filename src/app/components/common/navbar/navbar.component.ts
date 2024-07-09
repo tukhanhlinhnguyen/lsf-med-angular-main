@@ -7,6 +7,15 @@ import { Router } from '@angular/router';
     styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
+    // Navbar Dropdown
+    isNavbarCollapsed = true;
+    toggleNavbarCollapse() {
+        this.isNavbarCollapsed = !this.isNavbarCollapsed;
+    }
+    
+    collapseNavbar() {
+        this.isNavbarCollapsed = true;
+    }
 
     // Navbar Sticky
     isSticky: boolean = false;
