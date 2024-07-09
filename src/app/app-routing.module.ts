@@ -37,6 +37,7 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
+import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
@@ -54,8 +55,8 @@ const routes: Routes = [
     {path: 'events', component: EventsPageComponent},
     {path: 'event-details', component: EventDetailsPageComponent},
     {path: 'testimonials', component: TestimonialsPageComponent},
-    {path: 'privacy-policy', component: PrivacyPolicyPageComponent},
-    {path: 'terms-conditions', component: TermsConditionsPageComponent},
+    {path: 'cgu', component: PrivacyPolicyPageComponent},
+    {path: 'mentions-legales', component: TermsConditionsPageComponent},
     {path: 'profile-authentication', component: ProfileAuthenticationPageComponent},
     {path: 'forgot-password', component: ForgotPasswordPageComponent},
     {path: 'blog-grid', component: BlogGridPageComponent},
@@ -63,6 +64,7 @@ const routes: Routes = [
     {path: 'blog-details', component: BlogDetailsPageComponent},
     {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
+    {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
     {path: 'cgv', component: CgvPageComponent},
     {path: 'inscription', component: InscriptionPageComponent},
 
