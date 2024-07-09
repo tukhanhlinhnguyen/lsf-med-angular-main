@@ -64,6 +64,7 @@ import { CompletedCoursesComponent } from './components/dashboard/completed-cour
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { OrdersListComponent } from './components/dashboard/orders-list/orders-list.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
+import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
 
 @NgModule({
     declarations: [
@@ -124,7 +125,9 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
         CompletedCoursesComponent,
         CartComponent,
         OrdersListComponent,
-        EditProfileComponent
+        EditProfileComponent,
+        ContactMapComponent
+
     ],
     imports: [
         BrowserModule,
