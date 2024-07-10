@@ -38,6 +38,7 @@ import { AccessbilitePageComponent } from './components/pages/accessbilite-page/
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
+import { QuiSommesNousPageComponent } from './components/pages/qui-sommes-nous/qui-sommes-nous.component';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
@@ -65,6 +66,7 @@ const routes: Routes = [
     {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
+    {path: 'qui-sommes-nous', component: QuiSommesNousPageComponent},
     {path: 'cgv', component: CgvPageComponent},
     {path: 'inscription', component: InscriptionPageComponent},
 
