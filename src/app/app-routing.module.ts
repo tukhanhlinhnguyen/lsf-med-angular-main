@@ -38,54 +38,52 @@ import { AccessbilitePageComponent } from './components/pages/accessbilite-page/
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
-import { QuiSommesNousPageComponent } from './components/pages/qui-sommes-nous/qui-sommes-nous.component';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
-    {path: 'index-2', component: HomeDemoTwoComponent},
-    {path: 'index-3', component: HomeDemoThreeComponent},
+    // {path: 'index-2', component: HomeDemoTwoComponent},
+    // {path: 'index-3', component: HomeDemoThreeComponent},
     {path: 'about', component: AboutPageComponent},
-    {path: 'instructors', component: InstructorsPageComponent},
-    {path: 'instructor-profile', component: InstructorProfilePageComponent},
-    {path: 'success-stories', component: SuccessStoriesPageComponent},
-    {path: 'pricing', component: PricingPageComponent},
-    {path: 'faq', component: FaqPageComponent},
-    {path: 'courses-grid', component: CoursesGridPageComponent},
-    {path: 'courses-list', component: CoursesListPageComponent},
-    {path: 'course-details', component: CourseDetailsPageComponent},
-    {path: 'events', component: EventsPageComponent},
-    {path: 'event-details', component: EventDetailsPageComponent},
-    {path: 'testimonials', component: TestimonialsPageComponent},
+    // {path: 'instructors', component: InstructorsPageComponent},
+    // {path: 'instructor-profile', component: InstructorProfilePageComponent},
+    // {path: 'success-stories', component: SuccessStoriesPageComponent},
+    // {path: 'pricing', component: PricingPageComponent},
+    // {path: 'faq', component: FaqPageComponent},
+    // {path: 'courses-grid', component: CoursesGridPageComponent},
+    // {path: 'courses-list', component: CoursesListPageComponent},
+    // {path: 'course-details', component: CourseDetailsPageComponent},
+    // {path: 'events', component: EventsPageComponent},
+    // {path: 'event-details', component: EventDetailsPageComponent},
+    // {path: 'testimonials', component: TestimonialsPageComponent},
     {path: 'cgu', component: PrivacyPolicyPageComponent},
     {path: 'mentions-legales', component: TermsConditionsPageComponent},
-    {path: 'profile-authentication', component: ProfileAuthenticationPageComponent},
-    {path: 'forgot-password', component: ForgotPasswordPageComponent},
-    {path: 'blog-grid', component: BlogGridPageComponent},
-    {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
-    {path: 'blog-details', component: BlogDetailsPageComponent},
-    {path: 'contact', component: ContactPageComponent},
+    // {path: 'profile-authentication', component: ProfileAuthenticationPageComponent},
+    // {path: 'forgot-password', component: ForgotPasswordPageComponent},
+    // {path: 'blog-grid', component: BlogGridPageComponent},
+    // {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
+    // {path: 'blog-details', component: BlogDetailsPageComponent},
+    // {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
-    {path: 'qui-sommes-nous', component: QuiSommesNousPageComponent},
     {path: 'cgv', component: CgvPageComponent},
-    {path: 'inscription', component: InscriptionPageComponent},
+    // {path: 'inscription', component: InscriptionPageComponent},
 
 
-    {
-        path: 'dashboard',
-        component: DashboardComponent,
-        children: [
-            { path: 'enrolled-courses', component: EnrolledCoursesComponent },
-            { path: 'wishlist', component: WishlistComponent },
-            { path: 'my-profile', component: MyProfileComponent },
-            { path: 'edit-profile', component: EditProfileComponent },
-            { path: 'active-courses', component: ActiveCoursesComponent },
-            { path: 'orders-list', component: OrdersListComponent },
-            { path: 'reviews', component: ReviewsComponent },
-            { path: 'completed-courses', component: CompletedCoursesComponent },
-            { path: 'cart', component: CartComponent }
-        ]
-    },
+    // {
+    //     path: 'dashboard',
+    //     component: DashboardComponent,
+    //     children: [
+    //         { path: 'enrolled-courses', component: EnrolledCoursesComponent },
+    //         { path: 'wishlist', component: WishlistComponent },
+    //         { path: 'my-profile', component: MyProfileComponent },
+    //         { path: 'edit-profile', component: EditProfileComponent },
+    //         { path: 'active-courses', component: ActiveCoursesComponent },
+    //         { path: 'orders-list', component: OrdersListComponent },
+    //         { path: 'reviews', component: ReviewsComponent },
+    //         { path: 'completed-courses', component: CompletedCoursesComponent },
+    //         { path: 'cart', component: CartComponent }
+    //     ]
+    // },
     // Here add new pages component
 
     {path: '**', component: NotFoundComponent} // This line will remain down from the whole pages component list

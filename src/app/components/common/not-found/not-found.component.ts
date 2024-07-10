@@ -10,8 +10,8 @@ export class NotFoundComponent {
     notFound = [
         {
             image: `assets/images/error.gif`,
-            title: `Oops! That page can't be found`,
-            buttonText: `Back to Home`
+            title: `Oops! La page que vous cherchez ne semble plus disponible.`,
+            buttonText: `Revenir à l'accueil`
         }
     ]
 
