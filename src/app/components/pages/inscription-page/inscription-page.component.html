@@ -233,7 +233,7 @@
                                     <div class="col-md-12" style="margin: 5px 0;">
                                         <label for="niveau">Choix de lieu</label>
                                         <select class="form-control" id="niveau" formControlName="niveau">
-                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option value="" disabled selected>Sélectionnez un lieu</option>
                                             <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
                                         </select>
                                         <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
@@ -259,7 +259,7 @@
                                     <div class="col-md-12" style="margin: 5px 0;">
                                         <label for="niveau">Choix de lieu</label>
                                         <select class="form-control" id="niveau" formControlName="niveau">
-                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option value="" disabled selected>Sélectionnez un lieu</option>
                                             <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
                                         </select>
                                         <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
@@ -285,7 +285,7 @@
                                     <div class="col-md-12" style="margin: 5px 0;">
                                         <label for="niveau">Choix de lieu</label>
                                         <select class="form-control" id="niveau" formControlName="niveau">
-                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option value="" disabled selected>Sélectionnez un lieu</option>
                                             <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
                                         </select>
                                         <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
@@ -297,71 +297,80 @@
                         </div>
 
                         <!-- Section "Questionnaire de positionnement" -->
-<div class="row" text-left>
-    <div class="col-md-12" style="margin: 20px 0;">
-      <h4>Questionnaire de positionnement</h4>
+                        <div class="row" text-left>
+                            <div class="col-md-12" style="margin: 20px 0;">
+                              <h4>Questionnaire de positionnement</h4>
+                        
+                              <h5 style="margin: 5px 0;">Évaluation des pré-requis :</h5>
+                          
+                              <div class="form-group">
+                                <label for="formationSuivie">1/ Quelle formation allez-vous suivre au sein de notre organisme ?</label>
+                                <input type="text" class="form-control" id="formationSuivie" formControlName="formationSuivie">
+                                
+                              </div>
+                              <div [ngClass]="errorMessageClass(formationSuivie)" class="text text-danger">
+                                <div *ngIf="formationSuivie.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                          
+                              <div class="form-group">
+                                <label for="connaissancesSujet">2/ Mes connaissances sur le sujet de la formation ?</label>
+                                <input type="text" class="form-control" id="connaissancesSujet" formControlName="connaissancesSujet">
+                            
+                              </div>
+                              <div [ngClass]="errorMessageClass(connaissancesSujet)" class="text text-danger">
+                                <div *ngIf="connaissancesSujet.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                          
+                              <div class="form-group">
+                                <label for="formationPrecedente">3/ Avez-vous déjà suivi une formation dans ce domaine, si oui laquelle ?</label>
+                                <input type="text" class="form-control" id="formationPrecedente" formControlName="formationPrecedente">
+                                
+                              </div>
+                              <div [ngClass]="errorMessageClass(formationPrecedente)" class="text text-danger">
+                                <div *ngIf="formationPrecedente.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                              
+                          
+                              <div class="form-group">
+                                <label for="signesLSF">4/ Connaissez-vous quelques signes de la LSF ? Si oui lesquels ?</label>
+                                <input type="text" class="form-control" id="signesLSF" formControlName="signesLSF">
+                                
+                              </div>
+                              <div [ngClass]="errorMessageClass(signesLSF)" class="text text-danger">
+                                <div *ngIf="signesLSF.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                          
+                              <h5>Évaluation des besoins :</h5>
+                          
+                              <div class="form-group">
+                                <label for="attentes">1/ Mes attentes par rapport à cette formation ?</label>
+                                <input type="text" class="form-control" id="attentes" formControlName="attentes">
+                                
+                              </div>
+                              <div [ngClass]="errorMessageClass(attentes)" class="text text-danger">
+                                <div *ngIf="attentes.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                          
+                              <div class="form-group">
+                                <label for="craintes">2/ Mes craintes et mes freins par rapport à cette formation ?</label>
+                                <input type="text" class="form-control" id="craintes" formControlName="craintes">
+                                
+                              </div>
+                              <div [ngClass]="errorMessageClass(craintes)" class="text text-danger">
+                                <div *ngIf="craintes.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                          
+                              <div class="form-group">
+                                <label for="connaissanceSourd">3/ Connaissez-vous une personne sourde ou malentendante dans votre entourage ?</label>
+                                <input type="text" class="form-control" id="connaissanceSourd" formControlName="connaissanceSourd">
+                               
+                              </div>
+                              <div [ngClass]="errorMessageClass(connaissanceSourd)" class="text text-danger">
+                                <div *ngIf="connaissanceSourd.errors?.required">Formation Suivie obligatoire.</div>
+                            </div>
+                            </div>
+                          </div>
 
-      <h5 style="margin: 5px 0;">Évaluation des pré-requis :</h5>
-  
-      <div class="form-group">
-        <label for="formationSuivie">1/ Quelle formation allez-vous suivre au sein de notre organisme ?</label>
-        <input type="text" class="form-control" id="formationSuivie" formControlName="formationSuivie">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('formationSuivie'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('formationSuivie').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <div class="form-group">
-        <label for="connaissancesSujet">2/ Mes connaissances sur le sujet de la formation ?</label>
-        <input type="text" class="form-control" id="connaissancesSujet" formControlName="connaissancesSujet">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('connaissancesSujet'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('connaissancesSujet').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <div class="form-group">
-        <label for="formationPrecedente">3/ Avez-vous déjà suivi une formation dans ce domaine, si oui laquelle ?</label>
-        <input type="text" class="form-control" id="formationPrecedente" formControlName="formationPrecedente">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('formationPrecedente'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('formationPrecedente').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <div class="form-group">
-        <label for="signesLSF">4/ Connaissez-vous quelques signes de la LSF ? Si oui lesquels ?</label>
-        <input type="text" class="form-control" id="signesLSF" formControlName="signesLSF">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('signesLSF'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('signesLSF').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <h5>Évaluation des besoins :</h5>
-  
-      <div class="form-group">
-        <label for="attentes">1/ Mes attentes par rapport à cette formation ?</label>
-        <input type="text" class="form-control" id="attentes" formControlName="attentes">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('attentes'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('attentes').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <div class="form-group">
-        <label for="craintes">2/ Mes craintes et mes freins par rapport à cette formation ?</label>
-        <input type="text" class="form-control" id="craintes" formControlName="craintes">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('craintes'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('craintes').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-  
-      <div class="form-group">
-        <label for="connaissanceSourd">3/ Connaissez-vous une personne sourde ou malentendante dans votre entourage ?</label>
-        <input type="text" class="form-control" id="connaissanceSourd" formControlName="connaissanceSourd">
-        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('connaissanceSourd'))" class="text text-danger">
-          <div *ngIf="questionnaire.get('connaissanceSourd').errors?.required">Réponse obligatoire.</div>
-        </div> -->
-      </div>
-    </div>
-  </div>
   
                         
                         

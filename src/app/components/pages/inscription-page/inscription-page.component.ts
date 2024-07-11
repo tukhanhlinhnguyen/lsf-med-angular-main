@@ -60,15 +60,14 @@ export class InscriptionPageComponent {
       financerPhone: [''],
       financerEmail: [''],
       niveau: ['', Validators.required],
-      questionnaire: this.formBuilder.group({
-        formationSuivie: ['', Validators.required],
-        connaissancesSujet: ['', Validators.required],
-        formationPrecedente: ['', Validators.required],
-        signesLSF: ['', Validators.required],
-        attentes: ['', Validators.required],
-        craintes: ['', Validators.required],
-        connaissanceSourd: ['', Validators.required]
-      })
+      formationSuivie: ['', Validators.required],
+      connaissancesSujet: ['', Validators.required],
+      formationPrecedente: ['', Validators.required],
+      signesLSF: ['', Validators.required],
+      attentes: ['', Validators.required],
+      craintes: ['', Validators.required],
+      connaissanceSourd: ['', Validators.required]
+      
     });
       
   }
@@ -123,8 +122,26 @@ export class InscriptionPageComponent {
   get niveau() {
     return this.signUpForm.get('niveau');
   }
-  get questionnaire() {
-    return this.signUpForm.get('questionnaire');
+  get formationSuivie() {
+    return this.signUpForm.get('formationSuivie');
+  }
+  get connaissancesSujet() {
+    return this.signUpForm.get('connaissancesSujet');
+  }
+  get formationPrecedente() {
+    return this.signUpForm.get('formationPrecedente');
+  }
+  get signesLSF() {
+    return this.signUpForm.get('signesLSF');
+  }
+  get attentes() {
+    return this.signUpForm.get('attentes');
+  }
+  get craintes() {
+    return this.signUpForm.get('craintes');
+  }
+  get connaissanceSourd() {
+    return this.signUpForm.get('connaissanceSourd');
   }
   errorMessageClass(control: AbstractControl | null): string {
     if (!control) {
