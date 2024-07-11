@@ -30,6 +30,7 @@
               "src/assets"
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/pink-bluegrey.css",
               "node_modules/bootstrap/scss/bootstrap.scss",
               "node_modules/boxicons/css/boxicons.min.css",
               "src/assets/fonts/flaticon_mycollection.css",
@@ -97,6 +98,7 @@
               "public"
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/pink-bluegrey.css",
               "src/styles.scss"
             ],
             "scripts": []

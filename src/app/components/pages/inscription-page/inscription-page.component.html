@@ -5,93 +5,384 @@
 >
     <div class="container">
         <div class="page-banner-content text-center">
-            <h1>Dossier d'inscription</h1>
+            <h1>DOSSIER D'INSCRIPTION</h1>
             <ul class="ps-0 mb-0 list-unstyled">
                 <li class="d-inline-block position-relative"><a routerLink="/">Accueil</a></li>
-                <li class="d-inline-block position-relative">Inscription</li>
+                <li class="d-inline-block position-relative">Inscription Formation pour adulte de LSF Étrangère</li>
             </ul>
         </div>
     </div>
 </div>
 
 <!-- Conditions générales de vente -->
-<div class="terms-conditions-area ptb-100">
+<section class="register-page section-b-space">
     <div class="container">
-        <div class="terms-conditions-content">
-            <div class="col-lg-6 col-md-12" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="200">
-                <div class="inscription-widget-area">
-                    <h2>Create an account</h2>
-                    <form>
-                        
+        <div class="row"  style="padding: 8%;">
+            <div class="col-lg-12 text-left">
+                <h3>Renseignements sur le stagiaire</h3>
+                <div class="widget">
+                <div class="theme-card">
+                    <form class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Sexe</label>
+                                <div class="text-left">
+                                    <label class="radio-inline">
+                                        <input type="radio" formControlName="sexe" value="Male"> Masculin
+                                    </label>
+                                    <label class="radio-inline">
+                                        <input type="radio" formControlName="sexe" value="Female"> Féminin
+                                    </label>
+                                    <label class="radio-inline">
+                                        <input type="radio" formControlName="sexe" value="Other"> Autre
+                                    </label>
+                                </div>
+                                <div [ngClass]="errorMessageClass(sexe)" class="text text-danger">
+                                    <div *ngIf="sexe.errors?.required">Sexe obligatoire.</div>
+                                </div>
+                            </div>
 
-                        <button type="submit" class="default-btn">Register Now</button>
-                        <p>The password should be at least eight characters long. To make it stronger, use upper and lower case letters, numbers, and symbols like ! " ? $ % ^ &amp; )</p>
-
-                        <div class="widget">
-                            <h3 class="widget-title">Category</h3>
-                            <ul class="list ps-0 mb-0 list-unstyled">
-                                <li>
-                                    <div class="form-check">
-                                        <input type="checkbox" class="form-check-input" id="art">
-                                        <label class="form-check-label" for="art">Art</label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="form-check">
-                                        <input type="checkbox" class="form-check-input" id="exercise">
-                                        <label class="form-check-label" for="exercise">Exercise</label>
-                                    </div>
-                                </li>
-                            </ul>
-
-                            <div class="form-group">
-                                <label>Nom</label>
-                                <input type="text" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Prénom</label>
-                                <input type="text" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Adresse</label>
-                                <input type="text" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Né(e) le</label>
-                                <input type="date" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Code postal</label>
-                                <input type="number" class="form-control">
-                            </div>
+                        </div>
+                        <div class="row" text-left>
                             
-                            <div class="form-group">
-                                <label>Profession</label>
-                                <input type="text" class="form-control">
+
+                            <div class="col-md-6" style="margin: 20px 0;">
+                                <label for="fName">Prénom</label>
+                                <input type="text" class="form-control" id="fName" placeholder="Prénom" required="" formControlName="firstName">
+                                <div [ngClass]="errorMessageClass(firstName)" class="text text-danger">
+                                    <div *ngIf="firstName.errors?.required || firstName.errors?.blank">Prénom obligatoire.</div>
+                                    <div *ngIf="firstName.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                </div>
                             </div>
-    
-                            <div class="form-group">
-                                <label>Ville</label>
-                                <input type="text" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Adresse Mail</label>
-                                <input type="text" class="form-control">
-                            </div>
-    
-                            <div class="form-group">
-                                <label>Tél</label>
-                                <input type="text" class="form-control">
+
+                            <div class="col-md-6" style="margin: 20px 0;">
+                                <label for="lName">Nom</label>
+                                <input type="text" class="form-control" id="lName" placeholder="Nom" required="" formControlName="lastName">
+                                <div [ngClass]="errorMessageClass(lastName)" class="text text-danger">
+                                    <div *ngIf="lastName.errors?.pattern">Nom obligatoire.</div>
+                                    <div *ngIf="lastName.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                </div>
                             </div>
                         </div>
+
+                        <div class="row" text-left>
+
+                            <div class="col-md-6">
+                                <label for="email">email</label>
+                                <input type="text" class="form-control" id="email" placeholder="Email" required="" formControlName="email">
+                                <div [ngClass]="errorMessageClass(email)" class="text text-danger">
+                                    <div *ngIf="email.errors?.required">Email obligatoire.</div>
+                                    <div *ngIf="email.errors?.email">Email Invalide.</div>
+                                    <div *ngIf="email.errors?.notUnique">Email est déjà associé à un compte.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="birthdate">Né(e) le</label>
+                                <input type="date" class="form-control" id="birthdate" placeholder="14/01/1999" required="" formControlName="birthdate">
+                                
+                            </div>
+
+                        </div>
+                        <div class="row" text-left>
+
+                            <div class="col-md-6">
+                                <label for="email">Profession</label>
+                                <input type="text" class="form-control" id="profession" placeholder="Enseignant" required="" formControlName="profession">
+                                <div [ngClass]="errorMessageClass(profession)" class="text text-danger">
+                                    <div *ngIf="profession.errors?.required">Profession obligatoire.</div>
+                                    <div *ngIf="profession.errors?.pattern">Nom obligatoire.</div>
+                                    <div *ngIf="profession.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email">Adresse</label>
+                                <input type="text" class="form-control" id="adresse" placeholder="98 Rue Paris" required="" formControlName="adresse">
+                                <div [ngClass]="errorMessageClass(adresse)" class="text text-danger">
+                                    <div *ngIf="adresse.errors?.required">Adresse obligatoire.</div>
+                                    <div *ngIf="profession.errors?.pattern">Nom obligatoire.</div>
+                                    <div *ngIf="profession.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row" text-left>
+
+                            <div class="col-md-6">
+                                <label for="email">Code Postal</label>
+                                <input type="text" class="form-control" id="zip" placeholder="75000" required="" formControlName="zip">
+                                <div [ngClass]="errorMessageClass(zip)" class="text text-danger">
+                                    <div *ngIf="zip.errors?.required">Code Postal obligatoire.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email">Ville</label>
+                                <input type="text" class="form-control" id="city" placeholder="Paris" required="" formControlName="city">
+                                <div [ngClass]="errorMessageClass(city)" class="text text-danger">
+                                    <div *ngIf="city.errors?.required">city obligatoire.</div>
+                                    <div *ngIf="city.errors?.pattern">city obligatoire.</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row" text-left>
+                            <div class="col-md-12" style="margin: 20px 0;">
+                                <label>Niveau de LSF</label>
+                                <div class="niveau-container">
+                                    <label>Débutant :</label>
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="niveau1" formControlName="niveau" value="A"> Oui
+                                    </label>
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="niveau1" formControlName="niveau" value="B"> Non
+                                    </label>
+                                </div>
+                                <label>Niveau acquis</label>
+                                <div class="niveau-container">
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="niveau" formControlName="niveau" value="A"> A1
+                                    </label>
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="niveau" formControlName="niveau" value="B"> A2
+                                    </label>
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="niveau" formControlName="niveau" value="C"> B1
+                                    </label>
+                                </div>
+
+                                <label>Lieu de formation précédent</label>
+                                <div class="niveau-container">
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="lieu" formControlName="niveau1" value="A"> Visuel-LSF PACA ouLSF Med
+                                    </label>
+                                    <label class="radio-inline niveau-option">
+                                        <input type="radio" name="lieu" formControlName="niveau1" value="B"> Autre organisme de formation
+                                    </label>
+                                </div>
+
+                                <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                    <div *ngIf="niveau.errors?.required">niveau obligatoire.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                        <div class="row" text-left>
+                            <div class="col-md-12" style="margin-top: 20px;">
+                                <label>En cas de financement par un tiers (Prise en charge ou Formation Continue)</label>
+                            </div>
+                            <div class="col-md-6" style="margin: 20px 0;">
+                                <label for="financerName">Nom de l’entreprise/organisme financeur</label>
+                                <input type="text" class="form-control" id="financerName" formControlName="financerName" placeholder="Nom de l’entreprise/organisme financeur">
+                            </div>
+                            <div class="col-md-6" style="margin: 20px 0;">
+                                <label for="financerContact">Personne chargée du dossier</label>
+                                <input type="text" class="form-control" id="financerContact" formControlName="financerContact" placeholder="Personne chargée du dossier">
+                            </div>
+                        </div>
+                        <div class="row" text-left>
+                            <div class="col-md-6">
+                                <label for="financerPhone">Tél.</label>
+                                <input type="text" class="form-control" id="financerPhone" formControlName="financerPhone" placeholder="__ / __ / __ / __ / __">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="financerEmail">Adresse mail</label>
+                                <input type="text" class="form-control" id="financerEmail" formControlName="financerEmail" placeholder="adresse@domaine.com">
+                            </div>
+                        </div>
+
+                        <div class="row" style="background-color: #f0f0f0; padding: 20px; margin-top: 20px;">
+                            <div class="col-md-12">
+                                <h3> Choix de la formation</h3>
+                        
+                                <h4 style="margin-top: 20px;">Cours intensifs Marseille</h4>
+                                <div class="form-group">
+                                    <label for="sessionChoisie">Session choisie :</label>
+                                    <input type="text" class="form-control" id="sessionChoisie" formControlName="sessionChoisie">
+                                </div>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de niveau</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                        
+                                <h4>Cours intensifs Vacances Scolaires</h4>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de niveau</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de lieu</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4>Cours hebdomadaires</h4>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de niveau</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de lieu</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                        
+                                <h4>Cours du soir</h4>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de niveau</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" text-left>
+                                    <div class="col-md-12" style="margin: 5px 0;">
+                                        <label for="niveau">Choix de lieu</label>
+                                        <select class="form-control" id="niveau" formControlName="niveau">
+                                            <option value="" disabled selected>Sélectionnez un niveau</option>
+                                            <option *ngFor="let niveau of niveaux" [value]="niveau">{{ niveau }}</option>
+                                        </select>
+                                        <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
+                                            <div *ngIf="niveau.errors?.required">Niveau obligatoire.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section "Questionnaire de positionnement" -->
+<div class="row" text-left>
+    <div class="col-md-12" style="margin: 20px 0;">
+      <h4>Questionnaire de positionnement</h4>
+
+      <h5 style="margin: 5px 0;">Évaluation des pré-requis :</h5>
+  
+      <div class="form-group">
+        <label for="formationSuivie">1/ Quelle formation allez-vous suivre au sein de notre organisme ?</label>
+        <input type="text" class="form-control" id="formationSuivie" formControlName="formationSuivie">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('formationSuivie'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('formationSuivie').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <div class="form-group">
+        <label for="connaissancesSujet">2/ Mes connaissances sur le sujet de la formation ?</label>
+        <input type="text" class="form-control" id="connaissancesSujet" formControlName="connaissancesSujet">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('connaissancesSujet'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('connaissancesSujet').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <div class="form-group">
+        <label for="formationPrecedente">3/ Avez-vous déjà suivi une formation dans ce domaine, si oui laquelle ?</label>
+        <input type="text" class="form-control" id="formationPrecedente" formControlName="formationPrecedente">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('formationPrecedente'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('formationPrecedente').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <div class="form-group">
+        <label for="signesLSF">4/ Connaissez-vous quelques signes de la LSF ? Si oui lesquels ?</label>
+        <input type="text" class="form-control" id="signesLSF" formControlName="signesLSF">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('signesLSF'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('signesLSF').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <h5>Évaluation des besoins :</h5>
+  
+      <div class="form-group">
+        <label for="attentes">1/ Mes attentes par rapport à cette formation ?</label>
+        <input type="text" class="form-control" id="attentes" formControlName="attentes">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('attentes'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('attentes').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <div class="form-group">
+        <label for="craintes">2/ Mes craintes et mes freins par rapport à cette formation ?</label>
+        <input type="text" class="form-control" id="craintes" formControlName="craintes">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('craintes'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('craintes').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+  
+      <div class="form-group">
+        <label for="connaissanceSourd">3/ Connaissez-vous une personne sourde ou malentendante dans votre entourage ?</label>
+        <input type="text" class="form-control" id="connaissanceSourd" formControlName="connaissanceSourd">
+        <!-- <div [ngClass]="errorMessageClass(questionnaire.get('connaissanceSourd'))" class="text text-danger">
+          <div *ngIf="questionnaire.get('connaissanceSourd').errors?.required">Réponse obligatoire.</div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+  
+                        
+                        
+
+                       
+                        
+
+
+                        <div class="row submit-row">
+                            <div class="col-md-2">
+                                <button class="btn btn-solid">S'inscrire</button>
+                            </div>
+                            <div class="col-md-10">
+                                <div *ngIf="serverErrorMessage" class="text text-danger">{{serverErrorMessage}}</div>
+                            </div>
+                        </div>
+
                     </form>
                 </div>
             </div>
+            </div>
         </div>
     </div>
-</div>
+</section>                
