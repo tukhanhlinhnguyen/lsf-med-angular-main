@@ -129,9 +129,7 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         CompletedCoursesComponent,
         CartComponent,
         OrdersListComponent,
-        EditProfileComponent
-        
-        EditProfileComponent,
+        EditProfileComponent,    
         ContactMapComponent
 
     ],
