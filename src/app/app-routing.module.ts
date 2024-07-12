@@ -37,6 +37,8 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
+import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
+import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
 
 const routes: Routes = [
@@ -66,7 +68,9 @@ const routes: Routes = [
     {path: 'accessbilite', component: AccessbilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
     {path: 'cgv', component: CgvPageComponent},
-    // {path: 'inscription', component: InscriptionPageComponent},
+    {path: 'inscription', component: InscriptionPageComponent},
+    {path: 'inscription-vis', component: InscriptionPageVisComponent},
+    {path: 'inscription-etranger', component: InscriptionPageEtrangerComponent},
 
 
     // {

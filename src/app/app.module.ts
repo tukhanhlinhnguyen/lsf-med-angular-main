@@ -4,6 +4,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatFormFieldModule } from '@angular/material/form-field';
+
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -64,6 +66,8 @@ import { CompletedCoursesComponent } from './components/dashboard/completed-cour
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { OrdersListComponent } from './components/dashboard/orders-list/orders-list.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
+import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
 
 @NgModule({
@@ -125,6 +129,8 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         CompletedCoursesComponent,
         CartComponent,
         OrdersListComponent,
+        EditProfileComponent
+        
         EditProfileComponent,
         ContactMapComponent
 
@@ -135,10 +141,14 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         AppRoutingModule,
         BrowserAnimationsModule,
         ReactiveFormsModule,
+        MatFormFieldModule,
         HttpClientModule,
-        NgxScrollTopModule
+        NgxScrollTopModule,
+        InscriptionPageEtrangerComponent
     ],
-    providers: [],
+    providers: [
+    provideAnimationsAsync()
+  ],
     bootstrap: [AppComponent]
 })
 export class AppModule { }
