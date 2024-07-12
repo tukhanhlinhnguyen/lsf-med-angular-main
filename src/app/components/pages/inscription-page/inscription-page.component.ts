@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule} from '@angular/forms';
 import {isEmpty, Observable} from 'rxjs';
-import { NgClass, NgFor } from '@angular/common';
+import { NgClass, NgFor, NgIf } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
@@ -15,13 +15,25 @@ interface Niveaux {
 @Component({
   selector: 'app-inscription-page',
   standalone: true,
-  imports: [MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule, NgClass, NgFor],
+  imports: [MatFormFieldModule, MatSelectModule, MatInputModule, FormsModule, ReactiveFormsModule, NgClass, NgFor, NgIf],
   templateUrl: './inscription-page.component.html',
   styleUrl: './inscription-page.component.scss'
 })
 export class InscriptionPageComponent {
   signUpForm: FormGroup = new FormGroup({});
   niveaux: number[] =[];
+  formations = [
+    { name: 'Cours intensifs Marseille', niveaux: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] },
+    { name: 'Cours intensifs Vacances Scolaires', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    { name: 'Cours hebdomadaires', niveaux: ['1 et 2', '3 et 4', '5 et 6'] },
+    { name: 'Cours du soir', niveaux: ['1', '2', '3', '4', '5', '6'] }
+  ];
+  lieux = ['Nice', 'Marseille', 'URAPEDA SUD (Aix les Milles)', 'Toulon'];
+  niveauxMarseille: string[] = [];
+  niveauxVacances: string[] = [];
+  niveauxHebdomadaires: string[] = [];
+  niveauxSoir: string[] = [];
+  selectedFormation: string = '';
   
 
   serverErrorMessage: string = '';
@@ -66,7 +78,11 @@ export class InscriptionPageComponent {
       signesLSF: ['', Validators.required],
       attentes: ['', Validators.required],
       craintes: ['', Validators.required],
-      connaissanceSourd: ['', Validators.required]
+      connaissanceSourd: ['', Validators.required],
+      formation: ['', Validators.required],
+      niveauLSF: ['', Validators.required],
+      niveauAcquis: ['', Validators.required],
+      lieuFormation: ['', Validators.required]
       
     });
       
@@ -76,6 +92,36 @@ export class InscriptionPageComponent {
     {value: '2', viewValue: '1'},
     {value: '3', viewValue: '1'},
   ];
+  onFormationChange() {
+    const selectedFormation = this.signUpForm.get('formation')?.value;
+    console.log('Selected Formation:', selectedFormation);
+    this.selectedFormation = selectedFormation || '';
+
+    const formation = this.formations.find(f => f.name === selectedFormation);
+
+    if (formation) {
+      switch (selectedFormation) {
+        case 'Cours intensifs Marseille':
+          this.niveauxMarseille = formation.niveaux;
+          break;
+        case 'Cours intensifs Vacances Scolaires':
+          this.niveauxVacances = formation.niveaux;
+          break;
+        case 'Cours hebdomadaires':
+          this.niveauxHebdomadaires = formation.niveaux;
+          break;
+        case 'Cours du soir':
+          this.niveauxSoir = formation.niveaux;
+          break;
+        default:
+          this.niveauxMarseille = [];
+          this.niveauxVacances = [];
+          this.niveauxHebdomadaires = [];
+          this.niveauxSoir = [];
+          break;
+      }
+    }
+  }
  
   
 
@@ -142,6 +188,18 @@ export class InscriptionPageComponent {
   }
   get connaissanceSourd() {
     return this.signUpForm.get('connaissanceSourd');
+  }
+  get formation() {
+    return this.signUpForm.get('formation');
+  }
+  get niveauLSF() { 
+    return this.signUpForm.get('niveauLSF'); 
+  }
+  get niveauAcquis() {
+     return this.signUpForm.get('niveauAcquis'); 
+  }
+  get lieuFormation() {
+     return this.signUpForm.get('lieuFormation'); 
   }
   errorMessageClass(control: AbstractControl | null): string {
     if (!control) {
