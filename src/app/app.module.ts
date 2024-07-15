@@ -69,6 +69,8 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
+import { Router, RouterModule } from '@angular/router';
+import { CarouselModule } from 'ngx-owl-carousel-o';
 
 @NgModule({
     declarations: [
@@ -135,6 +137,7 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
     ],
     imports: [
         BrowserModule,
+        RouterModule,
         FormsModule,
         AppRoutingModule,
         BrowserAnimationsModule,
@@ -142,7 +145,8 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         MatFormFieldModule,
         HttpClientModule,
         NgxScrollTopModule,
-        InscriptionPageEtrangerComponent
+        InscriptionPageEtrangerComponent,
+        CarouselModule
     ],
     providers: [
     provideAnimationsAsync()

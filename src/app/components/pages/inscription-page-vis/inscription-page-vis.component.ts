@@ -1,14 +1,14 @@
 
 import {Component, OnInit} from '@angular/core';
-import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule} from '@angular/forms';
+import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {isEmpty, Observable} from 'rxjs';
-import { NgClass } from '@angular/common';
+import { NgClass, NgIf } from '@angular/common';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-inscription-page-vis',
   standalone: true,
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule, CommonModule, NgClass],
   templateUrl: './inscription-page-vis.component.html',
   styleUrl: './inscription-page-vis.component.scss'
 })
@@ -32,11 +32,11 @@ export class InscriptionPageVisComponent {
       firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['', [Validators.required], this.notBlank(), Validators.required,],
+      birthdate: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
       profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      zip: ['', [Validators.required], this.notBlank(), Validators.required,],
-      city: ['', [Validators.required], this.notBlank(), Validators.required,],
+      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
+      city: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
       financerName: [''],
       financerContact: [''],
       financerPhone: [''],
@@ -45,13 +45,23 @@ export class InscriptionPageVisComponent {
     });
   }
 
-  
-
   private notBlank(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      return /^\s*$/.test(control.value) ? {blank: true} : null;
+     return (control: AbstractControl): ValidationErrors | null => {
+       return /^\s*$/.test(control.value) ? {blank: true} : null;
+     };
+  }
+
+  notBlankAsync(): AsyncValidatorFn {
+    return (control: AbstractControl): Promise<ValidationErrors | null> | Observable<ValidationErrors | null> => {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          const isBlank = control.value == null || String(control.value).trim().length === 0;
+          resolve(isBlank ? { 'notBlank': true } : null);
+        }, 1000);
+      });
     };
   }
+
   get sexe() {
     return this.signUpForm.get('sexe');
   }

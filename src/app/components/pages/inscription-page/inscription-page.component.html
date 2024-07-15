@@ -22,7 +22,7 @@
                 <h3>Renseignements sur le stagiaire</h3>
                 <div class="widget">
                 <div class="theme-card">
-                    <form class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
+                    <form action="http://localhost:3000/inscription/vis" method="POST" class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
                         <div class="row">
                             <div class="col-md-12">
                               <label>Sexe</label>
@@ -341,7 +341,7 @@
 
                         <div class="row submit-row">
                             <div class="col-md-2">
-                                <button class="btn btn-solid">S'inscrire</button>
+                              <button type="submit" [disabled]="!signUpForm.valid" class="btn btn-solid" >S'inscrire</button>
                             </div>
                             <div class="col-md-10">
                                 <div *ngIf="serverErrorMessage" class="text text-danger">{{serverErrorMessage}}</div>

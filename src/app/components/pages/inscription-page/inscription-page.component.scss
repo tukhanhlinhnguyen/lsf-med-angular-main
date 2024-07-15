@@ -274,7 +274,7 @@
         margin-top: 20px; /* Ajoute de la marge au-dessus du bouton */
         padding: 10px 20px;
         border: none;
-        background-color: #007bff;
+        background-color: var(--primaryColor);
         color: #fff;
         font-size: 16px;
         border-radius: 5px;
@@ -326,11 +326,20 @@
         margin-top: 20px; /* Ajoute de la marge au-dessus du bouton */
         padding: 10px 20px;
         border: none;
-        background-color: #007bff;
+        background-color: var(--primaryColor);
         color: #fff;
         font-size: 16px;
         border-radius: 5px;
         cursor: pointer;
+
+        &:hover {
+            background-color: var(--secondaryColor);
+        }
+    }
+
+    button:disabled {
+        background-color: #cccccc;
+        color: #666666;
     }
        
     .theme-form label {

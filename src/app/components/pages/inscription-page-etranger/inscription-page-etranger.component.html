@@ -22,10 +22,10 @@
                 <h3>Inscription</h3>
                 <div class="widget">
                 <div class="theme-card">
-                    <form class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
+                    <form action="http://localhost:3000/inscription/etranger" method="POST" class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
                         <div class="row">
                             <div class="col-md-12">
-                                <label>Sexe</label>
+                                <label>Sexe<span class="text-danger">*</span></label>
                                 <div class="text-left">
                                     <label class="radio-inline">
                                         <input type="radio" formControlName="sexe" value="Male"> Masculin
@@ -38,7 +38,7 @@
                                     </label>
                                 </div>
                                 <div [ngClass]="errorMessageClass(sexe)" class="text text-danger">
-                                    <div *ngIf="sexe.errors?.required">Sexe obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('sexe')?.errors?.['required']">Sexe obligatoire.</div>
                                 </div>
                             </div>
 
@@ -47,20 +47,20 @@
                             
 
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="fName">Prénom</label>
+                                <label for="fName">Prénom<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="fName" placeholder="Prénom" required="" formControlName="firstName">
                                 <div [ngClass]="errorMessageClass(firstName)" class="text text-danger">
-                                    <div *ngIf="firstName.errors?.required || firstName.errors?.blank">Prénom obligatoire.</div>
-                                    <div *ngIf="firstName.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                    <div *ngIf="signUpForm.get('firstName')?.errors?.['required'] || signUpForm.get('firstName')?.errors?.['blank']">Prénom obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('firstName')?.errors?.['pattern']">Veuillez saisir une valeur valide.</div>
                                 </div>
                             </div>
 
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="lName">Nom</label>
+                                <label for="lName">Nom<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lName" placeholder="Nom" required="" formControlName="lastName">
                                 <div [ngClass]="errorMessageClass(lastName)" class="text text-danger">
-                                    <div *ngIf="lastName.errors?.pattern">Nom obligatoire.</div>
-                                    <div *ngIf="lastName.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                    <div *ngIf="signUpForm.get('lastName')?.errors?.['pattern']">Nom obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('lastName')?.errors?.['pattern']">Veuillez saisir une valeur valide.</div>
                                 </div>
                             </div>
                         </div>
@@ -68,16 +68,16 @@
                         <div class="row" text-left>
 
                             <div class="col-md-6">
-                                <label for="email">Email</label>
+                                <label for="email">Email<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="email" placeholder="Email" required="" formControlName="email">
                                 <div [ngClass]="errorMessageClass(email)" class="text text-danger">
-                                    <div *ngIf="email.errors?.required">Email obligatoire.</div>
-                                    <div *ngIf="email.errors?.email">Email Invalide.</div>
-                                    <div *ngIf="email.errors?.notUnique">Email est déjà associé à un compte.</div>
+                                    <div *ngIf="signUpForm.get('email')?.errors?.['required']">Email obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('email')?.errors?.['email']">Email Invalide.</div>
+                                    <div *ngIf="signUpForm.get('email')?.errors?.['notUnique']">Email est déjà associé à un compte.</div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label for="birthdate">Né(e) le</label>
+                                <label for="birthdate">Né(e) le<span class="text-danger">*</span></label>
                                 <input type="date" class="form-control" id="birthdate" placeholder="14/01/1999" required="" formControlName="birthdate">
                                 
                             </div>
@@ -86,21 +86,21 @@
                         <div class="row" text-left>
 
                             <div class="col-md-6">
-                                <label for="email">Profession</label>
+                                <label for="email">Profession<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="profession" placeholder="Enseignant" required="" formControlName="profession">
                                 <div [ngClass]="errorMessageClass(profession)" class="text text-danger">
-                                    <div *ngIf="profession.errors?.required">Profession obligatoire.</div>
-                                    <div *ngIf="profession.errors?.pattern">Nom obligatoire.</div>
-                                    <div *ngIf="profession.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                    <div *ngIf="signUpForm.get('profession')?.errors?.['required']">Profession obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('profession')?.errors?.['pattern']">Nom obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('profession')?.errors?.['pattern']">Veuillez saisir une valeur valide.</div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label for="email">Adresse</label>
+                                <label for="email">Adresse<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="adresse" placeholder="98 Rue Paris" required="" formControlName="adresse">
                                 <div [ngClass]="errorMessageClass(adresse)" class="text text-danger">
-                                    <div *ngIf="adresse.errors?.required">Adresse obligatoire.</div>
-                                    <div *ngIf="profession.errors?.pattern">Nom obligatoire.</div>
-                                    <div *ngIf="profession.errors?.pattern">Veuillez saisir une valeur valide.</div>
+                                    <div *ngIf="signUpForm.get('adresse')?.errors?.['required']">Adresse obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('profession')?.errors?.['pattern']">Nom obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('profession')?.errors?.['pattern']">Veuillez saisir une valeur valide.</div>
                                 </div>
                             </div>
 
@@ -108,18 +108,18 @@
                         <div class="row" text-left>
 
                             <div class="col-md-6">
-                                <label for="email">Code Postal</label>
+                                <label for="email">Code Postal<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="zip" placeholder="75000" required="" formControlName="zip">
                                 <div [ngClass]="errorMessageClass(zip)" class="text text-danger">
-                                    <div *ngIf="zip.errors?.required">Code Postal obligatoire.</div>
+                                <div *ngIf="signUpForm.get('zip')?.errors?.['required']">Code Postal obligatoire.</div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label for="email">Ville</label>
+                                <label for="email">Ville<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="city" placeholder="Paris" required="" formControlName="city">
                                 <div [ngClass]="errorMessageClass(city)" class="text text-danger">
-                                    <div *ngIf="city.errors?.required">city obligatoire.</div>
-                                    <div *ngIf="city.errors?.pattern">city obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('city')?.errors?.['required']">city obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('city')?.errors?.['pattern']">city obligatoire.</div>
                                 </div>
                             </div>
 
@@ -130,21 +130,21 @@
                                 <label>En cas de financement par un tiers (Prise en charge ou Formation Continue)</label>
                             </div>
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="financerName">Nom de l’entreprise/organisme financeur</label>
+                                <label for="financerName">Nom de l’entreprise/organisme financeur<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="financerName" formControlName="financerName" placeholder="Nom de l’entreprise/organisme financeur">
                             </div>
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="financerContact">Personne chargée du dossier</label>
+                                <label for="financerContact">Personne chargée du dossier<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="financerContact" formControlName="financerContact" placeholder="Personne chargée du dossier">
                             </div>
                         </div>
                         <div class="row" text-left>
                             <div class="col-md-6">
-                                <label for="financerPhone">Tél.</label>
+                                <label for="financerPhone">Tél.<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="financerPhone" formControlName="financerPhone" placeholder="__ / __ / __ / __ / __">
                             </div>
                             <div class="col-md-6">
-                                <label for="financerEmail">Adresse mail</label>
+                                <label for="financerEmail">Adresse mail<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="financerEmail" formControlName="financerEmail" placeholder="adresse@domaine.com">
                             </div>
                         </div>
@@ -152,7 +152,7 @@
 
                         <div class="row" text-left>
                             <div class="col-md-12" style="margin: 20px 0;">
-                                <label>Tarif</label>
+                                <label>Tarif<span class="text-danger">*</span></label>
                                 <div class="niveau-container">
                                     <label class="radio-inline niveau-option">
                                         <input type="radio" formControlName="niveau" value="A"> Tarif Plein : 630Є
@@ -168,7 +168,7 @@
                                     </label>
                                 </div>
                                 <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
-                                    <div *ngIf="niveau.errors?.required">niveau obligatoire.</div>
+                                    <div *ngIf="signUpForm.get('niveau')?.errors?.['required']">niveau obligatoire.</div>
                                 </div>
                             </div>
                         </div>
@@ -176,7 +176,7 @@
 
                         <div class="row submit-row">
                             <div class="col-md-2">
-                                <button class="btn btn-solid">S'inscrire</button>
+                                <button type="submit" [disabled]="!signUpForm.valid" class="btn btn-solid" >S'inscrire</button>
                             </div>
                             <div class="col-md-10">
                                 <div *ngIf="serverErrorMessage" class="text text-danger">{{serverErrorMessage}}</div>

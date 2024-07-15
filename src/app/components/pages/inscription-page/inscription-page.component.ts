@@ -54,19 +54,19 @@ export class InscriptionPageComponent {
       firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['', [Validators.required], this.notBlank(), Validators.required,],
+      birthdate: ['', [Validators.required, this.notBlank(), Validators.required]],
       profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      zip: ['', [Validators.required], this.notBlank(), Validators.required,],
-      city: ['', [Validators.required], this.notBlank(), Validators.required,],
+      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['', [Validators.required, this.notBlank(), Validators.required, Validators.pattern('^[0-9 ]*$')]],
+      city: ['', [Validators.required, this.notBlank(), Validators.required,Validators.pattern('^[a-zA-Z ]*$')]],
       sessionChoisie: [''],
-      niveauIntensifMarseille: ['', Validators.required],
-      niveauVacances: ['', Validators.required],
-      lieuVacances: ['', Validators.required],
-      niveauHebdomadaire: ['', Validators.required],
-      lieuHebdomadaire: ['', Validators.required],
-      niveauSoir: ['', Validators.required],
-      lieuSoir: ['', Validators.required],
+      niveauIntensifMarseille: [''],
+      niveauVacances: [''],
+      lieuVacances: [''],
+      niveauHebdomadaire: [''],
+      lieuHebdomadaire: [''],
+      niveauSoir: [''],
+      lieuSoir: [''],
       financerName: [''],
       financerContact: [''],
       financerPhone: [''],
@@ -82,10 +82,10 @@ export class InscriptionPageComponent {
       formation: ['', Validators.required],
       niveauLSF: ['', Validators.required],
       niveauAcquis: ['', Validators.required],
-      lieuFormation: ['', Validators.required]
-      
+      lieuFormation: ['', Validators.required],
+      lieu: ['', Validators.required]
     });
-      
+
   }
   niveauxx: Niveaux[] = [
     {value: '1', viewValue: '1'},

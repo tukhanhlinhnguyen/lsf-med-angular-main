@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
     selector: 'app-categories',
@@ -12,4 +13,20 @@ export class CategoriesComponent {
         public router: Router
     ) { }
 
+    customOptions: any = {
+        loop: true,
+        margin: 10,
+        mouseDrag: false,
+        touchDrag: true,
+        pullDrag: false,
+        dots: true,
+        navSpeed: 600,
+        navText: [],
+        responsive: {
+          0: {
+            items: 1
+          }
+        },
+        nav: false
+    };
 }

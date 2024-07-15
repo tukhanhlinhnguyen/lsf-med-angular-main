@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-inscription-page-etranger',
   standalone: true,
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule,CommonModule, NgClass],
   templateUrl: './inscription-page-etranger.component.html',
   styleUrl: './inscription-page-etranger.component.scss'
 })
@@ -33,16 +33,32 @@ export class InscriptionPageEtrangerComponent implements OnInit{
       firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['', [Validators.required], this.notBlank(), Validators.required,],
+      birthdate: ['', [Validators.required, this.notBlank(), Validators.required]],
       profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      zip: ['', [Validators.required], this.notBlank(), Validators.required,],
-      city: ['', [Validators.required], this.notBlank(), Validators.required,],
+      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['', [Validators.required, this.notBlank(), Validators.required]],
+      city: ['', [Validators.required, this.notBlank(), Validators.required]],
       financerName: [''],
       financerContact: [''],
       financerPhone: [''],
       financerEmail: [''],
-      niveau: ['', Validators.required]
+      niveau: ['', [Validators.required]]
+    });
+
+    this.signUpForm.statusChanges.subscribe(status => {
+      if (status === 'INVALID') {
+        console.log('Form is invalid');
+        Object.keys(this.signUpForm.controls).forEach(key => {
+          const control = this.signUpForm.get(key);
+          const controlErrors = control?.errors;
+          if (controlErrors) {
+            // Lọc và log chỉ các lỗi validation thực sự
+            Object.keys(controlErrors).filter(keyError => !keyError.startsWith('__zone_symbol__')).forEach(keyError => {
+              console.log(`Key control: ${key}, keyError: ${keyError}, err value: `, controlErrors[keyError]);
+            });
+          }
+        });
+      }
     });
   }
 

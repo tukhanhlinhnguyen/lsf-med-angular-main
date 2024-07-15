@@ -40,6 +40,7 @@ import { InscriptionPageComponent } from './components/pages/inscription-page/in
 import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
+import { CarouselModule } from 'ngx-owl-carousel-o';
 
 const routes: Routes = [
     {path: '', component: HomeDemoThreeComponent},
