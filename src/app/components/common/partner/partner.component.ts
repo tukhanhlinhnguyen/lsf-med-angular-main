@@ -117,6 +117,14 @@ export class PartnerComponent {
             ]
         }
     ]
+    
+    chunk(arr: any[], chunkSize: number): any[][] {
+        const R = [];
+        for (let i = 0; i < arr.length; i += chunkSize) {
+          R.push(arr.slice(i, i + chunkSize));
+        }
+        return R;
+      }
 
     goToSite(link:string){
         window.open(link)
