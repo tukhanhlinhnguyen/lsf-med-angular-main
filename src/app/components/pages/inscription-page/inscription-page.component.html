@@ -205,7 +205,7 @@
                               <div *ngIf="selectedFormation === 'Cours intensifs Marseille'">
                                 <h4 style="margin-top: 20px;">Cours intensifs Marseille</h4>
                                 <div class="form-group">
-                                  <label for="niveau">Choix de niveau</label>
+                                  <label for="niveau">Choix de niveau<span class="text-danger">*</span></label>
                                   <select class="form-control" id="niveau" formControlName="niveau">
                                     <option value="" disabled selected>Sélectionnez un niveau</option>
                                     <option *ngFor="let niveau of niveauxMarseille" [value]="niveau">{{ niveau }}</option>
@@ -253,7 +253,7 @@
                               <div *ngIf="selectedFormation">
                                 <h4>Choix de lieu</h4>
                                 <div class="form-group">
-                                  <label for="lieu">Choix de lieu</label>
+                                  <label for="lieu">Choix de lieu<span class="text-danger">*</span></label>
                                   <select class="form-control" id="lieu" formControlName="lieu">
                                     <option value="" disabled selected>Sélectionnez un lieu</option>
                                     <option *ngFor="let lieu of lieux" [value]="lieu">{{ lieu }}</option>
