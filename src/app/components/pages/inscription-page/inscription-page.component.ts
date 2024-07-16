@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Inject, Injectable, OnInit} from '@angular/core';
 import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule} from '@angular/forms';
 import {isEmpty, Observable} from 'rxjs';
 import { NgClass, NgFor, NgIf } from '@angular/common';
@@ -7,11 +7,15 @@ import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
+
 interface Niveaux {
   value: string;
   viewValue: string;
 }
 
+@Injectable()
 @Component({
   selector: 'app-inscription-page',
   standalone: true,
@@ -42,8 +46,8 @@ export class InscriptionPageComponent {
 
   constructor(
       
-      private formBuilder: FormBuilder
-      
+      private formBuilder: FormBuilder,
+      @Inject(HttpClient) private http: HttpClient
   ) {
     
   }
@@ -244,9 +248,21 @@ export class InscriptionPageComponent {
   //   }
   // }
   onSaveUser(){
-    debugger;
+    // debugger;
     const obj = this.signUpForm.value;
-
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${environment.authToken}`
+    });
+    // Change this URL to the good one (if u have one =)))
+    const linkInscription = `${environment.apiLink}inscription`;
+    this.http.post(linkInscription, obj, { headers: headers }).subscribe({
+      next: (response) => {
+        console.log('Form submitted successfully', response);
+      },
+      error: (error) => {
+        console.error('Error submitting form', error);
+      }
+    });
   }
 
 }

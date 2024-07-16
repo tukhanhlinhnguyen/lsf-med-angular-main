@@ -22,7 +22,7 @@
                 <h3>Inscription</h3>
                 <div class="widget">
                 <div class="theme-card">
-                    <form action="http://localhost:3000/inscription/vis" method="POST" class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
+                    <form method="POST" class="theme-form" [formGroup]="signUpForm" (ngSubmit)="onSaveUser()">
                         <div class="row">
                             <div class="col-md-12">
                                 <label>Sexe<span class="text-danger">*</span></label>
@@ -37,8 +37,8 @@
                                         <input type="radio" formControlName="sexe" value="Other"> Autre
                                     </label>
                                 </div>
-                                <div [ngClass]="errorMessageClass(sexe)" class="text text-danger">
-                                    <div *ngIf="signUpForm.get('sexe')?.errors?.['required']">Sexe obligatoire.</div>
+                                <div *ngIf="signUpForm.get('sexe')?.touched && signUpForm.get('sexe')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('sexe')?.errors?.['required']">Prénom obligatoire.</div>
                                 </div>
                             </div>
 
@@ -68,15 +68,16 @@
                             <div class="col-md-6">
                                 <label for="email">Email<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="email" placeholder="Email" required="" formControlName="email">
-                                <div [ngClass]="errorMessageClass(email)" class="text text-danger">
-                                    <div *ngIf="signUpForm.get('email')?.errors?.['required']">Email obligatoire.</div>
-                                    <div *ngIf="signUpForm.get('email')?.errors?.['email']">Email Invalide.</div>
-                                    <div *ngIf="signUpForm.get('email')?.errors?.['notUnique']">Email est déjà associé à un compte.</div>
-                                </div>
+                                <div *ngIf="signUpForm.get('email')?.touched && signUpForm.get('email')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('email')?.errors?.['required']">Formation Suivie obligatoire.</div>
+                                  </div>
                             </div>
                             <div class="col-md-6">
                                 <label for="birthdate">Né(e) le<span class="text-danger">*</span></label>
                                 <input type="date" class="form-control" id="birthdate" placeholder="14/01/1999" required="" formControlName="birthdate">
+                                <div *ngIf="signUpForm.get('birthdate')?.touched && signUpForm.get('birthdate')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('birthdate')?.errors?.['required']">Formation Suivie obligatoire.</div>
+                                  </div>
                                 
                             </div>
 
@@ -104,17 +105,16 @@
                             <div class="col-md-6">
                                 <label for="email">Code Postal<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="zip" placeholder="75000" required="" formControlName="zip">
-                                <div [ngClass]="errorMessageClass(zip)" class="text text-danger">
-                                    <div *ngIf="signUpForm.get('zip')?.errors?.['required']">Code Postal obligatoire.</div>
-                                </div>
+                                <div *ngIf="signUpForm.get('zip')?.touched && signUpForm.get('zip')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('zip')?.errors?.['required']">Formation Suivie obligatoire.</div>
+                                  </div>
                             </div>
                             <div class="col-md-6">
                                 <label for="email">Ville<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="city" placeholder="Paris" required="" formControlName="city">
-                                <div [ngClass]="errorMessageClass(city)" class="text text-danger">
-                                    <div *ngIf="signUpForm.get('city')?.errors?.['required']">city obligatoire.</div>
-                                    <div *ngIf="signUpForm.get('city')?.errors?.['pattern']">city obligatoire.</div>
-                                </div>
+                                <div *ngIf="signUpForm.get('city')?.touched && signUpForm.get('city')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('city')?.errors?.['required']">Formation Suivie obligatoire.</div>
+                                  </div>
                             </div>
 
                         </div>
@@ -124,21 +124,21 @@
                                 <label>En cas de financement par un tiers (Prise en charge ou Formation Continue)</label>
                             </div>
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="financerName">Nom de l’entreprise/organisme financeur<span class="text-danger">*</span></label>
+                                <label for="financerName">Nom de l’entreprise/organisme financeur</label>
                                 <input type="text" class="form-control" id="financerName" formControlName="financerName" placeholder="Nom de l’entreprise/organisme financeur">
                             </div>
                             <div class="col-md-6" style="margin: 20px 0;">
-                                <label for="financerContact">Personne chargée du dossier<span class="text-danger">*</span></label>
+                                <label for="financerContact">Personne chargée du dossier</label>
                                 <input type="text" class="form-control" id="financerContact" formControlName="financerContact" placeholder="Personne chargée du dossier">
                             </div>
                         </div>
                         <div class="row" text-left>
                             <div class="col-md-6">
-                                <label for="financerPhone">Tél.<span class="text-danger">*</span></label>
+                                <label for="financerPhone">Tél.</label>
                                 <input type="text" class="form-control" id="financerPhone" formControlName="financerPhone" placeholder="__ / __ / __ / __ / __">
                             </div>
                             <div class="col-md-6">
-                                <label for="financerEmail">Adresse mail<span class="text-danger">*</span></label>
+                                <label for="financerEmail">Adresse mail</label>
                                 <input type="text" class="form-control" id="financerEmail" formControlName="financerEmail" placeholder="adresse@domaine.com">
                             </div>
                         </div>
@@ -161,9 +161,9 @@
                                         <input type="radio" formControlName="niveau" value="D"> Formation Continue (Plan de formation ..) : 1200Є + 15 euros d'adhésion
                                     </label>
                                 </div>
-                                <div [ngClass]="errorMessageClass(niveau)" class="text text-danger">
-                                    <div *ngIf="signUpForm.get('niveau')?.errors?.['required']">niveau obligatoire.</div>
-                                </div>
+                                <div *ngIf="signUpForm.get('niveau')?.touched && signUpForm.get('niveau')?.invalid" class="text text-danger">
+                                    <div *ngIf="signUpForm.get('niveau')?.errors?.['required']">Formation Suivie obligatoire.</div>
+                                  </div>
                             </div>
                         </div>
 

@@ -1,9 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, Injectable, Inject} from '@angular/core';
 import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule} from '@angular/forms';
 import {isEmpty, Observable} from 'rxjs';
 import { NgClass } from '@angular/common';
 import { CommonModule } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
+@Injectable()
 @Component({
   selector: 'app-inscription-page-etranger',
   standalone: true,
@@ -21,8 +24,8 @@ export class InscriptionPageEtrangerComponent implements OnInit{
 
   constructor(
       
-      private formBuilder: FormBuilder
-      
+      private formBuilder: FormBuilder,
+      @Inject(HttpClient) private http: HttpClient
   ) {
     
   }
@@ -142,9 +145,21 @@ export class InscriptionPageEtrangerComponent implements OnInit{
   //   }
   // }
   onSaveUser(){
-    debugger;
+    // debugger;
     const obj = this.signUpForm.value;
-
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${environment.authToken}`
+    });
+    // Change this URL to the good one (if u have one =)))
+    const linkEtranger = `${environment.apiLink}inscription/etranger`;
+    this.http.post(linkEtranger, obj, { headers: headers }).subscribe({
+      next: (response) => {
+        console.log('Form submitted successfully', response);
+      },
+      error: (error) => {
+        console.error('Error submitting form', error);
+      }
+    });
   }
 
 }

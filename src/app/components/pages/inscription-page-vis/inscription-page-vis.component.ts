@@ -1,10 +1,13 @@
 
-import {Component, OnInit} from '@angular/core';
+import {Component, Inject, Injectable, OnInit} from '@angular/core';
 import {AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators, ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {isEmpty, Observable} from 'rxjs';
 import { NgClass, NgIf } from '@angular/common';
 import { CommonModule } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 
+@Injectable()
 @Component({
   selector: 'app-inscription-page-vis',
   standalone: true,
@@ -20,8 +23,8 @@ export class InscriptionPageVisComponent {
 
   constructor(
       
-      private formBuilder: FormBuilder
-      
+      private formBuilder: FormBuilder,
+      @Inject(HttpClient) private http: HttpClient
   ) {
     
   }
@@ -141,9 +144,21 @@ export class InscriptionPageVisComponent {
   //   }
   // }
   onSaveUser(){
-    debugger;
+    // debugger;
     const obj = this.signUpForm.value;
-
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${environment.authToken}`
+    });
+    // Change this URL to the good one (if u have one =)))\
+    const linkVis = `${environment.apiLink}inscription/vis`;
+    this.http.post(linkVis, obj, { headers: headers }).subscribe({
+      next: (response) => {
+        console.log('Form submitted successfully', response);
+      },
+      error: (error) => {
+        console.error('Error submitting form', error);
+      }
+    });
   }
 
 }
