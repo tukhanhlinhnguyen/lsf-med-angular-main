@@ -37,10 +37,6 @@ export class PartnerComponent {
 ,link:  `https://www.marseille.fr/ `
                 },
                 {
-                    img: `assets/images/partners/qualiopi.png`
-,link:`https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation `
-                },
-                {
                     img: `assets/images/partners/dcl.png`
 ,link:  `https://www.education.gouv.fr/le-diplome-de-competence-en-langue-dcl-2978 `
                 }
@@ -51,6 +47,10 @@ export class PartnerComponent {
     partnerContentTop = [
         {
             list: [
+                {
+                    img: `assets/images/partners/qualiopi.png`
+,link:`https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation `
+                },
                 {
                     img: `assets/images/partners/agefiph.jpeg`
 ,link:  `https://www.agefiph.fr/`
