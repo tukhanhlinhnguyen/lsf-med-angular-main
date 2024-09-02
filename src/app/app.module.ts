@@ -71,6 +71,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
 import { Router, RouterModule } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
+import { GraphQLModule } from './graphql.module';
 
 @NgModule({
     declarations: [
@@ -146,7 +147,8 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
         HttpClientModule,
         NgxScrollTopModule,
         InscriptionPageEtrangerComponent,
-        CarouselModule
+        CarouselModule,
+        GraphQLModule
     ],
     providers: [
     provideAnimationsAsync()
