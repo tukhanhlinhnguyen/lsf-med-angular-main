@@ -5,9 +5,15 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
-
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { Router, RouterModule } from '@angular/router';
+import { CarouselModule } from 'ngx-owl-carousel-o';
+import { GraphQLModule } from './graphql.module';
 import { AppRoutingModule } from './app-routing.module';
+
+/* -------------------------------------------------------------------------- */
+/*                                  Component                                 */
+/* -------------------------------------------------------------------------- */
 import { AppComponent } from './app.component';
 import { HomeDemoOneComponent } from './components/pages/home-demo-one/home-demo-one.component';
 import { HomeDemoTwoComponent } from './components/pages/home-demo-two/home-demo-two.component';
@@ -69,9 +75,7 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
-import { Router, RouterModule } from '@angular/router';
-import { CarouselModule } from 'ngx-owl-carousel-o';
-import { GraphQLModule } from './graphql.module';
+
 
 @NgModule({
     declarations: [
@@ -148,7 +152,8 @@ import { GraphQLModule } from './graphql.module';
         NgxScrollTopModule,
         InscriptionPageEtrangerComponent,
         CarouselModule,
-        GraphQLModule
+        GraphQLModule,
+        NgxSkeletonLoaderModule
     ],
     providers: [
     provideAnimationsAsync()

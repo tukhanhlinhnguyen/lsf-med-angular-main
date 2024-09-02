@@ -9,11 +9,10 @@ import { Post } from 'src/app/models/post.model';
 })
 export class BlogGridPageComponent {
   constructor(private blogsService: BlogsService){}
-  blogPosts:any = null;
+  blogPosts:Post[] = [];
 
   async ngOnInit() {
     let blogPosts = await this.blogsService.blogPosts
-    console.log('this.blogPosts:', this.blogPosts)
     blogPosts.subscribe(
       (res:any) =>{
         this.blogPosts = res

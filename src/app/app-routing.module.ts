@@ -40,6 +40,8 @@ import { InscriptionPageComponent } from './components/pages/inscription-page/in
 import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
+import { OrganizationComponent } from './components/pages/organization/organization.component';
+
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
 const routes: Routes = [
@@ -62,9 +64,9 @@ const routes: Routes = [
     {path: 'mentions-legales', component: TermsConditionsPageComponent},
     // {path: 'profile-authentication', component: ProfileAuthenticationPageComponent},
     // {path: 'forgot-password', component: ForgotPasswordPageComponent},
-    {path: 'blog-grid', component: BlogGridPageComponent},
+    {path: 'blog', component: BlogGridPageComponent},
     // {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
-    {path: 'blog-details', component: BlogDetailsPageComponent},
+    {path: 'blog-page/:id', component: BlogDetailsPageComponent},
     // {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
@@ -72,7 +74,7 @@ const routes: Routes = [
     {path: 'inscription', component: InscriptionPageComponent},
     {path: 'inscription-vis', component: InscriptionPageVisComponent},
     {path: 'inscription-etranger', component: InscriptionPageEtrangerComponent},
-
+    {path: 'organization', component: OrganizationComponent},
 
     // {
     //     path: 'dashboard',
