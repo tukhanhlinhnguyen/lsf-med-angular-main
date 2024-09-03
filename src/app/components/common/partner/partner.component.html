@@ -34,14 +34,15 @@
           <div class="row align-items-center" *ngFor="let content of partnerContentTop">
             <div class="col-lg-12 col-md-12">
               <div class="row align-items-center d-flex justify-content-center">
-                <div class="col" *ngFor="let item of content.list">
-                  <div class="partner-item text-center">
+                <div class="col-lg-2 col-md-3 col-sm-4" *ngFor="let item of content.list">
+                  <div class="partner-item1 text-center">
                     <img [src]="item.img" alt="partner-image" (click)="goToSite(item.link)">
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          
           <div class="row align-items-center" *ngFor="let content of partnerContentBottom">
             <div class="col-lg-12 col-md-12">
               <div class="row align-items-center d-flex justify-content-center">
