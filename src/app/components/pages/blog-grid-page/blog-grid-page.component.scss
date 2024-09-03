@@ -1,1 +1,13 @@
 @import "../../common/blog/blog.component.scss";
+
+.blog-card img {
+    height: 291px;
+}
+
+.excerpt {
+    overflow: hidden;
+   display: -webkit-box;
+   -webkit-line-clamp: 3; /* number of lines to show */
+           line-clamp: 3; 
+   -webkit-box-orient: vertical;
+}
