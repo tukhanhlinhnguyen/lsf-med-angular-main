@@ -3,10 +3,6 @@
     position: relative;
     background-color: var(--whiteColor);
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
-    padding: {
-        top: 15px;
-        bottom: 15px;
-    };
     &.sticky {
         top: 0;
         left: 0;
@@ -35,7 +31,7 @@
             line-height: 1;
             padding: 0;
             img{
-                width: 100px;
+                width: 200px;
                 // height: 176px;
             }
         }
@@ -376,6 +372,15 @@
             };
         }
         .navbar {
+            .navbar-brand {
+                font-size: inherit;
+                line-height: 1;
+                padding: 0;
+                img{
+                    width: 100px;
+                    // height: 176px;
+                }
+            }
             .navbar-nav {
                 display: none;
                 max-height: 50vh;
