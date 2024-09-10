@@ -15,9 +15,7 @@ import { AppRoutingModule } from './app-routing.module';
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 import { AppComponent } from './app.component';
-import { HomeDemoOneComponent } from './components/pages/home-demo-one/home-demo-one.component';
-import { HomeDemoTwoComponent } from './components/pages/home-demo-two/home-demo-two.component';
-import { HomeDemoThreeComponent } from './components/pages/home-demo-three/home-demo-three.component';
+import { HomeComponent } from './components/pages/home/home.component';
 import { NavbarComponent } from './components/common/navbar/navbar.component';
 import { FooterComponent } from './components/common/footer/footer.component';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
@@ -32,15 +30,13 @@ import { FeaturedComponent } from './components/common/featured/featured.compone
 import { CategoriesComponent } from './components/common/categories/categories.component';
 import { CoursesComponent } from './components/common/courses/courses.component';
 import { FeaturedCoursesComponent } from './components/common/featured-courses/featured-courses.component';
-import { HomeoneBannerComponent } from './components/pages/home-demo-one/homeone-banner/homeone-banner.component';
 import { TopRatedCoursesComponent } from './components/common/top-rated-courses/top-rated-courses.component';
 import { FunfactsComponent } from './components/common/funfacts/funfacts.component';
 import { FeaturedBoxesComponent } from './components/common/featured-boxes/featured-boxes.component';
-import { HometwoBannerComponent } from './components/pages/home-demo-two/hometwo-banner/hometwo-banner.component';
 import { TopHeaderComponent } from './components/common/top-header/top-header.component';
 import { OverviewComponent } from './components/common/overview/overview.component';
 import { VideoComponent } from './components/common/video/video.component';
-import { HomethreeBannerComponent } from './components/pages/home-demo-three/homethree-banner/homethree-banner.component';
+import { HomeBannerComponent } from './components/pages/home/home-banner/home-banner.component';
 import { ContactPageComponent } from './components/pages/contact-page/contact-page.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { FaqPageComponent } from './components/pages/faq-page/faq-page.component';
@@ -80,9 +76,7 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
 @NgModule({
     declarations: [
         AppComponent,
-        HomeDemoOneComponent,
-        HomeDemoTwoComponent,
-        HomeDemoThreeComponent,
+        HomeComponent,
         NavbarComponent,
         FooterComponent,
         NotFoundComponent,
@@ -97,15 +91,13 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         CategoriesComponent,
         CoursesComponent,
         FeaturedCoursesComponent,
-        HomeoneBannerComponent,
         TopRatedCoursesComponent,
         FunfactsComponent,
         FeaturedBoxesComponent,
-        HometwoBannerComponent,
         TopHeaderComponent,
         OverviewComponent,
         VideoComponent,
-        HomethreeBannerComponent,
+        HomeBannerComponent,
         ContactPageComponent,
         AboutPageComponent,
         FaqPageComponent,

@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
-import { HomeDemoOneComponent } from './components/pages/home-demo-one/home-demo-one.component';
-import { HomeDemoTwoComponent } from './components/pages/home-demo-two/home-demo-two.component';
-import { HomeDemoThreeComponent } from './components/pages/home-demo-three/home-demo-three.component';
+import { HomeComponent } from './components/pages/home/home.component';
 import { ContactPageComponent } from './components/pages/contact-page/contact-page.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { FaqPageComponent } from './components/pages/faq-page/faq-page.component';
@@ -45,9 +43,7 @@ import { OrganizationComponent } from './components/pages/organization/organizat
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
 const routes: Routes = [
-    {path: '', component: HomeDemoThreeComponent},
-    // {path: 'index-2', component: HomeDemoTwoComponent},
-    // {path: 'index-3', component: HomeDemoThreeComponent},
+    {path: '', component: HomeComponent},
     {path: 'about', component: AboutPageComponent},
     // {path: 'instructors', component: InstructorsPageComponent},
     // {path: 'instructor-profile', component: InstructorProfilePageComponent},
