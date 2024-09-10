@@ -39,6 +39,8 @@ import { InscriptionPageVisComponent } from './components/pages/inscription-page
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
 import { OrganizationComponent } from './components/pages/organization/organization.component';
+import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
+import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
@@ -71,6 +73,7 @@ const routes: Routes = [
     {path: 'inscription-vis', component: InscriptionPageVisComponent},
     {path: 'inscription-etranger', component: InscriptionPageEtrangerComponent},
     {path: 'organization', component: OrganizationComponent},
+    {path: 'lsf-etrangere', component: LsfEtrangereComponent},
 
     // {
     //     path: 'dashboard',

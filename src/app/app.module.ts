@@ -71,6 +71,8 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
+import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
+import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
 
 
 @NgModule({
@@ -129,8 +131,9 @@ import { ContactMapComponent } from './components/common/contact-map/contact-map
         CartComponent,
         OrdersListComponent,
         EditProfileComponent,    
-        ContactMapComponent
-
+        ContactMapComponent,
+        LsfMarseilleComponent,
+        LsfEtrangereComponent
     ],
     imports: [
         BrowserModule,
