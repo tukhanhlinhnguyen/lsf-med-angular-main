@@ -1,9 +1,17 @@
 .blue-bloc {
-    background-color: var(--primaryColor);
-    max-width: 400px;
-    min-width: 80%;
+    background-color: var(--secondaryColor);
+    width: 80%;
     margin: 10px;
     padding: 10px;
     border-radius: 10px;
     color: white;
+}
+
+/* Desktops and laptops ----------- */
+@media only screen
+and (min-width : 1224px) {
+/* Styles */
+    .blue-bloc {
+        width: 400px;
+    }
 }
