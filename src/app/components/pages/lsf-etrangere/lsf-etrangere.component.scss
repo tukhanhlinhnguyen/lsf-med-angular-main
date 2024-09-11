@@ -1,5 +1,4 @@
 .container {
-    text-align: center;
     max-width: 95%;
 }
 
@@ -1051,5 +1050,10 @@ tbody tr:nth-child(even) {
 }
 td{
     white-space: pre-line;
+    text-align: center;
 }
   
+.blue-div{
+    background-color: lightgray;
+    padding: 20px 10px 20px 10px;
+}

@@ -1,45 +1,6 @@
-@import "../../common/featured-courses/featured-courses.component.scss";
-
-.toledo-grid-sorting {
-    margin-bottom: 25px;
-
-    .result-count {
-        p {
-            .count {
-                font-weight: 600;
-                color: var(--blackColor);
-            }
-        }
-    }
-    .ordering {
-        label {
-            color: var(--paragraphColor);
-            margin-right: 5px;
-        }
-        select {
-            height: 45px;
-            width: 215px;
-            cursor: pointer;
-            line-height: 45px;
-            padding: 0 0 0 10px;
-            background: #f8f8f8;
-            display: inline-block;
-            color: var(--blackColor);
-            transition: var(--transition);
-            border-color: var(--borderColor);
-            font: {
-                size: var(--fontSize);
-                weight: 500;
-            };
-            &:hover {
-                border-color: var(--primaryColor);
-                background-color: transparent;
-            }
-        }
-    }
-}
 .container {
     text-align: center;
+    max-width: 95%;
 }
 // Sidebar
 .inscription-widget-area {
@@ -287,7 +248,7 @@
         align-items: flex-start;
     }
     
-    .niveau-option {
+    .radio-option {
         background-color: #f0f0f0; /* Gris clair */
         padding: 10px;
         margin-bottom: 10px;
@@ -295,7 +256,7 @@
         width: 100%; /* Pour s'assurer que les options prennent toute la largeur du conteneur */
     }
     
-    .niveau-option input[type="radio"] {
+    .radio-option input[type="radio"] {
         margin-right: 10px;
     }
     .text-left {

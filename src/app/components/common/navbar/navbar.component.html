@@ -35,7 +35,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -131,17 +131,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Adulte-LSF-A1-version-12.01.2023.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'programme'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-etranger" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
@@ -261,7 +261,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -356,17 +356,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Collective-Adulte-de-LSF-Langue-Premiere-Langue-des-Signes-Francaise-Langue-Etrangere-A1-version-12.01.2023-.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'programme'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Fiche-technique-LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-etranger" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Inscription
                                         </a>
                                     </li>

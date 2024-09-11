@@ -68,7 +68,7 @@ import { CompletedCoursesComponent } from './components/dashboard/completed-cour
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { OrdersListComponent } from './components/dashboard/orders-list/orders-list.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
-import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
+import { InscriptionPageEtrangerComponent } from './components/pages/lsf-etrangere/inscription-page-etranger/inscription-page-etranger.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
 import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';

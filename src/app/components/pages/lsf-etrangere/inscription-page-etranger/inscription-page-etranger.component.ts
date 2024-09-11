@@ -4,7 +4,7 @@ import {isEmpty, Observable} from 'rxjs';
 import { NgClass } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { environment } from '../../../../environments/environment';
+import { environment } from '../../../../../environments/environment';
 
 @Injectable()
 @Component({

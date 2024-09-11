@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import {Router, ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-lsf-etrangere',
@@ -6,6 +7,20 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-etrangere.component.scss'
 })
 export class LsfEtrangereComponent {
+
+  currentTab = 'programme';
+
+  constructor(
+    private route: ActivatedRoute
+  ) { }
+
+  ngOnInit(): void {
+    
+    this.route.queryParams.subscribe(params => {
+      console.log('params:', params)
+      if(params && params['tab']) this.currentTab = params['tab'];
+    });
+  }
   formationData = [
     {
       niveau: '1',
@@ -31,43 +46,33 @@ export class LsfEtrangereComponent {
     }
   ];
 
-// Video Popup
-isOpen = false;
-openPopup(): void {
-    this.isOpen = true;
-}
-closePopup(): void {
-    this.isOpen = false;
-}
+  // Tabs
+  switchTab(event: MouseEvent, tab: string) {
+      event.preventDefault();
+      this.currentTab = tab;
+  }
 
-// Tabs
-currentTab = 'Session1';
-switchTab(event: MouseEvent, tab: string) {
-    event.preventDefault();
-    this.currentTab = tab;
-}
+  // Accordion
+  contentHeight: number = 0;
+  openSectionIndex: number = -1;
 
-// Accordion
-contentHeight: number = 0;
-openSectionIndex: number = -1;
+  toggleSection(index: number): void {
+      if (this.openSectionIndex === index) {
+          this.openSectionIndex = -1;
+      } else {
+          this.openSectionIndex = index;
+          this.calculateContentHeight();
+      }
+  }
 
-toggleSection(index: number): void {
-    if (this.openSectionIndex === index) {
-        this.openSectionIndex = -1;
-    } else {
-        this.openSectionIndex = index;
-        this.calculateContentHeight();
-    }
-}
+  isSectionOpen(index: number): boolean {
+      return this.openSectionIndex === index;
+  }
 
-isSectionOpen(index: number): boolean {
-    return this.openSectionIndex === index;
-}
-
-calculateContentHeight(): void {
-    const contentElement = document.querySelector('.accordion-content');
-    if (contentElement) {
-        this.contentHeight = contentElement.scrollHeight;
-    }
-}
+  calculateContentHeight(): void {
+      const contentElement = document.querySelector('.accordion-content');
+      if (contentElement) {
+          this.contentHeight = contentElement.scrollHeight;
+      }
+  }
 }

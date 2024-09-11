@@ -36,7 +36,7 @@ import { AccessbilitePageComponent } from './components/pages/accessbilite-page/
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
 import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
-import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
+import { InscriptionPageEtrangerComponent } from './components/pages/lsf-etrangere/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
 import { OrganizationComponent } from './components/pages/organization/organization.component';
 import { FicheTechniqueLsfComponent } from './components/pages/fiche-technique-lsf/fiche-technique-lsf.component';
