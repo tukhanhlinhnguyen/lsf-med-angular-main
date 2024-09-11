@@ -1,0 +1,66 @@
+<!-- Page Banner -->
+<div
+    class="page-banner-area ptb-100"
+    style="background-image: url(assets/images/shapes/page-banner-bg.jpg);"
+>
+    <div class="container">
+        <div class="page-banner-content text-center">
+            <h1>Pi Sour - VIS</h1>
+            <h1>Valoriser Identité Sourde (V.I.S.)</h1>
+            <ul class="ps-0 mb-0 list-unstyled">
+                <li class="d-inline-block position-relative"><a routerLink="/">Home</a></li>
+                <li class="d-inline-block position-relative">Pi Sour - VIS</li>
+                <li class="d-inline-block position-relative">Version 15.02.2024</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Lsf Marseille Grid -->
+<!-- Course Details -->
+<div class="course-details-area ptb-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="course-details-desc">
+                    <ul class="nav nav-tabs d-block">
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'programme-resume'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'programme-resume')">
+                                Programme résumé 
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'programme-detaille'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'programme-detaille')">
+                                Programme détaillé 
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'fiche-technique'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'fiche-technique')">
+                                Fiche Technique
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'inscription'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'inscription')">
+                                Inscription
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade" id="programme" *ngIf="currentTab === 'programme-resume'">
+                            <app-psv-programme-resume></app-psv-programme-resume>
+                        </div>
+                        <div class="tab-pane fade" id="programme-detaille" *ngIf="currentTab === 'programme-detaille'">
+                            <app-psv-programme-detaille></app-psv-programme-detaille>
+                        </div>
+                        <div class="tab-pane fade" id="fiche-technique" *ngIf="currentTab === 'fiche-technique'">
+                            <app-psv-fiche-technique></app-psv-fiche-technique>
+                        </div>
+                        <div class="tab-pane fade" id="inscription" *ngIf="currentTab === 'inscription'">
+                            <app-inscription-page-vis></app-inscription-page-vis>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

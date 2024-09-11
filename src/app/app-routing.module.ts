@@ -35,13 +35,12 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
-import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
-import { InscriptionPageEtrangerComponent } from './components/pages/lsf-etrangere/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
 import { OrganizationComponent } from './components/pages/organization/organization.component';
 import { FicheTechniqueLsfComponent } from './components/pages/fiche-technique-lsf/fiche-technique-lsf.component';
 import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
 import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
+import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
@@ -71,11 +70,10 @@ const routes: Routes = [
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
     {path: 'cgv', component: CgvPageComponent},
     {path: 'inscription', component: InscriptionPageComponent},
-    {path: 'inscription-vis', component: InscriptionPageVisComponent},
-    {path: 'inscription-etranger', component: InscriptionPageEtrangerComponent},
     {path: 'organization', component: OrganizationComponent},
     {path: 'fiche-technique-lsf', component: FicheTechniqueLsfComponent},
     {path: 'lsf-etrangere', component: LsfEtrangereComponent},
+    {path: 'pi-sourd-vis', component: PiSourdVisComponent},
 
     // {
     //     path: 'dashboard',

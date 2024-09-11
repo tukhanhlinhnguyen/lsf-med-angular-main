@@ -5,13 +5,11 @@ import {isEmpty, Observable} from 'rxjs';
 import { NgClass, NgIf } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { environment } from '../../../../environments/environment';
+import { environment } from '../../../../../environments/environment';
 
 @Injectable()
 @Component({
   selector: 'app-inscription-page-vis',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, NgClass],
   templateUrl: './inscription-page-vis.component.html',
   styleUrl: './inscription-page-vis.component.scss'
 })

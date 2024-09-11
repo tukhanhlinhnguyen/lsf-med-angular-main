@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import {Router, ActivatedRoute} from '@angular/router';
+import { Component } from '@angular/core';
+import { ActivatedRoute, Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-lsf-etrangere',
@@ -11,7 +11,8 @@ export class LsfEtrangereComponent {
   currentTab = 'programme';
 
   constructor(
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -48,9 +49,17 @@ export class LsfEtrangereComponent {
 
   // Tabs
   switchTab(event: MouseEvent, tab: string) {
-      event.preventDefault();
-      this.currentTab = tab;
-  }
+    const queryParams: Params = { tab: tab };
+    event.preventDefault();
+    this.router.navigate(
+      [], 
+      {
+        relativeTo: this.route,
+        queryParams, 
+        queryParamsHandling: 'merge', // remove to replace all query params by provided
+      }
+    );
+}
 
   // Accordion
   contentHeight: number = 0;

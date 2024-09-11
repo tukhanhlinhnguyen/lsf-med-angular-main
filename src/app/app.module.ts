@@ -10,6 +10,7 @@ import { Router, RouterModule } from '@angular/router';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { GraphQLModule } from './graphql.module';
 import { AppRoutingModule } from './app-routing.module';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Component                                 */
@@ -73,6 +74,11 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
 import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
 import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
+import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
+import { PsvProgrammeResumeComponent } from './components/pages/pi-sourd-vis/psv-programme-resume/psv-programme-resume.component';
+import { PsvProgrammeDetailleComponent } from './components/pages/pi-sourd-vis/psv-programme-detaille/psv-programme-detaille.component';
+import { PsvFicheTechniqueComponent } from './components/pages/pi-sourd-vis/psv-fiche-technique/psv-fiche-technique.component';
+import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/inscription-page-vis/inscription-page-vis.component';
 
 
 @NgModule({
@@ -133,7 +139,12 @@ import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etra
         EditProfileComponent,    
         ContactMapComponent,
         LsfMarseilleComponent,
-        LsfEtrangereComponent
+        LsfEtrangereComponent,
+        PiSourdVisComponent,
+        PsvProgrammeResumeComponent,
+        PsvProgrammeDetailleComponent,
+        PsvFicheTechniqueComponent,
+        InscriptionPageVisComponent
     ],
     imports: [
         BrowserModule,
@@ -148,7 +159,8 @@ import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etra
         InscriptionPageEtrangerComponent,
         CarouselModule,
         GraphQLModule,
-        NgxSkeletonLoaderModule
+        NgxSkeletonLoaderModule,
+        PdfViewerModule
     ],
     providers: [
     provideAnimationsAsync()

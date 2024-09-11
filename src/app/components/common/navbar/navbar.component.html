@@ -104,22 +104,22 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-resume'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-detaille'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-vis" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
@@ -329,22 +329,22 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-resume'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-detaille'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-vis" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()" >
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()" >
                                             Inscription
                                         </a>
                                     </li>
