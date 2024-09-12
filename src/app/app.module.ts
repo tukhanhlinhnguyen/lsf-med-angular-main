@@ -79,6 +79,9 @@ import { PsvProgrammeResumeComponent } from './components/pages/pi-sourd-vis/psv
 import { PsvProgrammeDetailleComponent } from './components/pages/pi-sourd-vis/psv-programme-detaille/psv-programme-detaille.component';
 import { PsvFicheTechniqueComponent } from './components/pages/pi-sourd-vis/psv-fiche-technique/psv-fiche-technique.component';
 import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/inscription-page-vis/inscription-page-vis.component';
+import { LsfMarseilleSession1Component } from './components/pages/lsf-marseille/lsf-marseille-session1/lsf-marseille-session1.component';
+import { LsfMarseilleSession2Component } from './components/pages/lsf-marseille/lsf-marseille-session2/lsf-marseille-session2.component';
+import { LsfMarseilleCoursDuSoirComponent } from './components/pages/lsf-marseille/lsf-marseille-cours-du-soir/lsf-marseille-cours-du-soir.component';
 
 
 @NgModule({
@@ -144,7 +147,10 @@ import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/ins
         PsvProgrammeResumeComponent,
         PsvProgrammeDetailleComponent,
         PsvFicheTechniqueComponent,
-        InscriptionPageVisComponent
+        InscriptionPageVisComponent,
+        LsfMarseilleSession1Component,
+        LsfMarseilleSession2Component,
+        LsfMarseilleCoursDuSoirComponent
     ],
     imports: [
         BrowserModule,

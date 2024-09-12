@@ -1,0 +1,33 @@
+<div class="container">
+    <h4>COURS SOIRS MARSEILLE A1 ET A2 2024/2025</h4>
+    <br><br>
+    <h6>A1.1 et A1.2</h6>
+    <p>Tous les Mercredis de 18h au 20h</p>
+    <table>
+        <tbody>
+          <tr *ngFor="let schedule of courseSchedulesA12['months'], index as i">
+            <td>{{ courseSchedulesA12['months'][i] }}</td>
+            <td>{{ courseSchedulesA12['day1'][i] }}</td>
+            <td>{{ courseSchedulesA12['day2'][i] }}</td>
+            <td>{{ courseSchedulesA12['day3'][i] }}</td>
+            <td>{{ courseSchedulesA12['day4'][i] }}</td>
+            <td>{{ courseSchedulesA12['day5'][i] }}</td>
+          </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h6>A1.3 et A2.4</h6>
+    <p>Tous les Lundis de 18h au 20h</p>
+    <table>
+        <tbody>
+          <tr *ngFor="let schedule of courseSchedulesA34['months'], index as i">
+            <td>{{ courseSchedulesA34['months'][i] }}</td>
+            <td>{{ courseSchedulesA34['day1'][i] }}</td>
+            <td>{{ courseSchedulesA34['day2'][i] }}</td>
+            <td>{{ courseSchedulesA34['day3'][i] }}</td>
+            <td>{{ courseSchedulesA34['day4'][i] }}</td>
+            <td>{{ courseSchedulesA34['day5'][i] }}</td>
+          </tr>
+        </tbody>
+    </table>
+</div>

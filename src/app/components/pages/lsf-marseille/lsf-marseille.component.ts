@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-lsf-marseille',
@@ -6,21 +7,31 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-marseille.component.scss'
 })
 export class LsfMarseilleComponent {
-// Video Popup
-isOpen = false;
-openPopup(): void {
-    this.isOpen = true;
-}
-closePopup(): void {
-    this.isOpen = false;
-}
+    currentTab = 'session1';
 
-// Tabs
-currentTab = 'Session1';
-switchTab(event: MouseEvent, tab: string) {
-    event.preventDefault();
-    this.currentTab = tab;
-}
+    constructor(
+      private route: ActivatedRoute,
+      private router: Router
+    ) { }
+  
+    ngOnInit(): void {
+      this.route.queryParams.subscribe(params => {
+        if(params && params['tab']) this.currentTab = params['tab'];
+      });
+    }
+    // Tabs
+    switchTab(event: MouseEvent, tab: string) {
+        const queryParams: Params = { tab: tab };
+        event.preventDefault();
+        this.router.navigate(
+          [], 
+          {
+            relativeTo: this.route,
+            queryParams, 
+            queryParamsHandling: 'merge', // remove to replace all query params by provided
+          }
+        );
+    }
 
 // Accordion
 contentHeight: number = 0;

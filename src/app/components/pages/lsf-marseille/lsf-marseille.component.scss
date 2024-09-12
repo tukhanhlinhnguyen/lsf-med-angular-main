@@ -1,41 +1,5 @@
 // Page Banner
 .page-banner-content {
-    max-width: 720px;
-
-    .list {
-        margin-bottom: 15px;
-
-        .list-item {
-            margin-right: 25px;
-            color: var(--bodyColor);
-
-            img {
-                margin-right: 12px;
-            }
-            i {
-                line-height: 1;
-                color: #ffc107;
-            }
-            &::before {
-                top: 50%;
-                bottom: 0;
-                width: 1px;
-                right: -13px;
-                content: "";
-                height: 16px;
-                position: absolute;
-                background-color: #e2e1e1;
-                transform: translateY(-50%);
-            }
-            &:last-child {
-                margin-right: 0;
-
-                &::before {
-                    display: none;
-                }
-            }
-        }
-    }
     h1 {
         margin-bottom: 18px;
     }

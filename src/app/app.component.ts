@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
     styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-    title = 'Toledo - Angular 17 Online Courses & Education Template';
+    title = 'Lsf Med - Langue des Signes française Méditerranée';
 }

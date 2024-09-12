@@ -72,6 +72,7 @@ const routes: Routes = [
     {path: 'inscription', component: InscriptionPageComponent},
     {path: 'organization', component: OrganizationComponent},
     {path: 'fiche-technique-lsf', component: FicheTechniqueLsfComponent},
+    {path: 'lsf-marseille', component: LsfMarseilleComponent},
     {path: 'lsf-etrangere', component: LsfEtrangereComponent},
     {path: 'pi-sourd-vis', component: PiSourdVisComponent},
 

@@ -1,0 +1,51 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+  
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+td{
+    white-space: pre-line;
+    text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                  coloring                                  */
+/* -------------------------------------------------------------------------- */
+.light-blue{
+    background-color: #d9e9f8;
+}
+
+.primary-blue{
+    background-color: var(--primaryColor);
+}
+
+.dark-blue{
+    background-color: #a7caea;
+}
+
+.darker-blue{
+    background-color: #7c9fbd;
+}
+
+.darkest-blue{
+    background-color: #527592;
+}
+
+.beige{
+    background-color: #fee1d1;
+}
