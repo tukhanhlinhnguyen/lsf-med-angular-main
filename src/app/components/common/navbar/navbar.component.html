@@ -52,17 +52,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/2324-SESSION-COMBERRY.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'session1'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Session 1
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/SESSION-JOUISON-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'session2'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Session 2
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-Marseille-2023-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'cours-du-soir'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Cours du soir
                                         </a>
                                     </li>
@@ -74,20 +74,20 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/reflets-nice-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-                                            Session 1
+                                        <a [routerLink]="['/lsf-hors-marseille']" [queryParams]="{ tab: 'cours-soirs-nice'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                            Cours soirs Nice
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-TOULON-2023.2024-1.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-                                            Cours du soir
+                                        <a [routerLink]="['/lsf-hors-marseille']" [queryParams]="{ tab: 'cours-soirs-toulon'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                            Cours soirs Toulon
                                         </a>
                                     </li>
-                                    <li class="nav-item">
+                                    <!-- <li class="nav-item">
                                         <a href="assets/public/LSF-niv-A1-A2-nice-23-24.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Certificat
                                         </a>
-                                    </li>
+                                    </li> -->
                                 </ul>
                             </li>
                         </ul>
@@ -278,17 +278,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/2324-SESSION-COMBERRY.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'session1'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Session 1
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/SESSION-JOUISON-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'session2'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Session 2
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-Marseille-2023-2024.pdf" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['lsf-marseille']" [queryParams]="{ tab: 'cours-du-soir'}" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Cours du soir
                                         </a>
                                     </li>
@@ -300,20 +300,20 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/reflets-nice-2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                            Session 1
+                                        <a [routerLink]="['/lsf-hors-marseille']" [queryParams]="{ tab: 'cours-soirs-nice'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                            Cours soirs Nice
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/cours-soirs-TOULON-2023.2024-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
-                                            Cours du soir
+                                        <a [routerLink]="['/lsf-hors-marseille']" [queryParams]="{ tab: 'cours-soirs-toulon'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                            Cours soirs Toulon
                                         </a>
                                     </li>
-                                    <li class="nav-item">
+                                    <!-- <li class="nav-item">
                                         <a href="assets/public/FDA_LOT-60_LSF-MED_LSF-niv-A1-A2-nice-23-24.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Certificat
                                         </a>
-                                    </li>
+                                    </li> -->
                                 </ul>
                             </li>
                         </ul>
