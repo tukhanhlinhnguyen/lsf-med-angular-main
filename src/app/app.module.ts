@@ -5,13 +5,18 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
-
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { Router, RouterModule } from '@angular/router';
+import { CarouselModule } from 'ngx-owl-carousel-o';
+import { GraphQLModule } from './graphql.module';
 import { AppRoutingModule } from './app-routing.module';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
+
+/* -------------------------------------------------------------------------- */
+/*                                  Component                                 */
+/* -------------------------------------------------------------------------- */
 import { AppComponent } from './app.component';
-import { HomeDemoOneComponent } from './components/pages/home-demo-one/home-demo-one.component';
-import { HomeDemoTwoComponent } from './components/pages/home-demo-two/home-demo-two.component';
-import { HomeDemoThreeComponent } from './components/pages/home-demo-three/home-demo-three.component';
+import { HomeComponent } from './components/pages/home/home.component';
 import { NavbarComponent } from './components/common/navbar/navbar.component';
 import { FooterComponent } from './components/common/footer/footer.component';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
@@ -26,15 +31,13 @@ import { FeaturedComponent } from './components/common/featured/featured.compone
 import { CategoriesComponent } from './components/common/categories/categories.component';
 import { CoursesComponent } from './components/common/courses/courses.component';
 import { FeaturedCoursesComponent } from './components/common/featured-courses/featured-courses.component';
-import { HomeoneBannerComponent } from './components/pages/home-demo-one/homeone-banner/homeone-banner.component';
 import { TopRatedCoursesComponent } from './components/common/top-rated-courses/top-rated-courses.component';
 import { FunfactsComponent } from './components/common/funfacts/funfacts.component';
 import { FeaturedBoxesComponent } from './components/common/featured-boxes/featured-boxes.component';
-import { HometwoBannerComponent } from './components/pages/home-demo-two/hometwo-banner/hometwo-banner.component';
 import { TopHeaderComponent } from './components/common/top-header/top-header.component';
 import { OverviewComponent } from './components/common/overview/overview.component';
 import { VideoComponent } from './components/common/video/video.component';
-import { HomethreeBannerComponent } from './components/pages/home-demo-three/homethree-banner/homethree-banner.component';
+import { HomeBannerComponent } from './components/pages/home/home-banner/home-banner.component';
 import { ContactPageComponent } from './components/pages/contact-page/contact-page.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { FaqPageComponent } from './components/pages/faq-page/faq-page.component';
@@ -66,19 +69,25 @@ import { CompletedCoursesComponent } from './components/dashboard/completed-cour
 import { CartComponent } from './components/dashboard/cart/cart.component';
 import { OrdersListComponent } from './components/dashboard/orders-list/orders-list.component';
 import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
-import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
+import { InscriptionPageEtrangerComponent } from './components/pages/lsf-etrangere/inscription-page-etranger/inscription-page-etranger.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { ContactMapComponent } from './components/common/contact-map/contact-map.component';
-import { Router, RouterModule } from '@angular/router';
-import { CarouselModule } from 'ngx-owl-carousel-o';
-import { GraphQLModule } from './graphql.module';
+import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
+import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
+import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
+import { PsvProgrammeResumeComponent } from './components/pages/pi-sourd-vis/psv-programme-resume/psv-programme-resume.component';
+import { PsvProgrammeDetailleComponent } from './components/pages/pi-sourd-vis/psv-programme-detaille/psv-programme-detaille.component';
+import { PsvFicheTechniqueComponent } from './components/pages/pi-sourd-vis/psv-fiche-technique/psv-fiche-technique.component';
+import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/inscription-page-vis/inscription-page-vis.component';
+import { LsfMarseilleSession1Component } from './components/pages/lsf-marseille/lsf-marseille-session1/lsf-marseille-session1.component';
+import { LsfMarseilleSession2Component } from './components/pages/lsf-marseille/lsf-marseille-session2/lsf-marseille-session2.component';
+import { LsfMarseilleCoursDuSoirComponent } from './components/pages/lsf-marseille/lsf-marseille-cours-du-soir/lsf-marseille-cours-du-soir.component';
+
 
 @NgModule({
     declarations: [
         AppComponent,
-        HomeDemoOneComponent,
-        HomeDemoTwoComponent,
-        HomeDemoThreeComponent,
+        HomeComponent,
         NavbarComponent,
         FooterComponent,
         NotFoundComponent,
@@ -93,15 +102,13 @@ import { GraphQLModule } from './graphql.module';
         CategoriesComponent,
         CoursesComponent,
         FeaturedCoursesComponent,
-        HomeoneBannerComponent,
         TopRatedCoursesComponent,
         FunfactsComponent,
         FeaturedBoxesComponent,
-        HometwoBannerComponent,
         TopHeaderComponent,
         OverviewComponent,
         VideoComponent,
-        HomethreeBannerComponent,
+        HomeBannerComponent,
         ContactPageComponent,
         AboutPageComponent,
         FaqPageComponent,
@@ -133,8 +140,17 @@ import { GraphQLModule } from './graphql.module';
         CartComponent,
         OrdersListComponent,
         EditProfileComponent,    
-        ContactMapComponent
-
+        ContactMapComponent,
+        LsfMarseilleComponent,
+        LsfEtrangereComponent,
+        PiSourdVisComponent,
+        PsvProgrammeResumeComponent,
+        PsvProgrammeDetailleComponent,
+        PsvFicheTechniqueComponent,
+        InscriptionPageVisComponent,
+        LsfMarseilleSession1Component,
+        LsfMarseilleSession2Component,
+        LsfMarseilleCoursDuSoirComponent
     ],
     imports: [
         BrowserModule,
@@ -148,7 +164,9 @@ import { GraphQLModule } from './graphql.module';
         NgxScrollTopModule,
         InscriptionPageEtrangerComponent,
         CarouselModule,
-        GraphQLModule
+        GraphQLModule,
+        NgxSkeletonLoaderModule,
+        PdfViewerModule
     ],
     providers: [
     provideAnimationsAsync()

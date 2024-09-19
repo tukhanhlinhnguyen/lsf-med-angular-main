@@ -2,10 +2,10 @@
     <div class="container">
         <div class="section-title text-center" *ngFor="let content of sectionTitle;">
             <span class="sub-title d-block fw-medium text-uppercase">{{content.subTitle}}</span>
-            <h2 class="mb-0">{{content.title}}</h2>
+            <h2 class="mb-5">{{content.title}}</h2>
             <span>{{content.paragraph}}</span>
             <br><br>
-            <a href="assets/public/organigramme.pdf" target="_blank" class="default-btn">Découvrir notre organigramme</a>
+            <a href="/organization" class="default-btn">Découvrir notre organigramme</a>
         </div>
         <div class="row justify-content-center">
             <div class="col-xl-4 col-lg-4 col-sm-6 d-flex justify-content-center" *ngFor="let content of instructorBox;">
@@ -18,9 +18,9 @@
                             </a>
                         </h3>
                         <span class="d-block">{{content.designation}}</span>
-                        <div class="icon">
+                        <!-- <div class="icon">
                             <i class='bx bxs-share-alt'></i>
-                        </div>
+                        </div> -->
                     </div>
                     <!-- TODO -->
                     <!-- <ul class="social-links ps-0 mb-0 list-unstyled">

@@ -137,7 +137,7 @@
                 font-size: 18px;
                 position: absolute;
                 transform: translateY(-50%);
-                color: var(--secondaryColor);
+                color: var(--primaryColor);
                 transition: var(--transition);
                 background-color: var(--whiteColor);
 
@@ -159,7 +159,7 @@
             }
             &:hover {
                 .icon {
-                    background-color: var(--secondaryColor);
+                    background-color: var(--primaryColor);
                     color: var(--whiteColor);
                 }
             }
@@ -339,7 +339,7 @@
             width: 90px;
         }
         .footer-shape2 {
-            width: 200px;
+            width: 150px;
         }
     }
     .footer-widget {

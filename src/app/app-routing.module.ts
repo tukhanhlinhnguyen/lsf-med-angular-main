@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
-import { HomeDemoOneComponent } from './components/pages/home-demo-one/home-demo-one.component';
-import { HomeDemoTwoComponent } from './components/pages/home-demo-two/home-demo-two.component';
-import { HomeDemoThreeComponent } from './components/pages/home-demo-three/home-demo-three.component';
+import { HomeComponent } from './components/pages/home/home.component';
 import { ContactPageComponent } from './components/pages/contact-page/contact-page.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { FaqPageComponent } from './components/pages/faq-page/faq-page.component';
@@ -37,15 +35,17 @@ import { EditProfileComponent } from './components/dashboard/edit-profile/edit-p
 import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
-import { InscriptionPageVisComponent } from './components/pages/inscription-page-vis/inscription-page-vis.component';
-import { InscriptionPageEtrangerComponent } from './components/pages/inscription-page-etranger/inscription-page-etranger.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
+import { OrganizationComponent } from './components/pages/organization/organization.component';
+import { FicheTechniqueLsfComponent } from './components/pages/fiche-technique-lsf/fiche-technique-lsf.component';
+import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
+import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
+import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
+
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
 const routes: Routes = [
-    {path: '', component: HomeDemoThreeComponent},
-    // {path: 'index-2', component: HomeDemoTwoComponent},
-    // {path: 'index-3', component: HomeDemoThreeComponent},
+    {path: '', component: HomeComponent},
     {path: 'about', component: AboutPageComponent},
     // {path: 'instructors', component: InstructorsPageComponent},
     // {path: 'instructor-profile', component: InstructorProfilePageComponent},
@@ -62,17 +62,19 @@ const routes: Routes = [
     {path: 'mentions-legales', component: TermsConditionsPageComponent},
     // {path: 'profile-authentication', component: ProfileAuthenticationPageComponent},
     // {path: 'forgot-password', component: ForgotPasswordPageComponent},
-    {path: 'blog-grid', component: BlogGridPageComponent},
+    {path: 'blog', component: BlogGridPageComponent},
     // {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
-    {path: 'blog-details', component: BlogDetailsPageComponent},
+    {path: 'blog-page/:id', component: BlogDetailsPageComponent},
     // {path: 'contact', component: ContactPageComponent},
     {path: 'accessbilite', component: AccessbilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
     {path: 'cgv', component: CgvPageComponent},
     {path: 'inscription', component: InscriptionPageComponent},
-    {path: 'inscription-vis', component: InscriptionPageVisComponent},
-    {path: 'inscription-etranger', component: InscriptionPageEtrangerComponent},
-
+    {path: 'organization', component: OrganizationComponent},
+    {path: 'fiche-technique-lsf', component: FicheTechniqueLsfComponent},
+    {path: 'lsf-marseille', component: LsfMarseilleComponent},
+    {path: 'lsf-etrangere', component: LsfEtrangereComponent},
+    {path: 'pi-sourd-vis', component: PiSourdVisComponent},
 
     // {
     //     path: 'dashboard',

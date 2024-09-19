@@ -1,0 +1,71 @@
+<div class="container">
+    <h6>SESSION INTENSIVE</h6>
+    <h4>SESSION « PELISSIER »</h4>
+    <br><br>
+    <h6>A1.1 et A1.2</h6>
+
+    <i>LUNDI AU JEUDI DE 9H A 12H ET DE 13H A 16H30</i><br>
+    <i>LUNDI AU JEUDI DE 9H A 12H ET DE 13H A 16H30</i>
+    <table>
+        <thead>
+            <th colspan="4">Février</th>
+            <th colspan="3">Mars</th>
+            <th colspan="4">Avril</th>
+            <th colspan="4">Mai</th>
+            <th colspan="4">Juin</th>
+        </thead>
+        <tbody>
+          <tr *ngFor="let schedule of data['daymar'], index as i">
+            <!-- ----------------------------------------------------------------------- -->
+            <!--                                   Fev                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['dayfev'][i] }}</td>
+            <td>{{ data['dayfullfev'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssfev'][i]) }}">{{ data['classfev'][i] }}</td>
+            <td [ngClass]="{'primary-blue': data['vacationfev'][i]}"></td>
+            <!-- ----------------------------------------------------------------------- -->
+            <!--                                  Mars                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['daymar'][i] }}</td>
+            <td>{{ data['dayfullmar'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssmar'][i]) }}">{{ data['classmar'][i] }}</td>
+            <!-- ----------------------------------------------------------------------- -->
+            <!--                                   Avr                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['dayavr'][i] }}</td>
+            <td>{{ data['dayfullavr'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssavr'][i]) }}">{{ data['classavr'][i] }}</td>
+            <td [ngClass]="{'primary-blue': data['vacationavr'][i]}"></td>
+            <!-- ----------------------------------------------------------------------- -->
+            <!--                                   May                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['daymay'][i] }}</td>
+            <td>{{ data['dayfullmay'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssmay'][i]) }}">{{ data['classmay'][i] }}</td>
+            <td [ngClass]="{'primary-blue': data['vacationmay'][i]}"></td>
+            <!-- ----------------------------------------------------------------------- -->
+            <!--                                   Jun                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['dayjun'][i] }}</td>
+            <td>{{ data['dayfulljun'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssjun'][i]) }}">{{ data['classjun'][i] }}</td>
+            <td [ngClass]="{'primary-blue': data['vacationjun'][i]}"></td>
+          </tr>
+        </tbody>
+    </table>
+    <br><br>
+    <h6>A1.3 et A2.4</h6>
+    <p>Tous les Lundis de 18h au 20h</p>
+    <table>
+        <tbody>
+          <tr *ngFor="let schedule of courseSchedulesA34['months'], index as i">
+            <td>{{ courseSchedulesA34['months'][i] }}</td>
+            <td>{{ courseSchedulesA34['day1'][i] }}</td>
+            <td>{{ courseSchedulesA34['day2'][i] }}</td>
+            <td>{{ courseSchedulesA34['day3'][i] }}</td>
+            <td>{{ courseSchedulesA34['day4'][i] }}</td>
+            <td>{{ courseSchedulesA34['day5'][i] }}</td>
+          </tr>
+        </tbody>
+    </table>
+</div>

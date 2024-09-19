@@ -1,0 +1,281 @@
+<!-- Page Banner -->
+<div
+    class="page-banner-area ptb-100"
+    style="background-image: url(assets/images/shapes/page-banner-bg.jpg);"
+>
+    <div class="container">
+        <div class="page-banner-content text-center">
+            <h1>Formation Collective pour Adulte de Langue des Signes Française - Langue Première</h1>
+            <h1>Langue des Signes Française Langue Etrangère Cycle A1 (niveaux 1, 2 et 3)</h1>
+            <ul class="ps-0 mb-0 list-unstyled">
+                <li class="d-inline-block position-relative"><a routerLink="/">Home</a></li>
+                <li class="d-inline-block position-relative">LSF Etrange - Programme</li>
+                <li class="d-inline-block position-relative">Version 12/01/2023</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Lsf Marseille Grid -->
+<!-- Course Details -->
+<div class="course-details-area ptb-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="course-details-desc">
+                    <ul class="nav nav-tabs d-block">
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'programme'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'programme')">
+                                Programme
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'fiche-technique'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'fiche-technique')">
+                                Fiche Technique
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'inscription'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'inscription')">
+                                Inscription
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade" id="programme" *ngIf="currentTab === 'programme'">
+                            <table>
+                                <thead>
+                                  <tr>
+                                    <th>Niveau</th>
+                                    <th>Objectifs</th>
+                                    <th>Public et pré-requis</th>
+                                    <th>Durée</th>
+                                    <th>Moyens pédagogiques, techniques et d’encadrement</th>
+                                    <th>Contenu</th>
+                                    <th>Suivi</th>
+                                    <th>Évaluation</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let level of formationData">
+                                    <td>{{ level.niveau }}</td>
+                                    <td *ngIf="level.niveau == '1'" rowspan="3">{{ level.objectifs }}</td>
+                                    <td>{{ level.publicPrerequis }}</td>
+                                    <td>{{ level.duree }}</td>
+                                    <td *ngIf="level.niveau == '1'" rowspan="3">{{ level.moyens }}</td>
+                                    <td>{{ level.contenu }}</td>
+                                    <td *ngIf="level.niveau == '1'" rowspan="3">{{ level.suivi }}</td>
+                                    <td *ngIf="level.niveau == '1'" rowspan="3">{{ level.evaluation }}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              
+
+                        </div>
+                        <div class="tab-pane fade" id="fiche-technique" *ngIf="currentTab === 'fiche-technique'">
+                            <div class="course-details-content mb-0">
+                                <!-- <div class="blog-area ptb-100">
+                                    <div class="row">
+                                        <div class="col-12 d-flex justify-content-center">
+                                            <div class="blue-bloc text-center">
+                                                <h2>Langue des Signes Française</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="partner-area">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <h6>
+                                                    Présentation de la formation :
+                                                </h6>
+                                                
+                                                <p>
+                                                    Formation collective pour adultes de langue des signes française- Langue des signes première - Langue des Signes Française Langue Etrangère. .<br>
+                                                    <i>Type d’action : Actions d’adaptation et de développement de compétences</i>
+                                                </p>
+                                
+                                                <br>
+                                
+                                                <h6>
+                                                    Objectifs :
+                                                </h6>
+                                                <p>
+                                                    Les objectifs sont adaptés en fonction des niveaux de formation suivis.
+                                                    A l’issue de la formation, les stagiaires seront capables de :
+                                                </p>
+                                                <ul>
+                                                    <li>Comprendre et utiliser la Langue des Signes Française</li>
+                                                    <li>Communiquer avec une personne signante en français</li>
+                                                    <li>Décrire, raconter ou produire un discours en LSF</li>
+                                                </ul>
+                                
+                                                <br>
+                                
+                                                <h6>
+                                                    Programme :
+                                                </h6>
+                                                <p>
+                                                    <b>Cycle A1 (3 niveaux de 30h, soit 90h de formation) :</b><br>
+                                                    Découverte de la Langue des Signes Française<br>
+                                                    Introduction à la narration : raconter une histoire courte<br>
+                                                    Comprendre simplement un vocabulaire simple et isolé en lien avec la culture et le lexique francais.<br>
+                                                    Capable de poser des questions simples et de répondre à son interlocuteur.
+                                                </p>
+                                
+                                                <p>
+                                                    <b>Cycle A2 (3 niveaux de 30h, soit 90h de formation) :</b><br>
+                                                    Écoute visuelle sur des phrases signées isolées et expressions propres
+                                                    au domaine social (Informations, renseignements et accompagnements)<br>
+                                                    S’exprimer sur des tâches simples et habituelles <br>
+                                                    Interagir dans un environnement simple et immédiat<br>
+                                                    Capacité de compréhension et d’adaptation linguistique en milieu ordinaire et familier (travail, école, famille, loisir…).<br>
+                                                    Point sur la culture et les institutions françaises.
+                                                </p>
+                                                
+                                                <p>
+                                                    <b>Cycle B1 (5 niveaux de 30h, soit 150h de formation) :</b><br>
+                                                    Capacité de compréhension et d’adaptation linguistique en milieu
+                                                    ordinaire et familier (Travail, école, famille, loisir …)<br>
+                                                    Production d’un discours clair et cohérent <br>
+                                                    Échanger, expliquer un événement, une expérience dans une description
+                                                    détaillée
+                                                </p>
+                                
+                                                <br>
+                                
+                                                <h6>
+                                                    Moyens pédagogiques et techniques :
+                                                </h6>
+                                                <p>
+                                                    Pédagogie progressive, interactive et participative basée sur des documents projetés en vidéos, images.<br>
+                                                    La salle de formation est dotée d’un ordinateur équipée d’une caméra et d’un tableau numérique interactif.<br>
+                                                    Chaque Stagiaire doit se munir d’une clef USB.
+                                                </p>
+                                
+                                                <b>
+                                                    LSFMED<br>Contact formation : Amal MOHAMED<br>
+                                                    Ligne directe : <a href="tel : 04 91 79 96 81">04 91 79 96 81</a><br>Mail : <a href="mailto:contact@lsfmed.org">contact&#64;lsfmed.org</a>
+                                                </b>
+                                            </div>
+                                            <div class="col-6 highlight-div">
+                                                <h6>
+                                                    Pré-requis :
+                                                </h6>
+                                                <p>
+                                                    Cette formation est réservée pour les personnes Sourdes étrangères signantes dans leur propre langue des signes.
+                                                </p>
+                                                <br>
+                                                <h6>
+                                                    Evaluation :
+                                                </h6>
+                                                <p>
+                                                     Contrôle Continu des Connaissances.<br>
+                                                    Évaluation à la fin de chaque cycle devant un jury
+                                                    composé de 2 formateurs et 1 professionnel
+                                                    extérieur (QCM, mise en situation et entretien).
+                                                </p>
+                                                <br>
+                                                <h6>
+                                                    Intervenant :
+                                                </h6>
+                                                <p>
+                                                    Toutes nos formations sont assurées par nos
+                                                    formateurs Sourds titulaires d’un DPCU Spécialisation
+                                                    de l’enseignement de la Langue des Signes Française.
+                                                </p>
+                                
+                                                <br>
+                                                <h6>
+                                                    Public :
+                                                </h6>
+                                                <p>
+                                                    Tout public étranger Sourd âgé de plus de 15 ans révolus. <br>
+                                                    Groupe de 12 personnes maximum
+                                                </p>
+                                
+                                                <br>
+                                                <h6>
+                                                    Lieu + accessibilité et aménagement PSH :
+                                                </h6>
+                                                <p>
+                                                    Centre de formation LSFMED<br>
+                                                    Accessibilité PSH : nous contacter
+                                                </p>
+                                
+                                                <br>
+                                                <h6>
+                                                    Durée :
+                                                </h6>
+                                                <p>
+                                                    Cours du soir (2h par semaine) ou cours intensifs (6h30 sur 4 jours + 4h sur 1 jour pendant une semaine). Chaque niveau de formation se réalise sur 30 heures.
+                                                </p>
+                                
+                                                <br>
+                                                <h6>
+                                                    Date :
+                                                </h6>
+                                                <p>
+                                                    Pour le calendrier, merci de nous contacter
+                                                </p>
+                                
+                                                <br>
+                                                <h6>
+                                                    Délais d’accès :
+                                                </h6>
+                                                <p>
+                                                    Ils peuvent varier selon le type de prise en charge
+                                                </p>
+                                                <ul>
+                                                    <li>Prise en charge personnelle : 1 semaine</li>
+                                                    <li>Prise en charge Pôle Emploi : 2 mois</li>
+                                                    <li>Prise en charge CPF : 20 jours</li>
+                                                </ul>
+                                
+                                                <br>
+                                                <h6>
+                                                    Tarifs pour niveau de 30h :
+                                                </h6>
+                                                <ul>
+                                                    <li>Formation continue : 600 €</li>
+                                                    <li>CPF : 540 €</li>
+                                                    <li>Prise en charge par subvention (type Pôle Emploi) : 300€</li>
+                                                    <li>Tarif individuel : 210 €</li>
+                                                    <li>Tarif réduit ou spécifique : 180 €</li>
+                                                </ul>
+                                
+                                
+                                                <br>
+                                                <h6>
+                                                    Frais supplémentaire :
+                                                </h6>
+                                                <ul>
+                                                    <li>Frais d’adhésion : 15€</li>
+                                                    <li>Frais d’inscription examen du DCL : 100€</li>
+                                                </ul>
+                                
+                                                <br>
+                                                <h6>
+                                                    Points forts :
+                                                </h6>
+                                                <p>
+                                                    Notre enseignement suit les directives du CECRL. Nous sommes centre de formation accréditée par le DCL.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="inscription" *ngIf="currentTab === 'inscription'">
+                            <div class="course-details-instructor mb-0">
+                                <app-inscription-page-etranger></app-inscription-page-etranger>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

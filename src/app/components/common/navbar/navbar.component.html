@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <nav class="navbar navbar-expand-lg" [class.active]="classApplied">
             <a class="navbar-brand" routerLink="/">
-                <img src="assets/images/logo.png" alt="logo">
+                <img src="assets/images/logo.gif" alt="logo">
             </a>
             <button class="navbar-toggler" type="button" (click)="toggleClass()">
                 <span class="burger-menu">
@@ -35,7 +35,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -104,22 +104,22 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-resume'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-detaille'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-vis" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
@@ -131,17 +131,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Adulte-LSF-A1-version-12.01.2023.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'programme'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-etranger" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Inscription
                                         </a>
                                     </li>
@@ -171,6 +171,12 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/blog" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                            Blog
+                        </a>
                     </li>
 
                     <li class="nav-item">
@@ -255,7 +261,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/LSF-version11.05.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -323,22 +329,22 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-resume'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme résumé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/PROGRAMME-VIS-1.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'programme-detaille'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme détaillé
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/VIS-15.02.2024.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-vis" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()" >
+                                        <a [routerLink]="['/pi-sourd-vis']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()" >
                                             Inscription
                                         </a>
                                     </li>
@@ -350,17 +356,17 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="nav-item">
-                                        <a href="assets/public/Formation-Collective-Adulte-de-LSF-Langue-Premiere-Langue-des-Signes-Francaise-Langue-Etrangere-A1-version-12.01.2023-.pdf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'programme'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Programme 
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="assets/public/Fiche-technique-LSF-seconde-langue-version-01.09.2023.pdf" (click)="collapseNavbar()" target="_blank" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'fiche-technique'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a routerLink="/inscription-etranger" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['/lsf-etrangere']" [queryParams]="{ tab: 'inscription'}" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Inscription
                                         </a>
                                     </li>
@@ -390,6 +396,12 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/blog" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                            Blog
+                        </a>
                     </li>
 
                     <li class="nav-item">
