@@ -40,6 +40,7 @@ import { OrganizationComponent } from './components/pages/organization/organizat
 import { FicheTechniqueLsfComponent } from './components/pages/fiche-technique-lsf/fiche-technique-lsf.component';
 import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-marseille.component';
 import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
+import { LsfHorsMarseilleComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille.component';
 import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
@@ -73,6 +74,7 @@ const routes: Routes = [
     {path: 'organization', component: OrganizationComponent},
     {path: 'fiche-technique-lsf', component: FicheTechniqueLsfComponent},
     {path: 'lsf-marseille', component: LsfMarseilleComponent},
+    {path: 'lsf-hors-marseille', component: LsfHorsMarseilleComponent},
     {path: 'lsf-etrangere', component: LsfEtrangereComponent},
     {path: 'pi-sourd-vis', component: PiSourdVisComponent},
 

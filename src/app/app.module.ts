@@ -82,6 +82,9 @@ import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/ins
 import { LsfMarseilleSession1Component } from './components/pages/lsf-marseille/lsf-marseille-session1/lsf-marseille-session1.component';
 import { LsfMarseilleSession2Component } from './components/pages/lsf-marseille/lsf-marseille-session2/lsf-marseille-session2.component';
 import { LsfMarseilleCoursDuSoirComponent } from './components/pages/lsf-marseille/lsf-marseille-cours-du-soir/lsf-marseille-cours-du-soir.component';
+import { LsfHorsMarseilleComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille.component';
+import { LsfHorsMarseilleCoursSoirsNiceComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille-cours-soirs-nice/lsf-hors-marseille-cours-soirs-nice.component';
+import { LsfHorsMarseilleCoursSoirsToulonComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille-cours-soirs-toulon/lsf-hors-marseille-cours-soirs-toulon.component';
 
 
 @NgModule({
@@ -150,7 +153,10 @@ import { LsfMarseilleCoursDuSoirComponent } from './components/pages/lsf-marseil
         InscriptionPageVisComponent,
         LsfMarseilleSession1Component,
         LsfMarseilleSession2Component,
-        LsfMarseilleCoursDuSoirComponent
+        LsfMarseilleCoursDuSoirComponent,
+        LsfHorsMarseilleComponent,
+        LsfHorsMarseilleCoursSoirsNiceComponent,
+        LsfHorsMarseilleCoursSoirsToulonComponent,
     ],
     imports: [
         BrowserModule,

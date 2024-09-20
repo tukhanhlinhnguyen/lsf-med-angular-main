@@ -17,7 +17,7 @@ export class LsfMarseilleSession1Component {
       dayfullfev: ['S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V'],
       classfev: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'A1.1', null, null, null, null, null, null, 'A1.2', null, null, null, null],
       classcssfev: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, null, null, 1, 1, 1, 1, 1],
-      vacationfev: [null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null],
+      vacationfev: [null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null],
       /* -------------------------------------------------------------------------- */
       /*                                     mar                                    */
       /* -------------------------------------------------------------------------- */
@@ -35,8 +35,8 @@ export class LsfMarseilleSession1Component {
       dayavr: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
       ,
       dayfullavr: ['M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M'],
-      classavr: [null, null, null, null, null, null, 'B1.7', null, null, null, null, null, null, 'B1.8', null, null, null, null, null, null, 'A1.9', null, null, null, null, null, null, 'B1.10'],
-      classcssavr: [null, null, null, null, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3],
+      classavr: [null, null, null, null, null, null, 'B1.7', null, null, null, null, null, null, 'B1.8', null, null, null, null, null, null, null, 'B1.9', null, null, null, null, null, null, 'B1.10'],
+      classcssavr: [null, null, null, null, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3, null, null, null, 3, 3, 3, 3, null, null, 3, 3, 3],
       vacationavr: [null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null, null, null],
       /* -------------------------------------------------------------------------- */
       /*                                     may                                    */
@@ -59,15 +59,6 @@ export class LsfMarseilleSession1Component {
       classcssjun: [null, 4, 4, 4, 4, 4, null, null, null, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, null],
       vacationjun: [1],
     }
-  courseSchedulesA34 : any =
-    {
-      months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'avr','Mai', 'Juin'],
-      day1: [null, 7, 5, 2, 6, 3, 3, null, 5, 2],
-      day2: [null, 14, null, 9, 13, null, 10, null, 12, null],
-      day3: [null, null, 18, 16, 20, null, 17, null, 19, 16],
-      day4: [23, null, 25, null, 27, 24, 24, 28, 26, 23],
-      day5: [30, null, null, null, null, null, 31, null, null, 30],
-    };
 
   getCssClass(value:number) {
     switch (value) {
@@ -83,6 +74,15 @@ export class LsfMarseilleSession1Component {
         return 'beige'
       default:
         return ''
+    }
+  }
+
+  getColSpan(value:number) {
+    switch (value) {
+      case 1:
+        return 1
+      default:
+        return 2
     }
   }
 }
