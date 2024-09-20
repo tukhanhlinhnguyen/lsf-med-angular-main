@@ -141,22 +141,54 @@ export class InscriptionPageVisComponent {
   //     console.log("Le formulaire n'est pas valide");
   //   }
   // }
-  onSaveUser(){
-    // debugger;
-    const obj = this.signUpForm.value;
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${environment.authToken}`
-    });
-    // Change this URL to the good one (if u have one =)))\
-    const linkVis = `${environment.apiLink}inscription/vis`;
-    this.http.post(linkVis, obj, { headers: headers }).subscribe({
+
+
+  // onSaveUser(){
+  //   // debugger;
+  //   const obj = this.signUpForm.value;
+  //   const headers = new HttpHeaders({
+  //     'Authorization': `Bearer ${environment.authToken}`
+  //   });
+  //   // Change this URL to the good one (if u have one =)))\
+  //   const linkVis = `${environment.apiLink}inscription/vis`;
+  //   this.http.post(linkVis, obj, { headers: headers }).subscribe({
+  //     next: (response) => {
+  //       console.log('Form submitted successfully', response);
+  //     },
+  //     error: (error) => {
+  //       console.error('Error submitting form', error);
+  //     }
+  //   });
+  // }
+  
+
+  
+  onSaveUser() {
+    const obj = this.signUpForm.value; // Récupérer les valeurs du formulaire
+    const pdfApiUrl = 'http://localhost:3000/generate-pdf'; // Lien de l'API pour générer le PDF
+  
+    this.http.post(pdfApiUrl, obj, { responseType: 'blob' }).subscribe({
       next: (response) => {
-        console.log('Form submitted successfully', response);
+        // Afficher un message de succès avec style
+        const successMessage = document.getElementById('successMessage');
+        if (successMessage) {
+          successMessage.style.display = 'block'; // Afficher le message
+        }
+  
+        // Rediriger vers la page d'accueil après 3 secondes
+        setTimeout(() => {
+          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
+        }, 3000); // 3000 millisecondes = 3 secondes
       },
       error: (error) => {
-        console.error('Error submitting form', error);
+        console.error('Erreur lors de la génération du PDF', error);
       }
     });
   }
+  
+  
+
+  
+  
 
 }
