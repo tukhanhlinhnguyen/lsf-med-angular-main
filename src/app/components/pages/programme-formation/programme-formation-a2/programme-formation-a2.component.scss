@@ -1,0 +1,24 @@
+.blue-text {
+    color: var(--darkBlueColor);;
+}
+
+.border-blue{
+    border: 1px solid var(--darkBlueColor);
+    border-radius: 10px;
+}
+
+.bg-blue{
+    background-color: var(--darkBlueColor);
+}
+
+.bg-white{
+    background-color: var(--whiteColor);;
+}
+
+p, i {
+    color: var(--blackColor);;
+}
+
+h2, h4, .white-text, b {
+    color: var(--whiteColor);;
+}

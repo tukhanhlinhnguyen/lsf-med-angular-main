@@ -42,6 +42,7 @@ import { LsfMarseilleComponent } from './components/pages/lsf-marseille/lsf-mars
 import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etrangere.component';
 import { LsfHorsMarseilleComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille.component';
 import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
+import { ProgrammeFormationComponent } from './components/pages/programme-formation/programme-formation.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
@@ -77,6 +78,7 @@ const routes: Routes = [
     {path: 'lsf-hors-marseille', component: LsfHorsMarseilleComponent},
     {path: 'lsf-etrangere', component: LsfEtrangereComponent},
     {path: 'pi-sourd-vis', component: PiSourdVisComponent},
+    {path: 'programme-formation', component: ProgrammeFormationComponent},
 
     // {
     //     path: 'dashboard',
@@ -99,7 +101,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-    imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
+    imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'disabled' })],
     exports: [RouterModule]
 })
 export class AppRoutingModule { }

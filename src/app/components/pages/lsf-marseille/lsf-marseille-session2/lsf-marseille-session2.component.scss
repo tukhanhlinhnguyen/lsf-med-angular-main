@@ -8,6 +8,7 @@ th, td {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: left;
+    font-weight: bold;
 }
 
 th {
@@ -27,7 +28,7 @@ td{
 /*                                  coloring                                  */
 /* -------------------------------------------------------------------------- */
 .light-blue{
-    background-color: #d9e9f8;
+    background-color: var(--lightBlueColor);
 }
 
 .primary-blue{
@@ -35,19 +36,19 @@ td{
 }
 
 .dark-blue{
-    background-color: #a7caea;
+    background-color: var(--darkBlueColor);
 }
 
 .darker-blue{
-    background-color: #7c9fbd;
+    background-color: var(--darkerBlueColor);
 }
 
 .darkest-blue{
-    background-color: #527592;
+    background-color: var(--darkestBlueColor);
 }
 
 .beige{
-    background-color: #fee1d1;
+    background-color: var(--beigeColor);
 }
 
 .vacation-legend {
