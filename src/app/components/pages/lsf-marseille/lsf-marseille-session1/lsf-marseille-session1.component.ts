@@ -85,4 +85,10 @@ export class LsfMarseilleSession1Component {
         return 2
     }
   }
+  downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'assets/pdfs/planning SESSION PELISSIER 2025.pdf'; // Remplacez par le nom de votre fichier PDF
+    link.download = 'planning SESSION PELISSIER 2025.pdf'; // Nom du fichier à télécharger
+    link.click();
+  }
 }

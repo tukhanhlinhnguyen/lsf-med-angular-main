@@ -32,4 +32,10 @@ export class LsfMarseilleCoursDuSoirComponent {
         return ''
     }
   }
+  downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'assets/pdfs/cours soirs Marseille 2024 2025.pdf'; // Remplacez par le nom de votre fichier PDF
+    link.download = 'cours soirs Marseille 2024 2025.pdf'; // Nom du fichier à télécharger
+    link.click();
+  }
 }

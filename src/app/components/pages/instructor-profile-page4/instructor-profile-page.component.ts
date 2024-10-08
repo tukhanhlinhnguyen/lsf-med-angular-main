@@ -5,6 +5,6 @@ import { Component } from '@angular/core';
   templateUrl: './instructor-profile-page.component.html',
   styleUrls: ['./instructor-profile-page.component.scss']
 })
-export class InstructorProfilePageComponent {
+export class InstructorProfilePageComponent4 {
 
 }

@@ -47,7 +47,13 @@ import { ProfileAuthenticationPageComponent } from './components/pages/profile-a
 import { TestimonialsPageComponent } from './components/pages/testimonials-page/testimonials-page.component';
 import { ForgotPasswordPageComponent } from './components/pages/forgot-password-page/forgot-password-page.component';
 import { InstructorsPageComponent } from './components/pages/instructors-page/instructors-page.component';
-import { InstructorProfilePageComponent } from './components/pages/instructor-profile-page/instructor-profile-page.component';
+import { InstructorProfilePageComponent1 } from './components/pages/instructor-profile-page1/instructor-profile-page.component';
+import { InstructorProfilePageComponent2 } from './components/pages/instructor-profile-page2/instructor-profile-page.component';
+import { InstructorProfilePageComponent3 } from './components/pages/instructor-profile-page3/instructor-profile-page.component';
+
+import { InstructorProfilePageComponent4 } from './components/pages/instructor-profile-page4/instructor-profile-page.component';
+
+import { InstructorProfilePageComponent5 } from './components/pages/instructor-profile-page5/instructor-profile-page.component';
 import { SuccessStoriesPageComponent } from './components/pages/success-stories-page/success-stories-page.component';
 import { PricingPageComponent } from './components/pages/pricing-page/pricing-page.component';
 import { EventsPageComponent } from './components/pages/events-page/events-page.component';
@@ -126,7 +132,7 @@ import { ProgrammeFormationB2Component } from './components/pages/programme-form
         TestimonialsPageComponent,
         ForgotPasswordPageComponent,
         InstructorsPageComponent,
-        InstructorProfilePageComponent,
+        
         SuccessStoriesPageComponent,
         PricingPageComponent,
         EventsPageComponent,
@@ -167,6 +173,11 @@ import { ProgrammeFormationB2Component } from './components/pages/programme-form
         ProgrammeFormationA2Component,
         ProgrammeFormationB1Component,
         ProgrammeFormationB2Component,
+        InstructorProfilePageComponent1,
+        InstructorProfilePageComponent2,
+        InstructorProfilePageComponent3,
+        InstructorProfilePageComponent4,
+        InstructorProfilePageComponent5,
 
     ],
     imports: [

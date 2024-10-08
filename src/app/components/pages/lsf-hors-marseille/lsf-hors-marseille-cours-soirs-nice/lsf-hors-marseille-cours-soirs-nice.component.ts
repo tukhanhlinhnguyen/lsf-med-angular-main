@@ -24,4 +24,10 @@ export class LsfHorsMarseilleCoursSoirsNiceComponent {
         return ''
     }
   }
+  downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'assets/pdfs/cours soirs Nice 2024 2025.pdf'; // Remplacez par le nom de votre fichier PDF
+    link.download = 'cours soirs Nice 2024 2025.pdf'; // Nom du fichier à télécharger
+    link.click();
+  }
 }

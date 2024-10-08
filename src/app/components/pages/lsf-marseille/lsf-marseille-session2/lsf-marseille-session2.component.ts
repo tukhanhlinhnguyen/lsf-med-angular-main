@@ -91,4 +91,10 @@ export class LsfMarseilleSession2Component {
         return 2
     }
   }
+  downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'assets/pdfs/planning SESSION POULAIN 2024_2025 officiel.pdf'; // Remplacez par le nom de votre fichier PDF
+    link.download = 'planning SESSION POULAIN 2024_2025 officiel.pdf'; // Nom du fichier à télécharger
+    link.click();
+  }
 }

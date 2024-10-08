@@ -11,7 +11,6 @@ import { ProfileAuthenticationPageComponent } from './components/pages/profile-a
 import { TestimonialsPageComponent } from './components/pages/testimonials-page/testimonials-page.component';
 import { ForgotPasswordPageComponent } from './components/pages/forgot-password-page/forgot-password-page.component';
 import { InstructorsPageComponent } from './components/pages/instructors-page/instructors-page.component';
-import { InstructorProfilePageComponent } from './components/pages/instructor-profile-page/instructor-profile-page.component';
 import { SuccessStoriesPageComponent } from './components/pages/success-stories-page/success-stories-page.component';
 import { PricingPageComponent } from './components/pages/pricing-page/pricing-page.component';
 import { EventsPageComponent } from './components/pages/events-page/events-page.component';
@@ -43,6 +42,11 @@ import { LsfEtrangereComponent } from './components/pages/lsf-etrangere/lsf-etra
 import { LsfHorsMarseilleComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille.component';
 import { PiSourdVisComponent } from './components/pages/pi-sourd-vis/pi-sourd-vis.component';
 import { ProgrammeFormationComponent } from './components/pages/programme-formation/programme-formation.component';
+import { InstructorProfilePageComponent1 } from './components/pages/instructor-profile-page1/instructor-profile-page.component';
+import { InstructorProfilePageComponent2 } from './components/pages/instructor-profile-page2/instructor-profile-page.component';
+import { InstructorProfilePageComponent3 } from './components/pages/instructor-profile-page3/instructor-profile-page.component';
+import { InstructorProfilePageComponent4 } from './components/pages/instructor-profile-page4/instructor-profile-page.component';
+import { InstructorProfilePageComponent5 } from './components/pages/instructor-profile-page5/instructor-profile-page.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
@@ -79,6 +83,11 @@ const routes: Routes = [
     {path: 'lsf-etrangere', component: LsfEtrangereComponent},
     {path: 'pi-sourd-vis', component: PiSourdVisComponent},
     {path: 'programme-formation', component: ProgrammeFormationComponent},
+    {path: 'profil-1', component: InstructorProfilePageComponent1},
+    {path: 'profil-2', component: InstructorProfilePageComponent2},
+    {path: 'profil-3', component: InstructorProfilePageComponent3},
+    {path: 'profil-4', component: InstructorProfilePageComponent4},
+    {path: 'profil-5', component: InstructorProfilePageComponent5},
 
     // {
     //     path: 'dashboard',
