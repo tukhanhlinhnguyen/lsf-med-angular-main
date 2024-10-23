@@ -11,64 +11,58 @@ export class LsfMarseilleSession2Component {
   constructor(public pdfService: PdfService){}
 
   data : any =
-  {
-    /* -------------------------------------------------------------------------- */
-    /*                                     sep                                    */
-    /* -------------------------------------------------------------------------- */
-    daysep: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
-    ,
-    dayfullsep: ['D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L'],
-    classsep: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'A1.1', null, null, null, null, null, null, 'A1.2', null, null, null, null, null, null, 'A1.3'],
-    classcsssep: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, null, null, 1, 1, 1, 1, 1, null, null, 1],
-    vacationsep: [1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
-    /* -------------------------------------------------------------------------- */
-    /*                                     oct                                    */
-    /* -------------------------------------------------------------------------- */
-    dayoct: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
-    dayfulloct: ['M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J'],
-    classoct: [null, null, null, null, null, null, 'A2.4', null, null, null, null, null, null, 'A2.5', null, null, null, null, null, null, 'A2.6', null, null, null, null],
-    classcssoct: [1, 1, 1, 1, null, null, 2, 2, 2, 2, 2, null, null, 2, 2, 2, 2, 2, null, null, 2, 2, 2, 2, 2],
-    vacationoct: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    /* -------------------------------------------------------------------------- */
-    /*                                     nov                                    */
-    /* -------------------------------------------------------------------------- */
-    daynov: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
-    ,
-    dayfullnov: ['V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S'],
-    classnov: [null, null, null, 'B1.7', null, null, null, null, null, null, null, 'B1.8', null, null, null, null, null, 'B1.9', null, null, null, null, null, null, 'B1.10'],
-    classcssnov: [null, null, null, 3, 3, 3, 3, 3, null, null, null, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3],
-    vacationnov: [1, 1, 1],
-    /* -------------------------------------------------------------------------- */
-    /*                                     dec                                    */
-    /* -------------------------------------------------------------------------- */
-    daydec: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
-    ,
-    dayfulldec: [
-      'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M'],
-    classdec: [null, 'B1.11', null, null, null, null, null, null, 'S', 'T', 'A', 'G', 'E'],
-    classcssdec: [null, 3, 3, 3, 3, 3, null, null, 5, 5, 5, 5, 5],
-    vacationdec: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    /* -------------------------------------------------------------------------- */
-    /*                                     jan                                    */
-    /* -------------------------------------------------------------------------- */
-    dayjan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
-    ,
-    dayfulljan: [
-      'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V'],
-    classjan: [null,null,null,null,null, 'B2.12', null, null, null, null, null, null, 'B2.13', null, null, null, null, null, null, 'B2.14', null, null, null, null, null, null, 'B2.15', null, null],
-    classcssjan: [null, null, null, null, null, 4, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, null],
-    vacationjan: [1, 1, 1, 1, 1],
-     /* -------------------------------------------------------------------------- */
-    /*                                     fev                                    */
-    /* -------------------------------------------------------------------------- */
-    dayfev  : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
-    ,
-    dayfullfev  : [
-    'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V'],
-    classfev  : [null,null, 'B2.16'],
-    classcssfev  : [null, null, 4, 4, 4, 4, 4],
-    vacationfev  : [null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  }
+    {
+      months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'avr','Mai', 'Juin'],
+      /* -------------------------------------------------------------------------- */
+      /*                                     fev                                    */
+      /* -------------------------------------------------------------------------- */
+      dayfev: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+      ,
+      dayfullfev: ['S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V'],
+      classfev: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'A1.1', null, null, null, null, null, null, 'A1.2', null, null, null, null],
+      classcssfev: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, null, null, 1, 1, 1, 1, 1],
+      vacationfev: [null, null, null, null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null],
+      /* -------------------------------------------------------------------------- */
+      /*                                     mar                                    */
+      /* -------------------------------------------------------------------------- */
+      daymar: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
+      dayfullmar: ['S', 'D', 'L', 'M', 'M', 'J', 'V',  // 1st week (March 1st starts on Saturday)
+        'S', 'D', 'L', 'M', 'M', 'J', 'V',  // 2nd week
+        'S', 'D', 'L', 'M', 'M', 'J', 'V',  // 3rd week
+        'S', 'D', 'L', 'M', 'M', 'J', 'V',  // 4th week
+        'S', 'D', 'L'],
+      classmar: [null, null, 'A1.3', null, null, null, null, null, null, 'A2.4', null, null, null, null, null, null, 'A2.5', null, null, null, null, null, null, 'A2.6', null, null, null, null],
+      classcssmar: [null, null, 1, 1, 1, 1, 1, null, null, 2, 2, 2, 2, 2, null, null, 2, 2, 2, 2, 2, null, null, 2, 2, 2, 2, 2, null, null, null],
+      /* -------------------------------------------------------------------------- */
+      /*                                     avr                                    */
+      /* -------------------------------------------------------------------------- */
+      dayavr: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+      ,
+      dayfullavr: ['M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M'],
+      classavr: [null, null, null, null, null, null, 'B1.7', null, null, null, null, null, null, 'B1.8', null, null, null, null, null, null, null, 'B1.9', null, null, null, null, null, null, 'B1.10'],
+      classcssavr: [null, null, null, null, null, null, 3, 3, 3, 3, 3, null, null, 3, 3, 3, 3, 3, null, null, null, 3, 3, 3, 3, null, null, 3, 3, 3],
+      vacationavr: [null, null, null, null, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, null, null, null, null, null, null],
+      /* -------------------------------------------------------------------------- */
+      /*                                     may                                    */
+      /* -------------------------------------------------------------------------- */
+      daymay: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+      ,
+      dayfullmay: [
+        'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S'],
+      classmay: [null, null, null, null, 'B1.11', null, null, null, null, null, null, null, null, null, null, null, null, null, 'B2.12', null, null, null, null, null, null, 'S', 'T', 'A', 'G', 'E'],
+      classcssmay: [null, 3, null, null, 3, 3, 3, null, 3, null, null, null, null, null, null, null, null, null, 4, 4, 4,4, 4, null, null, 5, 5, 5, null, 5],
+      vacationmay: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1],
+      /* -------------------------------------------------------------------------- */
+      /*                                    june                                    */
+      /* -------------------------------------------------------------------------- */
+      dayjun: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+      ,
+      dayfulljun: [
+        'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L'],
+      classjun: [null, 'B2.13', null, null, null, null, null, null, null, 'B2.14', null, null, null, null, null, 'B2.15', null, null, null, null, null, null, 'B2.16', null, null],
+      classcssjun: [null, 4, 4, 4, 4, 4, null, null, null, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, 4, 4, 4, 4, 4, null, null, null],
+      vacationjun: [1],
+    }
 
   getCssClass(value:number) {
     switch (value) {

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LsfMarseilleSession2Component } from './lsf-marseille-session2.component';
+import { LsfMarseilleSession1Component } from './lsf-marseille-session2.component';
 
-describe('LsfMarseilleSession2Component', () => {
-  let component: LsfMarseilleSession2Component;
-  let fixture: ComponentFixture<LsfMarseilleSession2Component>;
+describe('LsfMarseilleSession1Component', () => {
+  let component: LsfMarseilleSession1Component;
+  let fixture: ComponentFixture<LsfMarseilleSession1Component>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LsfMarseilleSession2Component]
+      imports: [LsfMarseilleSession1Component]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(LsfMarseilleSession2Component);
+    fixture = TestBed.createComponent(LsfMarseilleSession1Component);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

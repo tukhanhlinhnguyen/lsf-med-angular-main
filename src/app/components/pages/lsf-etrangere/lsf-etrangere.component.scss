@@ -1041,13 +1041,9 @@ th, td {
 }
 
 th {
-    background-color: #f2f2f2;
     font-weight: bold;
 }
 
-tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
 td{
     white-space: pre-line;
     text-align: center;
@@ -1056,4 +1052,20 @@ td{
 .highlight-div{
     background-color: lightgray;
     padding: 20px 10px 20px 10px;
+}
+
+.btn-solid {
+    display: block;
+    margin-top: 20px; /* Ajoute de la marge au-dessus du bouton */
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--primaryColor);
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--secondaryColor);
+    }
 }

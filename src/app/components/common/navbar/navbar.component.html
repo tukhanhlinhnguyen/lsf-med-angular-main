@@ -35,7 +35,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                        <a [routerLink]="['fiche-technique-lsf']" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -91,7 +91,7 @@
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/course-details" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/urapeda-sud" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                                     URAPEDA Sud
                                 </a>
                             </li>
@@ -266,7 +266,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a href="/fiche-technique-lsf" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
+                                        <a [routerLink]="['fiche-technique-lsf']" (click)="collapseNavbar()" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleClass()">
                                             Fiche technique LSF
                                         </a>
                                     </li>
@@ -322,7 +322,7 @@
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a routerLink="/course-details" class="dropdown-toggle nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/urapeda-sud" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="collapseNavbar()" (click)="toggleClass()">
                                     URAPEDA Sud
                                 </a>
                             </li>

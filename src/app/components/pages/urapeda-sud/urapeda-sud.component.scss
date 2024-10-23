@@ -1,0 +1,15 @@
+.btn-solid {
+    display: block;
+    margin-top: 20px; /* Ajoute de la marge au-dessus du bouton */
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--primaryColor);
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--secondaryColor);
+    }
+}

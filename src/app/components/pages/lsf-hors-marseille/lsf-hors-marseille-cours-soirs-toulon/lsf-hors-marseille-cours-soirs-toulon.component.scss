@@ -11,13 +11,9 @@ th, td {
 }
 
 th {
-    background-color: #f2f2f2;
     font-weight: bold;
 }
 
-tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
 td{
     white-space: pre-line;
     text-align: center;
@@ -27,7 +23,7 @@ td{
 /*                                  coloring                                  */
 /* -------------------------------------------------------------------------- */
 .light-blue{
-    background-color: var(--lightBlueColor);
+    background-color: var(--primaryColor);
 }
 .btn-solid {
     display: block;

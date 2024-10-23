@@ -1,0 +1,93 @@
+<!-- Page Banner -->
+<div
+    class="page-banner-area ptb-100"
+    style="background-image: url(assets/images/shapes/page-banner-bg.jpg);"
+>
+    <div class="container">
+        <div class="page-banner-content text-center">
+            <h1>Atelier pour enfants</h1>
+            <h1>Langue des Signes Française : PROGRAMME DE FORMATION</h1>
+            <ul class="ps-0 mb-0 list-unstyled">
+                <li class="d-inline-block position-relative"><a routerLink="/">Home</a></li>
+                <li class="d-inline-block position-relative">Atelier pour enfants</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Lsf Marseille Grid -->
+<!-- Course Details -->
+<div class="course-details-area ptb-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="course-details-desc">
+                    <table>
+                        <thead>
+                          <tr>
+                            <th>Niveau</th>
+                            <th>Objectifs</th>
+                            <th>Public et pré- requis</th>
+                            <th>Durée</th>
+                            <th>Moyens pédagogiques, techniques et d’encadrement</th>
+                            <th>Contenu</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td style="text-decoration: underline;">ATELIER
+                                POUR
+                                ENFANTS
+                            </td>
+                            <td>
+                                Peut comprendre et utiliser des
+                                expressions familières et
+                                quotidiennes ainsi que des
+                                énoncés très simples qui visent à
+                                satisfaire des besoins concrets.<br><br>
+                                Peut se présenter ou présenter
+                                quelqu’un et poser à une
+                                personne des questions la
+                                concernant – par exemple, sur
+                                son lieu d’habitation, ses
+                                relations, ce qui lui appartient,
+                                etc. – et peut répondre au même
+                                type de questions.<br><br>
+                                Peut communiquer de façon
+                                simple si l’interlocuteur signe
+                                lentement et se montre
+                                coopératif.
+                            </td>
+                            <td>Enfants à partir
+                                de 5 ans jusqu’à
+                                15 ans
+                            </td>
+                            <td>A définir</td>
+
+                            <td>Séances en groupe d’une classe (maxi 15
+                                enfants) (jeux de rôles avec supports,
+                                visionnage de vidéos, exercices filmés, etc.).<br><br>
+                                Supports nécessaires : ordinateur portable et
+                                projecteur.<br><br>
+                                La formation est assurée par nos formateurs
+                                Sourds titulaires d’un Diplôme Spécialisation de
+                                l’Enseignement de la LSF
+                            </td>
+                            <td>Présentation en présence d’une
+                                interprète Français/LSF.<br><br>
+                                Grammaire : transferts de tailles, de
+                                formes et de situations, proformes et
+                                iconicité.<br><br>
+                                Signaire : dactylologie, objets,
+                                émotions, famille, couleurs chiffres,
+                                etc.
+                            </td>
+                          </tr>
+                        </tbody>
+                    </table>
+                    <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('atelier enfants.pdf')">Télécharger le pdf</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

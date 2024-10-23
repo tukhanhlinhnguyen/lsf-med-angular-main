@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router, Params } from '@angular/router';
+import { PdfService } from 'src/app/services/pdf.service';
 
 @Component({
   selector: 'app-lsf-etrangere',
@@ -13,6 +14,7 @@ export class LsfEtrangereComponent {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    public pdfService: PdfService
   ) { }
 
   ngOnInit(): void {

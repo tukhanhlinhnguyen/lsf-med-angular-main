@@ -22,9 +22,9 @@ export class LsfHorsMarseilleCoursSoirsNiceComponent {
   getCssClass(value:number) {
     switch (value) {
       case null:
-        return 'light-blue'
+        return 'col-1 light-blue'
       default:
-        return ''
+        return 'col-1'
     }
   }
 }

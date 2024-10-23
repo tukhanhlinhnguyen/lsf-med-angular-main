@@ -11,12 +11,12 @@ export class LsfMarseilleCoursDuSoirComponent {
 
   courseSchedulesA12 : any =
   {
-    months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
-    day1: [null, 2, 6, 4, null, 5, 5, 2, 7, 4],
-    day2: [null, 9, 13, 11, 8, null, 12, null, 14, 11],
-    day3: [null, 16, 20, 18, 15, null, 19, null, 21, null],
-    day4: [null, null, 27, null, 22, 26, 26, 23, 28, null],
-    day5: [25, null, null, null, 29, null, null, 30, null, null],
+    months: ['Février', 'Mars', 'Avril','Mai', 'Juin'],
+    day1: [5, 5, 2, 7, 4],
+    day2: [null, 12, null, 14, 11],
+    day3: [null, 19, null, 21, null],
+    day4: [26, 26, 23, 28, null],
+    day5: [null, null, 30, null, null],
   };
   courseSchedulesA34 : any =
   {
@@ -30,9 +30,9 @@ export class LsfMarseilleCoursDuSoirComponent {
   getCssClass(value:number) {
     switch (value) {
       case null:
-        return 'light-blue'
+        return 'col-1 light-blue'
       default:
-        return ''
+        return 'col-1'
     }
   }
 }

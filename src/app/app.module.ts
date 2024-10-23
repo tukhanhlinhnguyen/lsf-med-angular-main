@@ -96,6 +96,7 @@ import { ProgrammeFormationA1Component } from './components/pages/programme-form
 import { ProgrammeFormationA2Component } from './components/pages/programme-formation/programme-formation-a2/programme-formation-a2.component';
 import { ProgrammeFormationB1Component } from './components/pages/programme-formation/programme-formation-b1/programme-formation-b1.component';
 import { ProgrammeFormationB2Component } from './components/pages/programme-formation/programme-formation-b2/programme-formation-b2.component';
+import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.component';
 
 
 @NgModule({
@@ -178,7 +179,7 @@ import { ProgrammeFormationB2Component } from './components/pages/programme-form
         InstructorProfilePageComponent3,
         InstructorProfilePageComponent4,
         InstructorProfilePageComponent5,
-
+        UrapedaSudComponent
     ],
     imports: [
         BrowserModule,
