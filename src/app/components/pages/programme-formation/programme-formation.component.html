@@ -22,11 +22,10 @@
             <div class="col-12">
                 <div class="p-3">
                     <b>
-                        Toutes nos formations sont assurées par nos formateurs Sourds titulaires d’un DPCU Spécialisation de l’enseignement de la Langue des Signes Française.
-                    </b>
+                        Toutes nos formations sont assurées par nos formateurs Sourds titulaires d’un diplôme de l’enseignement de la Langue des Signes Française.                    </b>
                     <br><br>
                     <b class="blue-text">
-                        Notre enseignement suit les directives du CECRL.
+                        Notre enseignement suit les directives du <a href="https://www.surdi.info/langue-des-signes-francaise-lsf/comment-faire-evaluer-et-attester-de-son-niveau-de-lsf/le-cadre-europeen-commun-de-reference-pour-les-langues-cecrl/">CECRL</a>.
                     </b>
                 </div>    
                 <br>
@@ -42,6 +41,8 @@
                     entretien).</p>
                     <b>Chaque Stagiaire doit se munir d’une clef USB.</b>
                 </div>
+                <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('Programme-de-formation.pdf')">Télécharger le pdf</button>
+
                 <br>
                 <div class="course-details-desc">
                     <ul class="nav nav-tabs d-block">

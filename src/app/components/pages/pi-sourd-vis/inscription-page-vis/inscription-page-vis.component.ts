@@ -29,20 +29,20 @@ export class InscriptionPageVisComponent {
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      sexe: ['', Validators.required],
-      firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
-      profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
-      zip: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
-      city: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
-      financerName: [''],
-      financerContact: [''],
-      financerPhone: [''],
-      financerEmail: [''],
-      niveau: ['', Validators.required]
+      sexe: ['Male', Validators.required],
+      firstName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      lastName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      email: ['klcr24@gmail.com', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
+      birthdate: ['14/01/1992', [Validators.required], this.notBlankAsync(), Validators.required,],
+      profession: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      adresse: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['13007', [Validators.required], this.notBlankAsync(), Validators.required,],
+      city: ['yolo', [Validators.required], this.notBlankAsync(), Validators.required,],
+      financerName: ['yolo'],
+      financerContact: ['yolo'],
+      financerPhone: ['yolo'],
+      financerEmail: ['klcr25@gmail.com'],
+      niveau: ['B', Validators.required]
     });
   }
 
@@ -165,9 +165,12 @@ export class InscriptionPageVisComponent {
   
   onSaveUser() {
     const obj = this.signUpForm.value; // Récupérer les valeurs du formulaire
-    const pdfApiUrl = 'http://localhost:3000/generate-pdf'; // Lien de l'API pour générer le PDF
+    const pdfApiUrl = 'http://localhost:3000/inscription/vis'; // Lien de l'API pour générer le PDF
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${environment.authToken}`
+    });
   
-    this.http.post(pdfApiUrl, obj, { responseType: 'blob' }).subscribe({
+    this.http.post(pdfApiUrl, obj,  { headers: headers }).subscribe({
       next: (response) => {
         // Afficher un message de succès avec style
         const successMessage = document.getElementById('successMessage');

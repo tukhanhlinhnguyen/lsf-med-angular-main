@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PdfService } from 'src/app/services/pdf.service';
 
 @Component({
   selector: 'app-lsf-marseille-cours-du-soir',
@@ -6,6 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-marseille-cours-du-soir.component.scss'
 })
 export class LsfMarseilleCoursDuSoirComponent {
+  constructor(public pdfService: PdfService){}
+
   courseSchedulesA12 : any =
   {
     months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
@@ -31,11 +34,5 @@ export class LsfMarseilleCoursDuSoirComponent {
       default:
         return ''
     }
-  }
-  downloadPDF() {
-    const link = document.createElement('a');
-    link.href = 'assets/pdfs/cours soirs Marseille 2024 2025.pdf'; // Remplacez par le nom de votre fichier PDF
-    link.download = 'cours soirs Marseille 2024 2025.pdf'; // Nom du fichier à télécharger
-    link.click();
   }
 }

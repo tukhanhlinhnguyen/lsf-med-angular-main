@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PdfService } from 'src/app/services/pdf.service';
 
 @Component({
   selector: 'app-lsf-hors-marseille-cours-soirs-nice',
@@ -6,6 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-hors-marseille-cours-soirs-nice.component.scss'
 })
 export class LsfHorsMarseilleCoursSoirsNiceComponent {
+  constructor(public pdfService: PdfService){}
+
   courseSchedulesA12 : any =
   {
     months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
@@ -23,11 +26,5 @@ export class LsfHorsMarseilleCoursSoirsNiceComponent {
       default:
         return ''
     }
-  }
-  downloadPDF() {
-    const link = document.createElement('a');
-    link.href = 'assets/pdfs/cours soirs Nice 2024 2025.pdf'; // Remplacez par le nom de votre fichier PDF
-    link.download = 'cours soirs Nice 2024 2025.pdf'; // Nom du fichier à télécharger
-    link.click();
   }
 }

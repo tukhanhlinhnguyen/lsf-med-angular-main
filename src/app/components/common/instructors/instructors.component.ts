@@ -20,7 +20,7 @@ export class InstructorsComponent {
     ]
     instructorBox = [
         {
-            image: `assets/images/instructors/Laure.jpeg`,
+            image: `assets/images/instructors/Laure.webp`,
             name: `Laure ARNAL`,
             designation: `Directrice`,
             link: `/instructor-profile`,
@@ -44,7 +44,7 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Florence.jpeg`,
+            image: `assets/images/instructors/Florence.webp`,
             name: `Florence GUEGUEN`,
             designation: `Formatrice LSF qualifiée Responsable pédagogique`,
             link: `/instructor-profile`,
@@ -68,7 +68,7 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Anthony.jpeg`,
+            image: `assets/images/instructors/Anthony.webp`,
             name: `Anthony BERARD`,
             designation: `Formateur LSF qualifié Référent handicap`,
             link: `/instructor-profile`,
@@ -92,7 +92,7 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Anne-Marie.jpg`,
+            image: `assets/images/instructors/Anne-Marie.webp`,
             name: `Anne-Marie DEROZIER`,
             designation: `Formatrice LSF qualifiée`,
             link: `/instructor-profile`,
@@ -116,7 +116,7 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Amal.jpeg`,
+            image: `assets/images/instructors/Amal.webp`,
             name: `Amal MOHAMED`,
             designation: `Secrétaire
 Organisation et communication`,

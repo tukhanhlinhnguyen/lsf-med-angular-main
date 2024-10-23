@@ -15,22 +15,27 @@ export class FunfactsComponent {
     funfactBox = [
         {
             icon: `flaticon-tick`,
-            number: `95%`,
+            number: `96%`,
             title: `TAUX DE RÉUSSITE`
         },
         {
             icon: `flaticon-heart`,
-            number: ` 98,6%`,
+            number: ` 99%`,
             title: `TAUX DE SATISFACTION`
         },
         {
+            icon: `flaticon-share`,
+            number: ` 96%`,
+            title: `TAUX DE SATISFACTION SITE`
+        },
+        {
             icon: `flaticon-document`,
-            number: `282`,
+            number: `255`,
             title: `STAGIAIRES`
         },
         {
             icon: `flaticon-knowledge-1`,
-            number: `1420`,
+            number: `1106`,
             title: `HEURES D’INTERVENTION SUR SITES`
         }
     ]

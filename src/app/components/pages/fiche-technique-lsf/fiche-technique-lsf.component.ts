@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { PdfService } from 'src/app/services/pdf.service';
+
 
 @Component({
   selector: 'app-fiche-technique-lsf',
@@ -8,5 +10,5 @@ import { Component } from '@angular/core';
   styleUrl: './fiche-technique-lsf.component.scss'
 })
 export class FicheTechniqueLsfComponent {
-
+  constructor(public pdfService: PdfService){}
 }

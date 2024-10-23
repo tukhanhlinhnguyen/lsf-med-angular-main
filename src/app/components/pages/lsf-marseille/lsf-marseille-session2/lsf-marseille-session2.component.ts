@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { PdfService } from 'src/app/services/pdf.service';
+
 
 @Component({
   selector: 'app-lsf-marseille-session2',
@@ -6,6 +8,8 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-marseille-session2.component.scss'
 })
 export class LsfMarseilleSession2Component {
+  constructor(public pdfService: PdfService){}
+
   data : any =
   {
     /* -------------------------------------------------------------------------- */
@@ -15,7 +19,7 @@ export class LsfMarseilleSession2Component {
     ,
     dayfullsep: ['D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D', 'L'],
     classsep: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'A1.1', null, null, null, null, null, null, 'A1.2', null, null, null, null, null, null, 'A1.3'],
-    classcsssep: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, null, null, 1, 1, 1, 1, 1, 1, null, 1],
+    classcsssep: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1, 1, 1, null, null, 1, 1, 1, 1, 1, null, null, 1],
     vacationsep: [1, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     /* -------------------------------------------------------------------------- */
     /*                                     oct                                    */
@@ -90,11 +94,5 @@ export class LsfMarseilleSession2Component {
       default:
         return 2
     }
-  }
-  downloadPDF() {
-    const link = document.createElement('a');
-    link.href = 'assets/pdfs/planning SESSION POULAIN 2024_2025 officiel.pdf'; // Remplacez par le nom de votre fichier PDF
-    link.download = 'planning SESSION POULAIN 2024_2025 officiel.pdf'; // Nom du fichier à télécharger
-    link.click();
   }
 }

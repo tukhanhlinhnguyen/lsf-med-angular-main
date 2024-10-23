@@ -54,40 +54,40 @@ export class InscriptionPageComponent {
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      sexe: ['', Validators.required],
-      firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['', [Validators.required, this.notBlank(), Validators.required]],
-      profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
-      zip: ['', [Validators.required, this.notBlank(), Validators.required, Validators.pattern('^[0-9 ]*$')]],
-      city: ['', [Validators.required, this.notBlank(), Validators.required,Validators.pattern('^[a-zA-Z ]*$')]],
-      sessionChoisie: [''],
-      niveauIntensifMarseille: [''],
-      niveauVacances: [''],
-      lieuVacances: [''],
-      niveauHebdomadaire: [''],
-      lieuHebdomadaire: [''],
-      niveauSoir: [''],
-      lieuSoir: [''],
-      financerName: [''],
-      financerContact: [''],
-      financerPhone: [''],
-      financerEmail: [''],
-      niveau: ['', Validators.required],
-      formationSuivie: ['', Validators.required],
-      connaissancesSujet: ['', Validators.required],
-      formationPrecedente: ['', Validators.required],
-      signesLSF: ['', Validators.required],
-      attentes: ['', Validators.required],
-      craintes: ['', Validators.required],
-      connaissanceSourd: ['', Validators.required],
-      formation: ['', Validators.required],
-      niveauLSF: ['', Validators.required],
-      niveauAcquis: ['', Validators.required],
-      lieuFormation: ['', Validators.required],
-      lieu: ['', Validators.required]
+      sexe: ['yolo', Validators.required],
+      firstName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      lastName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      email: ['klcr24@gmail.com', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
+      birthdate: ['14/01/1992', [Validators.required, this.notBlank(), Validators.required]],
+      profession: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      adresse: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['13007', [Validators.required, this.notBlank(), Validators.required, Validators.pattern('^[0-9 ]*$')]],
+      city: ['yolo', [Validators.required, this.notBlank(), Validators.required,Validators.pattern('^[a-zA-Z ]*$')]],
+      sessionChoisie: ['yolo'],
+      niveauIntensifMarseille: ['yolo'],
+      niveauVacances: ['yolo'],
+      lieuVacances: ['yolo'],
+      niveauHebdomadaire: ['yolo'],
+      lieuHebdomadaire: ['yolo'],
+      niveauSoir: ['yolo'],
+      lieuSoir: ['yolo'],
+      financerName: ['yolo'],
+      financerContact: ['yolo'],
+      financerPhone: ['yolo'],
+      financerEmail: ['yolo'],
+      niveau: ['yolo', Validators.required],
+      formationSuivie: ['yolo', Validators.required],
+      connaissancesSujet: ['yolo', Validators.required],
+      formationPrecedente: ['yolo', Validators.required],
+      signesLSF: ['yolo', Validators.required],
+      attentes: ['yolo', Validators.required],
+      craintes: ['yolo', Validators.required],
+      connaissanceSourd: ['yolo', Validators.required],
+      formation: ['Cours du soir', Validators.required],
+      niveauLSF: ['Débutant', Validators.required],
+      niveauAcquis: ['A1', Validators.required],
+      lieuFormation: ['Autre organisme de formation', Validators.required],
+      lieu: ['Nice', Validators.required]
     });
 
   }
@@ -99,7 +99,7 @@ export class InscriptionPageComponent {
   onFormationChange() {
     const selectedFormation = this.signUpForm.get('formation')?.value;
     console.log('Selected Formation:', selectedFormation);
-    this.selectedFormation = selectedFormation || '';
+    this.selectedFormation = selectedFormation || 'yolo';
 
     const formation = this.formations.find(f => f.name === selectedFormation);
 
@@ -223,21 +223,32 @@ export class InscriptionPageComponent {
     return true;
   }
 
+  public findInvalidControls() {
+    const invalid = [];
+    const controls = this.signUpForm.controls;
+    for (const name in controls) {
+        if (controls[name].invalid) {
+            invalid.push(name);
+        }
+    }
+    return invalid;
+}
+
   // constructor(private fb: FormBuilder) {
   //   this.inscriptionFormEtranger = this.fb.group({
-  //     firstName: ['', Validators.required],
-  //     lastName: ['', Validators.required],
-  //     addresse: ['', Validators.required],
-  //     birthDate: ['', Validators.required],
-  //     zip: ['', Validators.required],
-  //     job: ['', Validators.required],
-  //     city: ['', Validators.required],
-  //     mail: ['', [Validators.required, Validators.email]],
-  //     tel: ['', Validators.required],
+  //     firstName: ['yolo', Validators.required],
+  //     lastName: ['yolo', Validators.required],
+  //     addresse: ['yolo', Validators.required],
+  //     birthDate: ['yolo', Validators.required],
+  //     zip: ['yolo', Validators.required],
+  //     job: ['yolo', Validators.required],
+  //     city: ['yolo', Validators.required],
+  //     mail: ['yolo', [Validators.required, Validators.email]],
+  //     tel: ['yolo', Validators.required],
   //   });
   // }
   // errorMessageClass(control: AbstractControl) {
-  //   return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? '' : 'not-visible';
+  //   return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? 'yolo' : 'not-visible';
   // }
 
   // onSubmit() {

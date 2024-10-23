@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router, Params } from '@angular/router';
+import { PdfService } from 'src/app/services/pdf.service';
+
 
 @Component({
   selector: 'app-programme-formation',
@@ -11,7 +13,8 @@ export class ProgrammeFormationComponent {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    public pdfService: PdfService
   ) { }
 
   ngOnInit(): void {

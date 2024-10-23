@@ -345,6 +345,7 @@
                             </div>
                             <div class="col-md-10">
                                 <div *ngIf="serverErrorMessage" class="text text-danger">{{serverErrorMessage}}</div>
+                                <div *ngIf="!signUpForm.valid" class="text text-danger">{{findInvalidControls()}}</div>
                             </div>
                         </div>
 

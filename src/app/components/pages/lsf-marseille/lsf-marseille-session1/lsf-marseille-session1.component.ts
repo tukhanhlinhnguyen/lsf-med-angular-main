@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { PdfService } from 'src/app/services/pdf.service';
+
 
 @Component({
   selector: 'app-lsf-marseille-session1',
@@ -6,6 +8,8 @@ import { Component } from '@angular/core';
   styleUrl: './lsf-marseille-session1.component.scss'
 })
 export class LsfMarseilleSession1Component {
+  constructor(public pdfService: PdfService){}
+
   data : any =
     {
       months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'avr','Mai', 'Juin'],
@@ -41,10 +45,10 @@ export class LsfMarseilleSession1Component {
       /* -------------------------------------------------------------------------- */
       /*                                     may                                    */
       /* -------------------------------------------------------------------------- */
-      daymay: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+      daymay: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
       ,
       dayfullmay: [
-        'D', 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L'],
+        'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S', 'D' , 'L', 'M', 'M', 'J', 'V', 'S'],
       classmay: [null, null, null, null, 'B1.11', null, null, null, null, null, null, null, null, null, null, null, null, null, 'B2.12', null, null, null, null, null, null, 'S', 'T', 'A', 'G', 'E'],
       classcssmay: [null, 3, null, null, 3, 3, 3, null, 3, null, null, null, null, null, null, null, null, null, 4, 4, 4,4, 4, null, null, 5, 5, 5, null, 5],
       vacationmay: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, 1, 1],
@@ -84,11 +88,5 @@ export class LsfMarseilleSession1Component {
       default:
         return 2
     }
-  }
-  downloadPDF() {
-    const link = document.createElement('a');
-    link.href = 'assets/pdfs/planning SESSION PELISSIER 2025.pdf'; // Remplacez par le nom de votre fichier PDF
-    link.download = 'planning SESSION PELISSIER 2025.pdf'; // Nom du fichier à télécharger
-    link.click();
   }
 }
