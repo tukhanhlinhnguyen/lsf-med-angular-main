@@ -45,6 +45,7 @@ export class InscriptionPageComponent {
   serverErrorMessage: string = '';
   submitted = false;
   maxQuestionLength = 200;
+  loading : boolean = false;
 
   constructor(
       
@@ -244,6 +245,7 @@ export class InscriptionPageComponent {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${environment.authToken}`,
     });
+    this.loading = true;
     // Change this URL to the good one (if u have one =)))
     this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
@@ -266,6 +268,7 @@ export class InscriptionPageComponent {
         }, 7000); // 3000 millisecondes = 3 secondes
       },
       error: (error) => {
+        this.loading = false;
         console.error('Erreur lors de la génération du PDF', error);
         this._snackBar.open(`Une erreur est survenue. Veuillez réessayer ultérieurement.`,'OK',{
           duration: 7000,

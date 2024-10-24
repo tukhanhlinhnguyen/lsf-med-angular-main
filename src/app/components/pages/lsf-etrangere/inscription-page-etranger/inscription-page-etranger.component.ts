@@ -128,7 +128,6 @@ export class InscriptionPageEtrangerComponent implements OnInit{
       'Authorization': `Bearer ${environment.authToken}`
     });
     // Change this URL to the good one (if u have one =)))
-    console.log('environment.apiLink:', environment.apiLink)
 
     const linkEtranger = `${environment.apiLink}inscription/etranger`;
     this.loading = true;

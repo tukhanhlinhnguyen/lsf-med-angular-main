@@ -19,6 +19,7 @@ export class InscriptionPageVisComponent {
   serverErrorMessage: string = '';
   submitted = false;
   maxQuestionLength = 200;
+  loading : boolean = false;
 
   constructor(
       
@@ -126,7 +127,7 @@ export class InscriptionPageVisComponent {
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${environment.authToken}`
     });
-  
+    this.loading = true;
     this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
         console.log('response:', response)
@@ -148,6 +149,7 @@ export class InscriptionPageVisComponent {
         }, 7000); // 3000 millisecondes = 3 secondes
       },
       error: (error) => {
+        this.loading = false;
         console.error('Erreur lors de la génération du PDF', error);
         this._snackBar.open(`Une erreur est survenue. Veuillez réessayer ultérieurement.`,'OK',{
           duration: 7000,
