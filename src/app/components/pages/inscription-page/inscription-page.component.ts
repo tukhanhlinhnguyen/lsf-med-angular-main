@@ -9,6 +9,8 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 interface Niveaux {
   value: string;
@@ -42,52 +44,53 @@ export class InscriptionPageComponent {
 
   serverErrorMessage: string = '';
   submitted = false;
-  
+  maxQuestionLength = 200;
 
   constructor(
       
       private formBuilder: FormBuilder,
-      @Inject(HttpClient) private http: HttpClient
+      @Inject(HttpClient) private http: HttpClient,
+      private _snackBar : MatSnackBar
   ) {
     
   }
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      sexe: ['yolo', Validators.required],
-      firstName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      lastName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      email: ['klcr24@gmail.com', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['14/01/1992', [Validators.required, this.notBlank(), Validators.required]],
-      profession: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
-      zip: ['13007', [Validators.required, this.notBlank(), Validators.required, Validators.pattern('^[0-9 ]*$')]],
-      city: ['yolo', [Validators.required, this.notBlank(), Validators.required,Validators.pattern('^[a-zA-Z ]*$')]],
-      sessionChoisie: ['yolo'],
-      niveauIntensifMarseille: ['yolo'],
-      niveauVacances: ['yolo'],
-      lieuVacances: ['yolo'],
-      niveauHebdomadaire: ['yolo'],
-      lieuHebdomadaire: ['yolo'],
-      niveauSoir: ['yolo'],
-      lieuSoir: ['yolo'],
-      financerName: ['yolo'],
-      financerContact: ['yolo'],
-      financerPhone: ['yolo'],
-      financerEmail: ['yolo'],
-      niveau: ['yolo', Validators.required],
-      formationSuivie: ['yolo', Validators.required],
-      connaissancesSujet: ['yolo', Validators.required],
-      formationPrecedente: ['yolo', Validators.required],
-      signesLSF: ['yolo', Validators.required],
-      attentes: ['yolo', Validators.required],
-      craintes: ['yolo', Validators.required],
-      connaissanceSourd: ['yolo', Validators.required],
-      formation: ['Cours du soir', Validators.required],
-      niveauLSF: ['Débutant', Validators.required],
-      niveauAcquis: ['A1', Validators.required],
-      lieuFormation: ['Autre organisme de formation', Validators.required],
-      lieu: ['Nice', Validators.required]
+      sexe: ['', Validators.required],
+      firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
+      birthdate: ['', [Validators.required, this.notBlank()]],
+      profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['', [Validators.required, this.notBlank(), Validators.required, Validators.pattern('^[0-9 ]*$')]],
+      city: ['', [Validators.required, this.notBlank(), Validators.required,Validators.pattern('^[a-zA-Z ]*$')]],
+      sessionChoisie: [''],
+      niveauIntensifMarseille: [''],
+      niveauVacances: [''],
+      lieuVacances: [''],
+      niveauHebdomadaire: [''],
+      lieuHebdomadaire: [''],
+      niveauSoir: [''],
+      lieuSoir: [''],
+      financerName: [''],
+      financerContact: [''],
+      financerPhone: [''],
+      financerEmail: [''],
+      niveau: ['', Validators.required],
+      formationSuivie: ['', Validators.required],
+      connaissancesSujet: ['', Validators.required],
+      formationPrecedente: ['', Validators.required],
+      signesLSF: ['', Validators.required],
+      attentes: ['', Validators.required],
+      craintes: ['', Validators.required],
+      connaissanceSourd: ['', Validators.required],
+      formation: ['', Validators.required],
+      niveauLSF: ['', Validators.required],
+      niveauAcquis: ['', Validators.required],
+      lieuFormation: ['', Validators.required],
+      lieu: ['', Validators.required]
     });
 
   }
@@ -99,7 +102,7 @@ export class InscriptionPageComponent {
   onFormationChange() {
     const selectedFormation = this.signUpForm.get('formation')?.value;
     console.log('Selected Formation:', selectedFormation);
-    this.selectedFormation = selectedFormation || 'yolo';
+    this.selectedFormation = selectedFormation || '';
 
     const formation = this.formations.find(f => f.name === selectedFormation);
 
@@ -234,44 +237,42 @@ export class InscriptionPageComponent {
     return invalid;
 }
 
-  // constructor(private fb: FormBuilder) {
-  //   this.inscriptionFormEtranger = this.fb.group({
-  //     firstName: ['yolo', Validators.required],
-  //     lastName: ['yolo', Validators.required],
-  //     addresse: ['yolo', Validators.required],
-  //     birthDate: ['yolo', Validators.required],
-  //     zip: ['yolo', Validators.required],
-  //     job: ['yolo', Validators.required],
-  //     city: ['yolo', Validators.required],
-  //     mail: ['yolo', [Validators.required, Validators.email]],
-  //     tel: ['yolo', Validators.required],
-  //   });
-  // }
-  // errorMessageClass(control: AbstractControl) {
-  //   return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? 'yolo' : 'not-visible';
-  // }
-
-  // onSubmit() {
-  //   if (this.inscriptionFormEtranger.valid) {
-  //     console.log(this.inscriptionFormEtranger.value);
-  //   } else {
-  //     console.log("Le formulaire n'est pas valide");
-  //   }
-  // }
   onSaveUser(){
     // debugger;
     const obj = this.signUpForm.value;
+    const pdfApiUrl = 'http://localhost:3000/inscription/lsf'; // Lien de l'API pour générer le PDF
     const headers = new HttpHeaders({
-      'Authorization': `Bearer ${environment.authToken}`
+      'Authorization': `Bearer ${environment.authToken}`,
     });
     // Change this URL to the good one (if u have one =)))
-    const linkInscription = `${environment.apiLink}inscription`;
-    this.http.post(linkInscription, obj, { headers: headers }).subscribe({
+    this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
-        console.log('Form submitted successfully', response);
+        console.log('response:', response)
+        // Afficher un message de succès avec style
+        const successMessage = document.getElementById('successMessage');
+        if (successMessage) {
+          successMessage.style.display = 'block'; // Afficher le message
+        }
+  
+        // Rediriger vers la page d'accueil après 3 secondes
+        setTimeout(() => {
+          this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
+            duration: 7000,
+            horizontalPosition : 'center',
+            verticalPosition : 'top',
+            panelClass: ['blue-snackbar']
+          });
+          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
+        }, 7000); // 3000 millisecondes = 3 secondes
       },
       error: (error) => {
-        console.error('Error submitting form', error);
+        console.error('Erreur lors de la génération du PDF', error);
+        this._snackBar.open(`Une erreur est survenue. Veuillez réessayer ultérieurement.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['red-snackbar']
+        });
       }
     });
   }
