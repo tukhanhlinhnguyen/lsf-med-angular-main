@@ -5,12 +5,11 @@ import { NgClass } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable()
 @Component({
   selector: 'app-inscription-page-etranger',
-  standalone: true,
-  imports: [ReactiveFormsModule,CommonModule, NgClass],
   templateUrl: './inscription-page-etranger.component.html',
   styleUrl: './inscription-page-etranger.component.scss'
 })
@@ -20,12 +19,14 @@ export class InscriptionPageEtrangerComponent implements OnInit{
   signUpForm: FormGroup = new FormGroup({});
   serverErrorMessage: string = '';
   submitted = false;
-  
-
+  maxQuestionLength = 200;
+  loading : boolean = false;
   constructor(
       
       private formBuilder: FormBuilder,
-      @Inject(HttpClient) private http: HttpClient
+      @Inject(HttpClient) private http: HttpClient,
+      private _snackBar : MatSnackBar
+
   ) {
     
   }
@@ -120,30 +121,6 @@ export class InscriptionPageEtrangerComponent implements OnInit{
     return true;
   }
 
-  // constructor(private fb: FormBuilder) {
-  //   this.inscriptionFormEtranger = this.fb.group({
-  //     firstName: ['', Validators.required],
-  //     lastName: ['', Validators.required],
-  //     addresse: ['', Validators.required],
-  //     birthDate: ['', Validators.required],
-  //     zip: ['', Validators.required],
-  //     job: ['', Validators.required],
-  //     city: ['', Validators.required],
-  //     mail: ['', [Validators.required, Validators.email]],
-  //     tel: ['', Validators.required],
-  //   });
-  // }
-  // errorMessageClass(control: AbstractControl) {
-  //   return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? '' : 'not-visible';
-  // }
-
-  // onSubmit() {
-  //   if (this.inscriptionFormEtranger.valid) {
-  //     console.log(this.inscriptionFormEtranger.value);
-  //   } else {
-  //     console.log("Le formulaire n'est pas valide");
-  //   }
-  // }
   onSaveUser(){
     // debugger;
     const obj = this.signUpForm.value;
@@ -151,13 +128,39 @@ export class InscriptionPageEtrangerComponent implements OnInit{
       'Authorization': `Bearer ${environment.authToken}`
     });
     // Change this URL to the good one (if u have one =)))
+    console.log('environment.apiLink:', environment.apiLink)
+
     const linkEtranger = `${environment.apiLink}inscription/etranger`;
-    this.http.post(linkEtranger, obj, { headers: headers }).subscribe({
+    this.loading = true;
+    this.http.post(linkEtranger, obj, { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
-        console.log('Form submitted successfully', response);
+        // Afficher un message de succès avec style
+        const successMessage = document.getElementById('successMessage');
+        if (successMessage) {
+          successMessage.style.display = 'block'; // Afficher le message
+        }
+  
+        // Rediriger vers la page d'accueil après 3 secondes
+        this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['blue-snackbar']
+        });
+        setTimeout(() => {
+          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
+        }, 7000); // 3000 millisecondes = 3 secondes
+
       },
       error: (error) => {
-        console.error('Error submitting form', error);
+        this.loading = false;
+        console.error('Erreur lors de la génération du PDF', error);
+        this._snackBar.open(`Une erreur est survenue. Veuillez réessayer ultérieurement.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['red-snackbar']
+        });
       }
     });
   }

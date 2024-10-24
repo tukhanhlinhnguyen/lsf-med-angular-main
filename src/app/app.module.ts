@@ -179,7 +179,8 @@ import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.
         InstructorProfilePageComponent3,
         InstructorProfilePageComponent4,
         InstructorProfilePageComponent5,
-        UrapedaSudComponent
+        UrapedaSudComponent,
+        InscriptionPageEtrangerComponent
     ],
     imports: [
         BrowserModule,
@@ -191,7 +192,6 @@ import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.
         MatFormFieldModule,
         HttpClientModule,
         NgxScrollTopModule,
-        InscriptionPageEtrangerComponent,
         CarouselModule,
         GraphQLModule,
         NgxSkeletonLoaderModule,

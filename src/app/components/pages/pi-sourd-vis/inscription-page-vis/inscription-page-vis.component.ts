@@ -6,6 +6,7 @@ import { NgClass, NgIf } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable()
 @Component({
@@ -17,32 +18,33 @@ export class InscriptionPageVisComponent {
   signUpForm: FormGroup = new FormGroup({});
   serverErrorMessage: string = '';
   submitted = false;
-  
+  maxQuestionLength = 200;
 
   constructor(
       
       private formBuilder: FormBuilder,
-      @Inject(HttpClient) private http: HttpClient
+      @Inject(HttpClient) private http: HttpClient,
+      private _snackBar : MatSnackBar
   ) {
     
   }
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      sexe: ['Male', Validators.required],
-      firstName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      lastName: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      email: ['klcr24@gmail.com', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
-      birthdate: ['14/01/1992', [Validators.required], this.notBlankAsync(), Validators.required,],
-      profession: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
-      adresse: ['yolo', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
-      zip: ['13007', [Validators.required], this.notBlankAsync(), Validators.required,],
-      city: ['yolo', [Validators.required], this.notBlankAsync(), Validators.required,],
-      financerName: ['yolo'],
-      financerContact: ['yolo'],
-      financerPhone: ['yolo'],
-      financerEmail: ['klcr25@gmail.com'],
-      niveau: ['B', Validators.required]
+      sexe: ['', Validators.required],
+      firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
+      birthdate: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
+      profession: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
+      adresse: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z0-9 ]*$')]],
+      zip: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
+      city: ['', [Validators.required], this.notBlankAsync(), Validators.required,],
+      financerName: [''],
+      financerContact: [''],
+      financerPhone: [''],
+      financerEmail: [''],
+      niveau: ['', Validators.required]
     });
   }
 
@@ -116,62 +118,18 @@ export class InscriptionPageVisComponent {
     }
     return true;
   }
-
-  // constructor(private fb: FormBuilder) {
-  //   this.inscriptionFormEtranger = this.fb.group({
-  //     firstName: ['', Validators.required],
-  //     lastName: ['', Validators.required],
-  //     addresse: ['', Validators.required],
-  //     birthDate: ['', Validators.required],
-  //     zip: ['', Validators.required],
-  //     job: ['', Validators.required],
-  //     city: ['', Validators.required],
-  //     mail: ['', [Validators.required, Validators.email]],
-  //     tel: ['', Validators.required],
-  //   });
-  // }
-  // errorMessageClass(control: AbstractControl) {
-  //   return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? '' : 'not-visible';
-  // }
-
-  // onSubmit() {
-  //   if (this.inscriptionFormEtranger.valid) {
-  //     console.log(this.inscriptionFormEtranger.value);
-  //   } else {
-  //     console.log("Le formulaire n'est pas valide");
-  //   }
-  // }
-
-
-  // onSaveUser(){
-  //   // debugger;
-  //   const obj = this.signUpForm.value;
-  //   const headers = new HttpHeaders({
-  //     'Authorization': `Bearer ${environment.authToken}`
-  //   });
-  //   // Change this URL to the good one (if u have one =)))\
-  //   const linkVis = `${environment.apiLink}inscription/vis`;
-  //   this.http.post(linkVis, obj, { headers: headers }).subscribe({
-  //     next: (response) => {
-  //       console.log('Form submitted successfully', response);
-  //     },
-  //     error: (error) => {
-  //       console.error('Error submitting form', error);
-  //     }
-  //   });
-  // }
   
 
-  
   onSaveUser() {
     const obj = this.signUpForm.value; // Récupérer les valeurs du formulaire
-    const pdfApiUrl = 'http://localhost:3000/inscription/vis'; // Lien de l'API pour générer le PDF
+    const pdfApiUrl = `${environment.apiLink}inscription/vis`; // Lien de l'API pour générer le PDF
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${environment.authToken}`
     });
   
-    this.http.post(pdfApiUrl, obj,  { headers: headers }).subscribe({
+    this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
+        console.log('response:', response)
         // Afficher un message de succès avec style
         const successMessage = document.getElementById('successMessage');
         if (successMessage) {
@@ -180,11 +138,23 @@ export class InscriptionPageVisComponent {
   
         // Rediriger vers la page d'accueil après 3 secondes
         setTimeout(() => {
+          this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
+            duration: 7000,
+            horizontalPosition : 'center',
+            verticalPosition : 'top',
+            panelClass: ['blue-snackbar']
+          });
           window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
-        }, 3000); // 3000 millisecondes = 3 secondes
+        }, 7000); // 3000 millisecondes = 3 secondes
       },
       error: (error) => {
         console.error('Erreur lors de la génération du PDF', error);
+        this._snackBar.open(`Une erreur est survenue. Veuillez réessayer ultérieurement.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['red-snackbar']
+        });
       }
     });
   }
