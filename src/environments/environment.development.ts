@@ -1,5 +1,5 @@
 export const environment = {
     production: false,
-    authToken: 'zunghihi',
-    apiLink: 'http://localhost:3000/'
+    authToken: '63!R[t5Xoq*R',
+    apiLink: 'https://lsf-api.societe-kali.fr/'
 };
