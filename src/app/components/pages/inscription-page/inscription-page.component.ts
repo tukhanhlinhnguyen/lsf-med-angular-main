@@ -46,6 +46,7 @@ export class InscriptionPageComponent {
   submitted = false;
   maxQuestionLength = 200;
   loading : boolean = false;
+  isOver : boolean = false;
 
   constructor(
       
@@ -249,23 +250,17 @@ export class InscriptionPageComponent {
     // Change this URL to the good one (if u have one =)))
     this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
-        console.log('response:', response)
-        // Afficher un message de succès avec style
-        const successMessage = document.getElementById('successMessage');
-        if (successMessage) {
-          successMessage.style.display = 'block'; // Afficher le message
-        }
-  
-        // Rediriger vers la page d'accueil après 3 secondes
+        this.isOver = true;
+        this.loading = false;
+        this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['blue-snackbar']
+        });
         setTimeout(() => {
-          this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
-            duration: 7000,
-            horizontalPosition : 'center',
-            verticalPosition : 'top',
-            panelClass: ['blue-snackbar']
-          });
-          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
-        }, 7000); // 3000 millisecondes = 3 secondes
+          window.location.href = '/';
+        }, 7000);
       },
       error: (error) => {
         this.loading = false;
@@ -280,10 +275,4 @@ export class InscriptionPageComponent {
     });
   }
 
-}
-
-
-
-function errorMessageClass(control: any, arg1: number) {
-  throw new Error('Function not implemented.');
 }

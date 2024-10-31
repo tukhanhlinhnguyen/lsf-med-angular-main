@@ -11,6 +11,8 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 import { GraphQLModule } from './graphql.module';
 import { AppRoutingModule } from './app-routing.module';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { NgxLoadingModule, ngxLoadingAnimationTypes } from "ngx-loading";
+
 
 /* -------------------------------------------------------------------------- */
 /*                                  Component                                 */
@@ -195,11 +197,20 @@ import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.
         CarouselModule,
         GraphQLModule,
         NgxSkeletonLoaderModule,
-        PdfViewerModule
+        PdfViewerModule,
+        NgxLoadingModule.forRoot({
+            animationType: ngxLoadingAnimationTypes.circleSwish,
+            backdropBackgroundColour: "rgba(0,0,0,0.8)",
+            backdropBorderRadius: "4px",
+            primaryColour: "#ffffff",
+            secondaryColour: "#ffffff",
+            tertiaryColour: "#ffffff",
+            fullScreenBackdrop:true
+        }),
     ],
     providers: [
     provideAnimationsAsync()
-  ],
+    ],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

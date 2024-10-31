@@ -153,7 +153,7 @@
 
                     <div class="row submit-row">
                         <div class="col-md-2">
-                            <button type="submit" [disabled]="!signUpForm.valid" class="btn btn-solid" >S'inscrire</button>
+                            <button type="submit" [disabled]="!signUpForm.valid || isOver" class="btn btn-solid" >S'inscrire</button>
                         </div>
                         <div class="col-md-10">
                             <div *ngIf="serverErrorMessage" class="text text-danger">{{serverErrorMessage}}</div>
@@ -165,5 +165,10 @@
         </div>
     </div>
 </div>
-
-  
+<ng-template #customLoadingTemplate>
+</ng-template>
+<ngx-loading
+    [show]="loading"
+    [config]="{ backdropBorderRadius: '3px' }"
+    [template]="customLoadingTemplate"
+></ngx-loading>

@@ -20,6 +20,7 @@ export class InscriptionPageVisComponent {
   submitted = false;
   maxQuestionLength = 200;
   loading : boolean = false;
+  isOver : boolean = false;
 
   constructor(
       
@@ -109,18 +110,6 @@ export class InscriptionPageVisComponent {
     return (this.submitted && control.invalid) || (control.invalid && (control.dirty || control.touched)) ? '' : 'not-visible';
   }
 
-  
-
-  private isFormValid(): boolean {
-    for (const control of Object.keys(this.signUpForm.controls)) {
-      if (this.signUpForm.controls[control].errors) {
-        return false;
-      }
-    }
-    return true;
-  }
-  
-
   onSaveUser() {
     const obj = this.signUpForm.value; // Récupérer les valeurs du formulaire
     const pdfApiUrl = `${environment.apiLink}inscription/vis`; // Lien de l'API pour générer le PDF
@@ -128,25 +117,21 @@ export class InscriptionPageVisComponent {
       'Authorization': `Bearer ${environment.authToken}`
     });
     this.loading = true;
+    console.log('this.loading:', this.loading)
     this.http.post(pdfApiUrl, obj,  { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
-        console.log('response:', response)
-        // Afficher un message de succès avec style
-        const successMessage = document.getElementById('successMessage');
-        if (successMessage) {
-          successMessage.style.display = 'block'; // Afficher le message
-        }
-  
-        // Rediriger vers la page d'accueil après 3 secondes
+        this.isOver = true;
+        this.loading = false;
+        this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
+          duration: 7000,
+          horizontalPosition : 'center',
+          verticalPosition : 'top',
+          panelClass: ['blue-snackbar']
+        });
+        // Rediriger vers la page d'accueil
         setTimeout(() => {
-          this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
-            duration: 7000,
-            horizontalPosition : 'center',
-            verticalPosition : 'top',
-            panelClass: ['blue-snackbar']
-          });
-          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
-        }, 7000); // 3000 millisecondes = 3 secondes
+          window.location.href = '/';
+        }, 7000);
       },
       error: (error) => {
         this.loading = false;
@@ -160,10 +145,4 @@ export class InscriptionPageVisComponent {
       }
     });
   }
-  
-  
-
-  
-  
-
 }

@@ -21,6 +21,7 @@ export class InscriptionPageEtrangerComponent implements OnInit{
   submitted = false;
   maxQuestionLength = 200;
   loading : boolean = false;
+  isOver : boolean = false;
   constructor(
       
       private formBuilder: FormBuilder,
@@ -133,13 +134,9 @@ export class InscriptionPageEtrangerComponent implements OnInit{
     this.loading = true;
     this.http.post(linkEtranger, obj, { headers: headers, responseType: 'text' }).subscribe({
       next: (response) => {
-        // Afficher un message de succès avec style
-        const successMessage = document.getElementById('successMessage');
-        if (successMessage) {
-          successMessage.style.display = 'block'; // Afficher le message
-        }
-  
-        // Rediriger vers la page d'accueil après 3 secondes
+        this.isOver = true;
+        this.loading = false;
+        // Rediriger vers la page d'accueil
         this._snackBar.open(`Merci ! Votre inscription a été enregistrée avec succès.  Vous serez automatiquement redirigé vers la page d'accueil.`,'OK',{
           duration: 7000,
           horizontalPosition : 'center',
@@ -147,8 +144,8 @@ export class InscriptionPageEtrangerComponent implements OnInit{
           panelClass: ['blue-snackbar']
         });
         setTimeout(() => {
-          window.location.href = '/'; // Remplacez '/' par l'URL de votre page d'accueil
-        }, 7000); // 3000 millisecondes = 3 secondes
+          window.location.href = '/';
+        }, 7000); 
 
       },
       error: (error) => {
@@ -163,12 +160,4 @@ export class InscriptionPageEtrangerComponent implements OnInit{
       }
     });
   }
-
 }
-
-
-
-function errorMessageClass(control: any, arg1: number) {
-  throw new Error('Function not implemented.');
-}
-
