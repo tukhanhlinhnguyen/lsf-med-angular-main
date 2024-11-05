@@ -50,6 +50,7 @@ import { InstructorProfilePageComponent5 } from './components/pages/instructor-p
 import { SensibilisationComponent } from './components/pages/sensibilisation/sensibilisation.component';
 import { AtelierEnfantsComponent } from './components/pages/atelier-enfants/atelier-enfants.component';
 import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.component';
+import { TenueStandComponent } from './components/pages/tenue-stand/tenue-stand.component';
 
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
@@ -94,6 +95,7 @@ const routes: Routes = [
     {path: 'sensibilisation', component: SensibilisationComponent},
     {path: 'atelier-pour-enfants', component: AtelierEnfantsComponent},
     {path: 'urapeda-sud', component: UrapedaSudComponent},
+    {path: 'tenue-de-stand', component: TenueStandComponent},
 
     // {
     //     path: 'dashboard',

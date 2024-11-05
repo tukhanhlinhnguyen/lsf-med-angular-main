@@ -116,8 +116,10 @@ export class PartnerComponent {
                     img: `assets/images/partners/APES.jpeg`
 ,link:  `https://www.facebook.com/APES.Marseille`
                 },
-                
-                
+                {
+                    img: `assets/images/partners/A3 interpretation.jpeg`
+,link:  `https://www.a3-interpretation.com/`
+                }, 
             ]
         }
     ]

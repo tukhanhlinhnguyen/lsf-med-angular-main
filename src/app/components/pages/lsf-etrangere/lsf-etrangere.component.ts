@@ -30,7 +30,7 @@ export class LsfEtrangereComponent {
       objectifs: 'Enrichir son signaire en langue des signes française. Pouvoir communiquer en LSF.',
       publicPrerequis: 'Tout public à partir de 15 ans',
       duree: '30 heures',
-      moyens: `Séances en groupe de 4 à 12 personnes (jeux de rôles avec supports, visionnage de vidéos, exercices filmés, etc.). \n\nNotre salle de cours de Marseille est équipée d’un tableau numérique interactif (ordinateur portable et projecteur pour les autres lieux de formation).\n\n La formation est assurée par nos formateurs Sourds titulaires d’un DPCU Spécialisation de l’Enseignement de la LSF : \n Laure ARNAL\n Florence GUEGUEN\n Anthony BERARD\n Anne-Marie DEROZIER`,
+      moyens: `Séances en groupe de 4 à 12 personnes (jeux de rôles avec supports, visionnage de vidéos, exercices filmés, etc.). \n\nNotre salle de cours de Marseille est équipée d’un tableau numérique interactif (ordinateur portable et projecteur pour les autres lieux de formation).\n\n La formation est assurée par nos formateurs Sourds titulaires d’un DPCU Spécialisation de l’Enseignement de la LSF : \n Laure ARNAL\n Florence GUEGUEN\n Anthony BERARD\n Radouan MARZOUGA`,
       contenu: 'Grammaire : transferts de taille, de forme et de situation, proformes et iconicité. \n\nSignaire : dactylologie, objets, personnes, chiffres, famille, saisons, vêtements, sport…',
       suivi: 'Feuilles de présencepar demi journéeé margées par lestagiaire',
       evaluation: 'Contrôle continu des connaissances (exercices en groupe et en individuel) + Evaluation QCM'

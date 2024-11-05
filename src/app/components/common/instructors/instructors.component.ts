@@ -9,8 +9,8 @@ export class InstructorsComponent {
 
     sectionTitle = [
         {
-            subTitle: `Équipe`,
-            title: `Course Instructors`,
+            subTitle: `L'Équipe`,
+            title: `du centre de formation LSF Med`,
             paragraph: `Nous sommes heureux et fiers de vous annoncer que notre association est officiellement reconnue d’INTÉRÊT GÉNÉRAL ! 
 
             Une belle reconnaissance des actions que nous menons depuis 40 ans en faveur de la diffusion de la LSF et de l’intégration des Sourds au sein de notre société ! 
@@ -92,9 +92,9 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Anne-Marie.webp`,
-            name: `Anne-Marie DEROZIER`,
-            designation: `Formatrice LSF qualifiée`,
+            image: `assets/images/instructors/Radouan.webp`,
+            name: `Radouan MARZOUGA`,
+            designation: `Formateur LSF qualifiée`,
             link: `/instructor-profile`,
             socials: [
                 {
