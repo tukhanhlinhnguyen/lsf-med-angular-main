@@ -31,7 +31,7 @@ import { BlogDetailsPageComponent } from './components/pages/blog-details-page/b
 // import { CompletedCoursesComponent } from './components/dashboard/completed-courses/completed-courses.component';
 // import { CartComponent } from './components/dashboard/cart/cart.component';
 // import { EditProfileComponent } from './components/dashboard/edit-profile/edit-profile.component';
-import { AccessbilitePageComponent } from './components/pages/accessbilite-page/accessbilite-page.component';
+import { AccessibilitePageComponent } from './components/pages/accessibilite-page/accessibilite-page.component';
 import { CgvPageComponent } from './components/pages/cgv-page/cgv-page.component';
 import { InscriptionPageComponent } from './components/pages/inscription-page/inscription-page.component';
 import { NosSitesInterventionPageComponent } from './components/pages/nos-sites-intervention/nos-sites-intervention.component';
@@ -76,7 +76,7 @@ const routes: Routes = [
     // {path: 'blog-right-sidebar', component: BlogRightSidebarPageComponent},
     {path: 'blog-page/:id', component: BlogDetailsPageComponent},
     // {path: 'contact', component: ContactPageComponent},
-    {path: 'accessbilite', component: AccessbilitePageComponent},
+    {path: 'accessibilite', component: AccessibilitePageComponent},
     {path: 'nos-sites-intervention', component: NosSitesInterventionPageComponent},
     {path: 'cgv', component: CgvPageComponent},
     {path: 'inscription', component: InscriptionPageComponent},

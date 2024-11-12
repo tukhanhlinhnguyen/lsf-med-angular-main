@@ -57,7 +57,7 @@ export class PartnerComponent {
             list: [
                 {
                     img: `assets/images/partners/qualiopi.png`
-,link:`https://travail-emploi.gouv.fr/formation-professionnelle/acteurs-cadre-et-qualite-de-la-formation-professionnelle/article/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation `
+,link:` /assets/pdfs/LSFMED_ENR_PRO_08_G Certificat RN 0165.pdf`
                 },
                 {
                     img: `assets/images/partners/cpf.png`
