@@ -99,7 +99,7 @@ import { ProgrammeFormationA2Component } from './components/pages/programme-form
 import { ProgrammeFormationB1Component } from './components/pages/programme-formation/programme-formation-b1/programme-formation-b1.component';
 import { ProgrammeFormationB2Component } from './components/pages/programme-formation/programme-formation-b2/programme-formation-b2.component';
 import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.component';
-
+import { AlertComponent } from './components/common/alert/alert.component';
 
 @NgModule({
     declarations: [
@@ -182,7 +182,8 @@ import { UrapedaSudComponent } from './components/pages/urapeda-sud/urapeda-sud.
         InstructorProfilePageComponent4,
         InstructorProfilePageComponent5,
         UrapedaSudComponent,
-        InscriptionPageEtrangerComponent
+        InscriptionPageEtrangerComponent,
+        AlertComponent,
     ],
     imports: [
         BrowserModule,
