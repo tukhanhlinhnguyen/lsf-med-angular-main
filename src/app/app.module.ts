@@ -89,6 +89,7 @@ import { PsvFicheTechniqueComponent } from './components/pages/pi-sourd-vis/psv-
 import { InscriptionPageVisComponent } from './components/pages/pi-sourd-vis/inscription-page-vis/inscription-page-vis.component';
 import { LsfMarseilleSession1Component } from './components/pages/lsf-marseille/lsf-marseille-session1/lsf-marseille-session1.component';
 import { LsfMarseilleSession2Component } from './components/pages/lsf-marseille/lsf-marseille-session2/lsf-marseille-session2.component';
+import { LsfMarseilleSession3Component } from './components/pages/lsf-marseille/lsf-marseille-session3/lsf-marseille-session3.component';
 import { LsfMarseilleCoursDuSoirComponent } from './components/pages/lsf-marseille/lsf-marseille-cours-du-soir/lsf-marseille-cours-du-soir.component';
 import { LsfHorsMarseilleComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille.component';
 import { LsfHorsMarseilleCoursSoirsNiceComponent } from './components/pages/lsf-hors-marseille/lsf-hors-marseille-cours-soirs-nice/lsf-hors-marseille-cours-soirs-nice.component';
@@ -167,6 +168,7 @@ import { AlertComponent } from './components/common/alert/alert.component';
         InscriptionPageVisComponent,
         LsfMarseilleSession1Component,
         LsfMarseilleSession2Component,
+        LsfMarseilleSession3Component,
         LsfMarseilleCoursDuSoirComponent,
         LsfHorsMarseilleComponent,
         LsfHorsMarseilleCoursSoirsNiceComponent,

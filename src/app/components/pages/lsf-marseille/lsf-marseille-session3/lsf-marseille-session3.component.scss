@@ -1,0 +1,70 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+  
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    font-weight: bold;
+}
+
+th {
+    font-weight: bold;
+}
+
+td{
+    white-space: pre-line;
+    text-align: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                  coloring                                  */
+/* -------------------------------------------------------------------------- */
+.light-blue{
+    background-color: var(--lightBlueColor);
+}
+
+.primary-blue{
+    background-color: var(--primaryColor);
+}
+
+.dark-blue{
+    background-color: var(--darkBlueColor);
+}
+
+.darker-blue{
+    background-color: var(--darkerBlueColor);
+}
+
+.darkest-blue{
+    background-color: var(--darkestBlueColor);
+}
+
+.beige{
+    background-color: var(--beigeColor);
+}
+
+.vacation-legend {
+    background-color: var(--primaryColor);
+    height: 10px;
+    width: 20px;
+}
+
+.btn-solid {
+    display: block;
+    margin-top: 20px; /* Ajoute de la marge au-dessus du bouton */
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--primaryColor);
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--secondaryColor);
+    }
+}

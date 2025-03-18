@@ -25,12 +25,17 @@
                     <ul class="nav nav-tabs d-block">
                         <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'session1'}">
                             <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'session1')">
-                                Session POULAIN
+                                Session PELISSIER
                             </button>
                         </li>
                         <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'session2'}">
                             <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'session2')">
-                                Session PELISSIER
+                                Session CHAB
+                            </button>
+                        </li>
+                        <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'session3'}">
+                            <button type="button" class="nav-link position-relative shadow-none border-0 mb-0 rounded-0" (click)="switchTab($event, 'session3')">
+                                Session GUITTENY
                             </button>
                         </li>
                         <li class="nav-item d-inline-block" [ngClass]="{'active': currentTab === 'cours-du-soir'}">
@@ -45,6 +50,9 @@
                         </div>
                         <div class="tab-pane fade" id="session2" *ngIf="currentTab === 'session2'">
                             <app-lsf-marseille-session2></app-lsf-marseille-session2>
+                        </div>
+                        <div class="tab-pane fade" id="session3" *ngIf="currentTab === 'session3'">
+                            <app-lsf-marseille-session3></app-lsf-marseille-session3>
                         </div>
                         <div class="tab-pane fade" id="cours-du-soir" *ngIf="currentTab === 'cours-du-soir'">
                             <app-lsf-marseille-cours-du-soir></app-lsf-marseille-cours-du-soir>
