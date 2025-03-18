@@ -57,7 +57,7 @@ export class PartnerComponent {
             list: [
                 {
                     img: `assets/images/partners/qualiopi.png`
-,link:` /assets/pdfs/LSFMED_ENR_PRO_08_G Certificat RN 0165.pdf`
+,link:` /assets/pdfs/LSFMED_ENR_PRO_08_I Certificat Référentiel National_RN 0469.pdf`
                 },
                 {
                     img: `assets/images/partners/cpf.png`
