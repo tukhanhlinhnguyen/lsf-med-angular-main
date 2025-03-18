@@ -9,5 +9,5 @@ import { PdfService } from 'src/app/services/pdf.service';
 })
 export class UrapedaSudComponent {
   constructor(public pdfService: PdfService){}
-  pdfSrc = "/assets/pdfs/planning URAPEDA SUD 2024 2025.pdf";
+  pdfSrc = "/assets/pdfs/calendier pour urapeda sud 2025-2026 officiel2.pdf";
 }
