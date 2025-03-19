@@ -242,7 +242,7 @@ export class InscriptionPageComponent {
   onSaveUser(){
     // debugger;
     const obj = this.signUpForm.value;
-    const pdfApiUrl = `${environment.apiLink}/lsf`; // Lien de l'API pour générer le PDF
+    const pdfApiUrl = `${environment.apiLink}inscription/lsf`; // Lien de l'API pour générer le PDF
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${environment.authToken}`,
     });
