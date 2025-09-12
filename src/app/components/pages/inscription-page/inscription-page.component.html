@@ -131,7 +131,7 @@
                                 <div *ngIf="signUpForm.get('niveauLSF')?.errors?.['required']">Niveau LSF obligatoire.</div>
                               </div>
                           
-                              <label>Niveau acquis <span class="text-danger">*</span></label>
+                              <label>Niveau acquis</label>
                               <div class="niveau-container">
                                 <label class="radio-inline radio-option">
                                   <input type="radio" formControlName="niveauAcquis" value="A1"> A1
@@ -143,11 +143,11 @@
                                   <input type="radio" formControlName="niveauAcquis" value="B1"> B1
                                 </label>
                               </div>
-                              <div *ngIf="signUpForm.get('niveauAcquis')?.touched && signUpForm.get('niveauAcquis')?.invalid" class="text text-danger">
+                              <!-- <div *ngIf="signUpForm.get('niveauAcquis')?.touched && signUpForm.get('niveauAcquis')?.invalid" class="text text-danger">
                                 <div *ngIf="signUpForm.get('niveauAcquis')?.errors?.['required']">Niveau acquis obligatoire.</div>
-                              </div>
+                              </div> -->
                           
-                              <label>Lieu de formation précédent <span class="text-danger">*</span></label>
+                              <label>Lieu de formation précédent</label>
                               <div class="niveau-container">
                                 <label class="radio-inline radio-option">
                                   <input type="radio" formControlName="lieuFormation" value="Visuel-LSF PACA ou LSF Med"> Visuel-LSF PACA ou LSF Med
@@ -156,9 +156,9 @@
                                   <input type="radio" formControlName="lieuFormation" value="Autre organisme de formation"> Autre organisme de formation
                                 </label>
                               </div>
-                              <div *ngIf="signUpForm.get('lieuFormation')?.touched && signUpForm.get('lieuFormation')?.invalid" class="text text-danger">
+                              <!-- <div *ngIf="signUpForm.get('lieuFormation')?.touched && signUpForm.get('lieuFormation')?.invalid" class="text text-danger">
                                 <div *ngIf="signUpForm.get('lieuFormation')?.errors?.['required']">Lieu de formation obligatoire.</div>
-                              </div>
+                              </div> -->
                             
                             </div>
                         </div> 
@@ -200,9 +200,20 @@
                                   <option *ngFor="let formation of formations" [value]="formation.name">{{ formation.name }}</option>
                                 </select>
                               </div>
+
+                              <div *ngIf="selectedFormation">
+                                <h4 style="margin-top: 20px;">{{selectedFormation}}</h4>
+                                <div class="form-group">
+                                  <label for="niveau">Choix de niveau</label>
+                                  <select class="form-control" id="niveau" formControlName="niveau">
+                                    <option value="" disabled selected>Sélectionnez un niveau</option>
+                                    <option *ngFor="let niveau of niveauxCours" [value]="niveau">{{ niveau }}</option>
+                                  </select>
+                                </div>
+                              </div>
                           
                               <!-- Cours intensifs Marseille -->
-                              <div *ngIf="selectedFormation === 'Cours intensifs Marseille'">
+                              <!-- <div *ngIf="selectedFormation === 'Cours intensifs Marseille'">
                                 <h4 style="margin-top: 20px;">Cours intensifs Marseille</h4>
                                 <div class="form-group">
                                   <label for="niveau">Choix de niveau<span class="text-danger">*</span></label>
@@ -211,10 +222,10 @@
                                     <option *ngFor="let niveau of niveauxMarseille" [value]="niveau">{{ niveau }}</option>
                                   </select>
                                 </div>
-                              </div>
+                              </div> -->
                           
                               <!-- Cours intensifs Vacances Scolaires -->
-                              <div *ngIf="selectedFormation === 'Cours intensifs Vacances Scolaires'">
+                              <!-- <div *ngIf="selectedFormation === 'Cours intensifs Vacances Scolaires'">
                                 <h4>Cours intensifs Vacances Scolaires</h4>
                                 <div class="form-group">
                                   <label for="niveau">Choix de niveau</label>
@@ -223,9 +234,9 @@
                                     <option *ngFor="let niveau of niveauxVacances" [value]="niveau">{{ niveau }}</option>
                                   </select>
                                 </div>
-                              </div>
+                              </div> -->
                           
-                              <!-- Cours hebdomadaires -->
+                              <!-- Cours hebdomadaires
                               <div *ngIf="selectedFormation === 'Cours hebdomadaires'">
                                 <h4>Cours hebdomadaires</h4>
                                 <div class="form-group">
@@ -235,10 +246,10 @@
                                     <option *ngFor="let niveau of niveauxHebdomadaires" [value]="niveau">{{ niveau }}</option>
                                   </select>
                                 </div>
-                              </div>
+                              </div> -->
                           
                               <!-- Cours du soir -->
-                              <div *ngIf="selectedFormation === 'Cours du soir'">
+                              <!-- <div *ngIf="selectedFormation === 'Cours du soir'">
                                 <h4>Cours du soir</h4>
                                 <div class="form-group">
                                   <label for="niveau">Choix de niveau</label>
@@ -247,10 +258,10 @@
                                     <option *ngFor="let niveau of niveauxSoir" [value]="niveau">{{ niveau }}</option>
                                   </select>
                                 </div>
-                              </div>
+                              </div> -->
                           
                               <!-- Choix de lieu -->
-                              <div *ngIf="selectedFormation">
+                              <!-- <div *ngIf="selectedFormation">
                                 <h4>Choix de lieu</h4>
                                 <div class="form-group">
                                   <label for="lieu">Choix de lieu<span class="text-danger">*</span></label>
@@ -259,7 +270,7 @@
                                     <option *ngFor="let lieu of lieux" [value]="lieu">{{ lieu }}</option>
                                   </select>
                                 </div>
-                              </div>
+                              </div> -->
                             </div>
                           </div>
                           

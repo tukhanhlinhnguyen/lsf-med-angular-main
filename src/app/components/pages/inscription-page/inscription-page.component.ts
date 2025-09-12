@@ -29,16 +29,22 @@ export class InscriptionPageComponent {
   signUpForm: FormGroup = new FormGroup({});
   niveaux: number[] =[];
   formations = [
-    { name: 'Cours intensifs Marseille', niveaux: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] },
-    { name: 'Cours intensifs Vacances Scolaires', niveaux: ['1', '2', '3', '4', '5', '6'] },
-    { name: 'Cours hebdomadaires', niveaux: ['1 et 2', '3 et 4', '5 et 6'] },
-    { name: 'Cours du soir', niveaux: ['1', '2', '3', '4', '5', '6'] }
+    { name: 'Cours Nice', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    { name: 'Cours Toulon', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    //{ name: 'Cours hebdomadaires', niveaux: ['1 et 2', '3 et 4', '5 et 6'] },
+    { name: 'Cours Intensifs Aix', niveaux: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] },
+    { name: 'Cours Soirs Aix', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    { name: 'Cours Vacances Scolaires Aix', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    { name: 'Cours Intensifs Marseille', niveaux: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'] },
+    { name: 'Cours Soirs Marseille', niveaux: ['1', '2', '3', '4', '5', '6'] },
+    { name: 'Cours Vacances Scolaires Marseille', niveaux: ['1', '2', '3', '4', '5', '6'] },
   ];
   lieux = ['Nice', 'Marseille', 'URAPEDA SUD (Aix les Milles)', 'Toulon'];
   niveauxMarseille: string[] = [];
   niveauxVacances: string[] = [];
   niveauxHebdomadaires: string[] = [];
   niveauxSoir: string[] = [];
+  niveauxCours: string[] = [];
   selectedFormation: string = '';
   
 
@@ -59,7 +65,7 @@ export class InscriptionPageComponent {
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      sexe: ['', Validators.required],
+      sexe: [''],
       firstName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       lastName: ['', [Validators.required, this.notBlank(), Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z ]*$')]],
       email: ['', {validators: [Validators.required, Validators.email], updateOn: 'blur'}],
@@ -90,9 +96,9 @@ export class InscriptionPageComponent {
       connaissanceSourd: ['', Validators.required],
       formation: ['', Validators.required],
       niveauLSF: ['', Validators.required],
-      niveauAcquis: ['', Validators.required],
-      lieuFormation: ['', Validators.required],
-      lieu: ['', Validators.required]
+      niveauAcquis: [''],
+      lieuFormation: [''],
+      //lieu: ['', Validators.required]
     });
 
   }
@@ -109,6 +115,7 @@ export class InscriptionPageComponent {
     const formation = this.formations.find(f => f.name === selectedFormation);
 
     if (formation) {
+      this.niveauxCours = formation.niveaux;
       switch (selectedFormation) {
         case 'Cours intensifs Marseille':
           this.niveauxMarseille = formation.niveaux;
