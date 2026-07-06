@@ -60,12 +60,8 @@ export class PartnerComponent {
 ,link:` /assets/pdfs/LSFMED_ENR_PRO_08_I Certificat Référentiel National_RN 0469.pdf`
                 },
                 {
-                    img: `assets/images/partners/cpf.png`
-,link:  `https://www.pole-emploi.fr/accueil/ `
-                },
-                {
-                    img: `assets/images/partners/dcl.png`
-,link:  `https://www.education.gouv.fr/le-diplome-de-competence-en-langue-dcl-2978 `
+                    img: `assets/images/partners/CLSF.png`
+,link:  `https://www.visuel-lsf.org/certification `
                 },
                 {
                     img: `assets/images/partners/compteformation.png`

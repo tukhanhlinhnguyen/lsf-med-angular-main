@@ -12,20 +12,20 @@ export class LsfMarseilleCoursDuSoirComponent {
   courseSchedulesA12 : any =
   {
     months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
-    day1: [null, 6, 3, 1, 5, 2, 2, null, 4, 1],
-    day2: [null, 13, 10, 8, 12, 9, 9, null, 11, 8],
-    day3: [null, null, 17, 15, 19, null, 16, null, 18, 15],
-    day4: [null, null, 24, null, 26, null, 23, 27, null, 22],
-    day5: [29, null, null, null, null, null, 30, null, null, 29],
+    day1: [null, 7, 4, 2, null, 3, null, null, null, 2],
+    day2: [null, 14, null, 9, 6, 10, 10, 7, 12, 9],
+    day3: [null, null, 18, 16, 13, 17, 17, 14, 19, 16],
+    day4: [23, null, 25, null, 20, null, 24, null, 26, 23],
+    day5: [30, null, null, null, 27, null, 31, null, null, null],
   };
   courseSchedulesA34 : any =
   {
     months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
-    day1: [null, 1, 5, 3, null, 4, 4, 1, 6, 3],
-    day2: [null, 8, 12, 10, 7, 11, 11, 8, 13, 10],
-    day3: [null, 15, 19, 17, 14, null, 18, null, 20, 17],
-    day4: [null, null, 26, null, 21, null, 25, null, 27, null],
-    day5: [null, null, null, null, 28, null, null, 29, null, null],
+    day1: [null, 5,    2,  null, 4,    1,    null, null, null, null],
+    day2: [null, 12,   9,  7,    11,   8,    8,    5,    10,   7],
+    day3: [null, null, 16, 14,   18,   15,   15,   12,   null, 14],
+    day4: [21,   null, 23, null, 25,   null, 22,   null, 24,   21],
+    day5: [28,   null, 30, null, null, null, null, null, 31,   28],
   };
   getCssClass(value:number) {
     switch (value) {

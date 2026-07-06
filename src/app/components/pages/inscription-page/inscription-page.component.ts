@@ -10,6 +10,7 @@ import {FormsModule} from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { PdfService } from 'src/app/services/pdf.service';
 
 
 interface Niveaux {
@@ -58,7 +59,8 @@ export class InscriptionPageComponent {
       
       private formBuilder: FormBuilder,
       @Inject(HttpClient) private http: HttpClient,
-      private _snackBar : MatSnackBar
+      private _snackBar : MatSnackBar,
+      public pdfService: PdfService
   ) {
     
   }

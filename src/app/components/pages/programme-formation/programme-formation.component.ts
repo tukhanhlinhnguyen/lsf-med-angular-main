@@ -10,6 +10,7 @@ import { PdfService } from 'src/app/services/pdf.service';
 })
 export class ProgrammeFormationComponent {
   currentTab = 'cycleA1';
+  pdfName: string = ''; // Variable to store the current PDF name
 
   constructor(
     private route: ActivatedRoute,
@@ -25,6 +26,7 @@ export class ProgrammeFormationComponent {
   // Tabs
   switchTab(event: MouseEvent, tab: string) {
     this.currentTab = tab
+    this.updatePdfName(this.currentTab); // Update PDF name on initialization
   }
 
   // Accordion
@@ -32,6 +34,7 @@ export class ProgrammeFormationComponent {
   openSectionIndex: number = -1;
 
   toggleSection(index: number): void {
+    console.log(`Toggling section at index: ${index}`);
     if (this.openSectionIndex === index) {
         this.openSectionIndex = -1;
     } else {
@@ -49,5 +52,17 @@ export class ProgrammeFormationComponent {
     if (contentElement) {
         this.contentHeight = contentElement.scrollHeight;
     }
+  }
+
+  // Function to update the PDF name based on the tab
+  updatePdfName(tab: string): void {
+    const pdfFiles: { [key: string]: string } = {
+      cycleA1: 'cycleA1.pdf',
+      cycleA2: 'Programme de formation A2 version 2.pdf',
+      cycleB1: 'Programme de formation B1 version 2.pdf',
+      cycleB2: 'Programme de formation B1 version 2.pdf'
+    };
+    this.pdfName = pdfFiles[tab] || ''; // Set the PDF name based on the tab
+    console.log(`PDF name updated to: ${this.pdfName}`); // Log the updated PDF name
   }
 }

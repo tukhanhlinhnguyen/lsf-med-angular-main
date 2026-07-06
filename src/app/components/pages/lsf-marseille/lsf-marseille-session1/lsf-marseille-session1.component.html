@@ -1,7 +1,7 @@
 <div class="container">
-  <h6>SESSION INTENSIVE</h6>
-  <h4>SESSION « PELISSIER »</h4>
-  <p>DU 17 FEVRIER 2025 AU 27 JUIN 2025</p>
+  <!-- <h6>SESSION INTENSIVE</h6> -->
+  <h4>COURS VACANCES SCOLAIRES MARSEILLE CYCLE A1</h4>
+  <p>DU 5 JUILLET 2027 AU 23 JUILLET 2027</p>
   <br><br>
   <h6>A1.1 et A1.2</h6>
 
@@ -9,57 +9,25 @@
   <i>VENDREDI DE 9H A 13H (SAUF LES SEMAINES AVEC DES JOURS FERIES)</i>
   <table>
       <thead>
-          <th colspan="4">Février</th>
-          <th colspan="3">Mars</th>
-          <th colspan="4">Avril</th>
-          <th colspan="4">Mai</th>
-          <th colspan="4">Juin</th>
+        <th colspan="4">Juillet</th>
       </thead>
       <tbody>
-        <tr *ngFor="let schedule of data['daymar'], index as i">
+        <tr *ngFor="let schedule of data['dayjul'], index as i">
           <!-- ----------------------------------------------------------------------- -->
-          <!--                                   Fev                                   -->
-          <!-- ----------------------------------------------------------------------- -->
-          <td>{{ data['dayfev'][i] }}</td>
-          <td>{{ data['dayfullfev'][i] }}</td>
-          <td class="{{ getCssClass(data['classcssfev'][i]) }}" >{{ data['classfev'][i] }}</td>
-          <td [ngClass]="{'primary-blue': data['vacationfev'][i]}"></td>
-          <!-- ----------------------------------------------------------------------- -->
-          <!--                                  Mars                                   -->
-          <!-- ----------------------------------------------------------------------- -->
-          <td>{{ data['daymar'][i] }}</td>
-          <td>{{ data['dayfullmar'][i] }}</td>
-          <td class="{{ getCssClass(data['classcssmar'][i]) }}">{{ data['classmar'][i] }}</td>
-          <!-- ----------------------------------------------------------------------- -->
-          <!--                                   Avr                                   -->
-          <!-- ----------------------------------------------------------------------- -->
-          <td>{{ data['dayavr'][i] }}</td>
-          <td>{{ data['dayfullavr'][i] }}</td>
-          <td class="{{ getCssClass(data['classcssavr'][i]) }}">{{ data['classavr'][i] }}</td>
-          <td [ngClass]="{'primary-blue': data['vacationavr'][i]}"></td>
-          <!-- ----------------------------------------------------------------------- -->
-          <!--                                   May                                   -->
-          <!-- ----------------------------------------------------------------------- -->
-          <td>{{ data['daymay'][i] }}</td>
-          <td>{{ data['dayfullmay'][i] }}</td>
-          <td class="{{ getCssClass(data['classcssmay'][i]) }}">{{ data['classmay'][i] }}</td>
-          <td [ngClass]="{'primary-blue': data['vacationmay'][i]}"></td>
-          <!-- ----------------------------------------------------------------------- -->
-          <!--                                   Jun                                   -->
-          <!-- ----------------------------------------------------------------------- -->
-          <td>{{ data['dayjun'][i] }}</td>
-          <td>{{ data['dayfulljun'][i] }}</td>
-          <td class="{{ getCssClass(data['classcssjun'][i]) }}">{{ data['classjun'][i] }}</td>
-          <td [ngClass]="{'primary-blue': data['vacationjun'][i]}"></td>
+            <!--                                   Juillet                                   -->
+            <!-- ----------------------------------------------------------------------- -->
+            <td>{{ data['dayjul'][i] }}</td>
+            <td>{{ data['dayfulljul'][i] }}</td>
+            <td class="{{ getCssClass(data['classcssjul'][i]) }}">{{ data['classjul'][i] }}</td>
         </tr>
       </tbody>
   </table>
   <br>
-  <div class="d-inline p-2">Vacances scolaires : Zone B</div>
-  <div class="d-inline-grid pl-2 vacation-legend"></div>
+  <!-- <div class="d-inline p-2">Vacances scolaires : Zone B</div>
+  <div class="d-inline-grid pl-2 vacation-legend"></div> -->
   <div class="row submit-row">
     <div class="col-md-2">
-      <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('planning SESSION PELISSIER 2025.pdf')">Télécharger le pdf</button>
+      <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('planning vacances scolaires juillet 2027.pdf')">Télécharger le pdf</button>
     </div>
   </div>
 </div>

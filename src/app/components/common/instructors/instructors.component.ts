@@ -92,30 +92,6 @@ export class InstructorsComponent {
             ]
         },
         {
-            image: `assets/images/instructors/Radouan.webp`,
-            name: `Radouan MARZOUGA`,
-            designation: `Formateur LSF qualifiée`,
-            link: `/instructor-profile`,
-            socials: [
-                {
-                    icon: `bx bxl-facebook`,
-                    link: `https://www.facebook.com/`
-                },
-                {
-                    icon: `bx bxl-linkedin`,
-                    link: `https://linkedin.com/`
-                },
-                {
-                    icon: `bx bxl-twitter`,
-                    link: `https://twitter.com/`
-                },
-                {
-                    icon: `bx bxl-instagram`,
-                    link: `https://www.instagram.com/`
-                }
-            ]
-        },
-        {
             image: `assets/images/instructors/Amal.webp`,
             name: `Amal MOHAMED`,
             designation: `Secrétaire

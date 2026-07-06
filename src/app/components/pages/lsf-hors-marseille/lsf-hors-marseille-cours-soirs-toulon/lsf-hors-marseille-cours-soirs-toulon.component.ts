@@ -13,11 +13,11 @@ export class LsfHorsMarseilleCoursSoirsToulonComponent {
   courseSchedulesA12 : any =
   {
     months: ['Septembre', 'Octobre', 'Novembre', 'Décembre', 'Janvier', 'Février', 'Mars', 'Avril','Mai', 'Juin'],
-    day1: [null, 7, 4, 2, null, 3, 3, 7, 5, 2],
-    day2: [null, 14, null, 9, 6, 10, 10, 14, 12, 9],
-    day3: [16, 21, 18, 16, 13, 17, 17, null, 19, 16],
-    day4: [23, null, 25, null, 20, null, 24, 28, 26, 23],
-    day5: [30, null, null, null, 27, null, 31, null, null, 30],
+    day1: [null, 6,    3,    1,    5,    2,    null, 6,    4,    1],
+    day2: [null, 13,   10,   8,    12,   9,    9,    13,   11,   8],
+    day3: [15,   null, 17,   15,   19,   16,   16,   20,   18,   15],
+    day4: [22,   null, 24,   null, 26,   23,   23,   null, 25,   22],
+    day5: [29,   null, null, null, null, null, 30,   null, null, 29],
   };
 
   getCssClass(value:number) {

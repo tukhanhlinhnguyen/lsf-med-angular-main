@@ -1,9 +1,8 @@
 <div class="container">
     <h6>SESSION INTENSIVE</h6>
-    <h4>SESSION « GUITTENY »</h4>
-    <p>DU 23 FEVRIER 2026 AU 03 JUILLET 2026</p>
+    <h4>SESSION « MARTIN »</h4>
+    <p>DU 15 FEVRIER 2027 AU 02 JUILLET 2027</p>
     <br><br>
-    <h6>A1.1 et A1.2</h6>
 
     <i>LUNDI AU JEUDI DE 9H A 12H ET DE 13H A 16H30</i><br>
     <i>VENDREDI DE 9H A 13H (SAUF LES SEMAINES AVEC DES JOURS FERIES)</i>
@@ -12,7 +11,7 @@
             <th colspan="4">Février</th>
             <th colspan="4">Mars</th>
             <th colspan="4">Avril</th>
-            <th colspan="3">Mai</th>
+            <th colspan="4">Mai</th>
             <th colspan="3">Juin</th>
             <th colspan="4">Juillet</th>
         </thead>
@@ -45,6 +44,7 @@
             <td>{{ data['daymay'][i] }}</td>
             <td>{{ data['dayfullmay'][i] }}</td>
             <td class="{{ getCssClass(data['classcssmay'][i]) }}">{{ data['classmay'][i] }}</td>
+            <td [ngClass]="{'primary-blue': data['vacationmay'][i]}"></td>
             <!-- ----------------------------------------------------------------------- -->
             <!--                                   Juin                                   -->
             <!-- ----------------------------------------------------------------------- -->
@@ -66,7 +66,7 @@
     <div class="d-inline-grid pl-2 vacation-legend"></div>
     <div class="row submit-row">
       <div class="col-md-2">
-        <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('planning SESSION guitteny.pdf')">Télécharger le pdf</button>
+        <button type="button" class="btn btn-solid" (click)="pdfService.downloadPDF('planning SESSION MARTIN.pdf')">Télécharger le pdf</button>
       </div>
     </div>
 </div>

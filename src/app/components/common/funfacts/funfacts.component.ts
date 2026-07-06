@@ -15,27 +15,27 @@ export class FunfactsComponent {
     funfactBox = [
         {
             icon: `flaticon-tick`,
-            number: `96%`,
-            title: `TAUX DE RÉUSSITE`
+            number: `98%`,
+            title: `Taux de satisfaction LSFMED 2024/2025`
         },
         {
             icon: `flaticon-heart`,
-            number: ` 99%`,
-            title: `TAUX DE SATISFACTION`
+            number: ` 97%`,
+            title: `Taux de satisfaction Formations professionnelles 2024/2025`
         },
         {
             icon: `flaticon-share`,
-            number: ` 96%`,
-            title: `TAUX DE SATISFACTION SITE`
+            number: ` 95%`,
+            title: `Taux de réussite 2024/2025`
         },
         {
             icon: `flaticon-document`,
-            number: `255`,
+            number: `378`,
             title: `STAGIAIRES`
         },
         {
             icon: `flaticon-knowledge-1`,
-            number: `1106`,
+            number: `634`,
             title: `HEURES D’INTERVENTION SUR SITES`
         }
     ]
