@@ -11,7 +11,7 @@ import { PdfService } from 'src/app/services/pdf.service';
 export class ProgrammeFormationComponent {
   currentTab = 'cycleA1';
   pdfName: string = ''; // Variable to store the current PDF name
-
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -21,6 +21,7 @@ export class ProgrammeFormationComponent {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       if(params && params['tab']) this.currentTab = params['tab'];
+      this.updatePdfName(this.currentTab); // Update PDF name on initialization
     });
   }
   // Tabs
@@ -57,7 +58,7 @@ export class ProgrammeFormationComponent {
   // Function to update the PDF name based on the tab
   updatePdfName(tab: string): void {
     const pdfFiles: { [key: string]: string } = {
-      cycleA1: 'cycleA1.pdf',
+      cycleA1: 'Programme de formation A1.pdf',
       cycleA2: 'Programme de formation A2 version 2.pdf',
       cycleB1: 'Programme de formation B1 version 2.pdf',
       cycleB2: 'Programme de formation B1 version 2.pdf'

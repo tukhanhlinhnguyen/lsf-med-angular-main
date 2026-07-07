@@ -60,7 +60,7 @@ export class PartnerComponent {
 ,link:` /assets/pdfs/LSFMED_ENR_PRO_08_I Certificat Référentiel National_RN 0469.pdf`
                 },
                 {
-                    img: `assets/images/partners/CLSF.png`
+                    img: `assets/images/partners/Logo-CLSF.png`
 ,link:  `https://www.visuel-lsf.org/certification `
                 },
                 {
